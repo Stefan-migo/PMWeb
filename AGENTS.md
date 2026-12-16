@@ -7,12 +7,31 @@ gentle-ai:persona
 
 - **Fine art** — galleries, exhibitions, print shop
 - **Tattoo** — portfolio, quote/booking, aftercare
+- **Scenic** — work sheets and section copy
 
-Spanish-first content. Hosted on Vercel, images on Cloudflare R2, database on Supabase.
+Spanish-first content. Hosted on Vercel. The artist edits texts, images and works in Sanity Studio (`/studio`); images are served from the Sanity CDN.
 
 ## Stack
 
-Next.js 16 (App Router) + TypeScript + Tailwind CSS 4 + Supabase + Cloudflare R2 + Vercel
+Next.js 16 (App Router) + TypeScript + Tailwind CSS 4 + Sanity + Vercel
+
+## Sanity CMS
+
+- Project `q99vq6fn`, dataset `production` (public read via CDN; no read token needed for the site).
+- Studio embedded at `/studio`. The retired `/admin` and `/admin/*` permanently redirect to `/studio`.
+- Schemas live in `sanity/schemaTypes/`: `artwork`, `tattoo`, `scenicWork`, `pageContent`, `scenicCopy`, `aftercareGuide`, `quoteGuide`, `trajectory`.
+- Queries and loaders read from Sanity and fall back to the approved static copy when a document is absent (`sanity/queries/*.ts`, `app/_lib/**`, `app/_lib/queries/*.ts`).
+- Environment (`.env.local` locally, Vercel in production): `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SANITY_API_VERSION` (`2025-02-19`) are public; `SANITY_REVALIDATE_SECRET` is server-only. Optional: `SANITY_API_READ_TOKEN`.
+- Revalidation webhook: Sanity → `https://<site>/api/revalidate?secret=<SANITY_REVALIDATE_SECRET>` with the **Update** trigger. It expires the tag of the published document type.
+- `scripts/import-*.mjs` are one-off migration scripts and need the `NEXT_PUBLIC_SANITY_*` env.
+
+## Checks
+
+- `npm run typecheck`
+- `npm run test:unit` (Vitest, `__tests__/`)
+- `npm run lint` (repo-wide lint trips over the local, gitignored `storybook-static/` artifact; lint by file when needed)
+- `npm run build` (capture the real exit code; do not pipe to `tail` without `pipefail`)
+- `npm run test:e2e` (Playwright, `e2e/`, needs a server on `http://localhost:3000` or `PLAYWRIGHT_BASE_URL`)
 
 ## Cortex Integration
 
