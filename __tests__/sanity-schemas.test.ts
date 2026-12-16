@@ -65,13 +65,14 @@ describe("Sanity schema types", () => {
       "scenicCopy",
       "scenicWork",
       "tattoo",
+      "tattooCopy",
       "trajectory",
     ]);
     for (const doc of docs) expect(doc.type).toBe("document");
   });
 
   it("publishes every document only when isPublished is on", () => {
-    for (const name of ["artwork", "tattoo", "scenicWork"]) {
+    for (const name of ["artwork", "tattoo", "tattooCopy", "scenicWork"]) {
       const published = fieldOf(name, "isPublished");
       expect(published.type).toBe("boolean");
       expect(published.initialValue).toBe(true);
@@ -157,5 +158,25 @@ describe("Sanity schema types", () => {
     expect(fieldOf("scenicWork", "year").type).toBe("number");
     expect(fieldOf("scenicWork", "projectLabel").type).toBe("string");
     expect(fieldOf("scenicWork", "description").type).toBe("text");
+  });
+});
+
+describe("Tattoo copy document", () => {
+  it("exposes the hero images, the universe styles and the sobre mí image", () => {
+    expect(fieldOf("tattooCopy", "heroImages").type).toBe("array");
+    expect(fieldOf("tattooCopy", "universeStyles").type).toBe("array");
+    expect(fieldOf("tattooCopy", "aboutImage").type).toBe("image");
+    for (const name of [
+      "landingWorkEyebrow",
+      "landingWorkTitle",
+      "landingWorkAside",
+      "landingQuoteSteps",
+      "portfolioLead",
+      "designsLead",
+      "careTitle",
+      "quoteTitle",
+    ]) {
+      expect(fieldOf("tattooCopy", name)).toBeDefined();
+    }
   });
 });
