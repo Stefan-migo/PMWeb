@@ -48,6 +48,14 @@ describe("POST /api/revalidate", () => {
     expect(revalidateTag).toHaveBeenCalledWith("tattoo", "max");
   });
 
+  it("expires the pageContent and scenicWork tags", async () => {
+    await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "pageContent" });
+    await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "scenicWork" });
+
+    expect(revalidateTag).toHaveBeenNthCalledWith(1, "pageContent", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(2, "scenicWork", "max");
+  });
+
   it("ignores document types that are not tagged yet", async () => {
     const response = await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "author" });
 

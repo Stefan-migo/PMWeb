@@ -6,6 +6,8 @@ import { revalidateSecret } from "@/sanity/env";
 const TAGS_BY_TYPE: Record<string, string> = {
   artwork: "artwork",
   tattoo: "tattoo",
+  scenicWork: "scenicWork",
+  pageContent: "pageContent",
 };
 
 function sameSecret(candidate: string, expected: string): boolean {

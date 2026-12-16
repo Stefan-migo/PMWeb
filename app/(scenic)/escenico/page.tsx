@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getPageContent } from "@/app/_lib/pages/page-content";
 import { getScenicWorks } from "@/app/_lib/queries/scenic";
 import { PortfolioEscenico } from "./portfolio-escenico";
 
@@ -19,10 +20,26 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function EscenicoPage() {
-  // The media gallery is optional: production has no rows yet and a query
-  // failure must degrade to the static gallery instead of a 500.
-  const media = await getScenicWorks().catch(() => []);
+/** The «Mi mirada» copy edited in Sanity: first paragraph is the lead, the rest are paragraphs. */
+function aboutFromPage(sections: Awaited<ReturnType<typeof getPageContent>>) {
+  const section = sections?.sections[0];
+  if (!section || section.paragraphs.length === 0) return undefined;
 
-  return <PortfolioEscenico media={media} />;
+  return {
+    heading: section.heading || undefined,
+    lead: section.paragraphs[0],
+    paragraphs: section.paragraphs.slice(1),
+    image: section.image,
+  };
+}
+
+export default async function EscenicoPage() {
+  // Both sources are optional: the gallery falls back to its static photos and
+  // the about block to its approved copy when Sanity has nothing published.
+  const [media, page] = await Promise.all([
+    getScenicWorks().catch(() => []),
+    getPageContent("escenico").catch(() => null),
+  ]);
+
+  return <PortfolioEscenico media={media} about={aboutFromPage(page)} />;
 }

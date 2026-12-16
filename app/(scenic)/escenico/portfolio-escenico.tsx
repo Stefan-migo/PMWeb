@@ -69,9 +69,19 @@ type GalleryState = {
   index: number;
 };
 
+/** Copy for the «Mi mirada» block published from Sanity (pageContent route escenico). */
+type ScenicAbout = {
+  heading?: string;
+  lead: string;
+  paragraphs: string[];
+  image: { src: string; alt: string } | null;
+};
+
 type PortfolioEscenicoProps = {
   /** Optional media published from the CMS; appended to the scene gallery. */
   media?: ScenicMediaItem[];
+  /** Editable copy from Sanity; when absent the approved static copy is used. */
+  about?: ScenicAbout;
 };
 
 function subtitleFor(item: FeaturedWork): string | undefined {
@@ -137,7 +147,7 @@ function WorkCard({
   );
 }
 
-export function PortfolioEscenico({ media = [] }: PortfolioEscenicoProps) {
+export function PortfolioEscenico({ media = [], about }: PortfolioEscenicoProps) {
   const [activeWork, setActiveWork] = useState<FeaturedWork | null>(null);
   const [gallery, setGallery] = useState<GalleryState | null>(null);
   const [slideIndex, setSlideIndex] = useState(0);
@@ -587,8 +597,8 @@ export function PortfolioEscenico({ media = [] }: PortfolioEscenicoProps) {
       <section id="mirada" aria-labelledby="mirada-heading" className={`${styles.about} ${styles.section}`}>
         <div className={styles.aboutPhoto} data-reveal>
           <Image
-            src={sections.about.image.src}
-            alt={sections.about.image.alt}
+            src={about?.image?.src ?? sections.about.image.src}
+            alt={about?.image?.alt ?? sections.about.image.alt}
             fill
             sizes="(max-width: 760px) 100vw, 45vw"
           />
@@ -596,13 +606,17 @@ export function PortfolioEscenico({ media = [] }: PortfolioEscenicoProps) {
         </div>
         <div className={styles.aboutCopy}>
           <p className={styles.eyebrow} data-reveal>{sections.about.eyebrow}</p>
-          <h2 id="mirada-heading" data-reveal>
-            De las artes visuales
-            <br />
-            al <em>cuerpo en escena.</em>
-          </h2>
-          <p className={styles.lead} data-reveal>{sections.about.lead}</p>
-          {sections.about.paragraphs.map((paragraph) => (
+          {about?.heading ? (
+            <h2 id="mirada-heading" data-reveal>{about.heading}</h2>
+          ) : (
+            <h2 id="mirada-heading" data-reveal>
+              De las artes visuales
+              <br />
+              al <em>cuerpo en escena.</em>
+            </h2>
+          )}
+          <p className={styles.lead} data-reveal>{about?.lead ?? sections.about.lead}</p>
+          {(about?.paragraphs.length ? about.paragraphs : sections.about.paragraphs).map((paragraph) => (
             <p key={paragraph.slice(0, 40)} data-reveal>{paragraph}</p>
           ))}
           <blockquote data-reveal>{sections.about.quote}</blockquote>

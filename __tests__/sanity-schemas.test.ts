@@ -15,6 +15,7 @@ type SchemaField = {
   description?: string;
   initialValue?: unknown;
   options?: { list?: unknown; hotspot?: boolean; accept?: string };
+  of?: unknown[];
   fields?: SchemaField[];
   validation?: (rule: unknown) => unknown;
 };
@@ -55,8 +56,13 @@ const requiresValue = (field: SchemaField): boolean => {
 };
 
 describe("Sanity schema types", () => {
-  it("declares exactly the three documents the artist curates", () => {
-    expect(docs.map((doc) => doc.name).sort()).toEqual(["artwork", "scenicWork", "tattoo"]);
+  it("declares exactly the documents the artist curates", () => {
+    expect(docs.map((doc) => doc.name).sort()).toEqual([
+      "artwork",
+      "pageContent",
+      "scenicWork",
+      "tattoo",
+    ]);
     for (const doc of docs) expect(doc.type).toBe("document");
   });
 
@@ -111,6 +117,24 @@ describe("Sanity schema types", () => {
     expect(fieldOf("artwork", "year").type).toBe("number");
     expect(fieldOf("artwork", "description").type).toBe("text");
     expect(fieldOf("artwork", "isFeatured").type).toBe("boolean");
+  });
+
+  it("models editable page copy as pageContent documents with sections", () => {
+    const title = fieldOf("pageContent", "title");
+    expect(title.type).toBe("string");
+    expect(requiresValue(title)).toBe(true);
+
+    const route = fieldOf("pageContent", "route");
+    expect(route.type).toBe("string");
+    expect(requiresValue(route)).toBe(true);
+
+    const sections = fieldOf("pageContent", "sections");
+    expect(sections.type).toBe("array");
+    expect(sections.of).toHaveLength(1);
+
+    const published = fieldOf("pageContent", "isPublished");
+    expect(published.type).toBe("boolean");
+    expect(published.initialValue).toBe(true);
   });
 
   it("lets a scenic work be an image or a video with an optional poster", () => {
