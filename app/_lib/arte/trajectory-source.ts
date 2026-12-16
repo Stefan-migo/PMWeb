@@ -6,6 +6,29 @@ export interface TrajectoryDoc {
   pastShows?: Array<Partial<Record<keyof TrajectoryShow, string | null>>> | null;
   education?: Array<Partial<Record<keyof TrajectoryEntry, string | null>>> | null;
   awards?: Array<Partial<Record<keyof TrajectoryEntry, string | null>>> | null;
+  pageEyebrow?: string | null;
+  pageTitle?: string | null;
+  pageTitleEm?: string | null;
+  pageLead?: string | null;
+  currentLabel?: string | null;
+  showsHeading?: string | null;
+  educationHeading?: string | null;
+  awardsHeading?: string | null;
+  ctaContactLabel?: string | null;
+  ctaAboutLabel?: string | null;
+}
+
+export interface TrajectoryPageCopy {
+  eyebrow: string;
+  title: string;
+  titleEm: string;
+  lead: string;
+  currentLabel: string;
+  showsHeading: string;
+  educationHeading: string;
+  awardsHeading: string;
+  ctaContactLabel: string;
+  ctaAboutLabel: string;
 }
 
 export interface TrajectoryData {
@@ -13,6 +36,7 @@ export interface TrajectoryData {
   pastShows: TrajectoryShow[];
   education: TrajectoryEntry[];
   awards: TrajectoryEntry[];
+  page?: TrajectoryPageCopy;
 }
 
 export type TrajectoryLoader = () => Promise<TrajectoryDoc | null>;
@@ -51,6 +75,18 @@ export function toTrajectory(doc: TrajectoryDoc | null | undefined): TrajectoryD
     pastShows: toShows(doc.pastShows, false),
     education: toEntries(doc.education),
     awards: toEntries(doc.awards),
+    page: {
+      eyebrow: text(doc.pageEyebrow),
+      title: text(doc.pageTitle),
+      titleEm: text(doc.pageTitleEm),
+      lead: text(doc.pageLead),
+      currentLabel: text(doc.currentLabel),
+      showsHeading: text(doc.showsHeading),
+      educationHeading: text(doc.educationHeading),
+      awardsHeading: text(doc.awardsHeading),
+      ctaContactLabel: text(doc.ctaContactLabel),
+      ctaAboutLabel: text(doc.ctaAboutLabel),
+    },
   };
 
   const total =

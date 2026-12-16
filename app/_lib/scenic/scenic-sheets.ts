@@ -56,6 +56,14 @@ export function toScenicSheets(docs: ScenicWorkDoc[]): ScenicWork[] {
         cast: list(doc.cast),
         sourcePages: [],
         mediaPlaceholder: "",
+        media:
+          doc.src || doc.posterUrl || doc.videoUrl
+            ? {
+                image: doc.src ? { src: doc.src, alt: text(doc.alt) || title } : undefined,
+                poster: doc.posterUrl ? { src: doc.posterUrl, alt: text(doc.alt) || title } : undefined,
+                videoUrl: doc.videoUrl ?? null,
+              }
+            : null,
       } satisfies ScenicWork;
     })
     .filter((work): work is ScenicWork => work !== null);

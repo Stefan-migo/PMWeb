@@ -68,13 +68,21 @@ export const structure: StructureResolver = (S) =>
         ]),
       ]),
       area(S, "Escénico", [
-        documentList(S, "scenicWork", "Obras escénicas"),
-        singleton(S, "scenicCopy", "scenicCopy", "Textos de las secciones"),
-        singleton(S, "pageContent", "pageContent-escenico", "Página Escénico"),
+        singleton(S, "scenicLanding", "scenicLanding", "Landing (/escenico)"),
+        pageFolder(S, "Ficha de obra (/escenico/[slug])", [
+          singleton(S, "scenicSheetCopy", "scenicSheetCopy", "Textos de la ficha"),
+          documentList(S, "scenicWork", "Fichas de obra"),
+        ]),
       ]),
       area(S, "Arte", [
-        documentList(S, "artwork", "Obras de arte"),
-        singleton(S, "pageContent", "pageContent-arte-sobre-mi", "Mi mirada (Sobre mí)"),
-        singleton(S, "trajectory", "trajectory", "Trayectoria"),
+        singleton(S, "arteLanding", "arteLanding", "Landing (/arte)"),
+        pageFolder(S, "Galería (/arte/galeria)", [
+          singleton(S, "arteGalleryCopy", "arteGalleryCopy", "Textos de la galería"),
+          documentList(S, "artwork", "Obras"),
+          singleton(S, "arteWorkDetailCopy", "arteWorkDetailCopy", "Textos del detalle de obra (/arte/galeria/[slug])"),
+        ]),
+        singleton(S, "arteSobreMi", "arteSobreMi", "Mi mirada (/arte/sobre-mi)"),
+        singleton(S, "trajectory", "trajectory", "Trayectoria (/arte/trayectoria)"),
+        singleton(S, "arteTienda", "arteTienda", "Tienda (/arte/tienda)"),
       ]),
     ]);
