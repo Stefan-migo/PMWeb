@@ -7,6 +7,7 @@ import {
   education,
   pastShows,
 } from "@/app/_lib/arte/trajectory";
+import { getTrajectory } from "@/app/_lib/arte/trajectory-source";
 import { Glyph, GlyphPair } from "@/app/_components/shared/Glyph";
 
 export const metadata: Metadata = {
@@ -21,7 +22,14 @@ export const metadata: Metadata = {
 
 const instagramUrl = "https://www.instagram.com/pajaro_maca/";
 
-export default function TrayectoriaPage() {
+export default async function TrayectoriaPage() {
+  // The trajectory edited in Sanity wins when published; the approved copy is the fallback.
+  const trajectory = await getTrajectory().catch(() => null);
+  const showsNow = trajectory?.currentShows ?? currentShows;
+  const showsPast = trajectory?.pastShows ?? pastShows;
+  const studies = trajectory?.education ?? education;
+  const recognitions = trajectory?.awards ?? awards;
+
   return (
     <div className={`${styles.page} ${styles.wrap}`}>
       <div className={styles.pageHead}>
@@ -35,7 +43,7 @@ export default function TrayectoriaPage() {
         </p>
       </div>
 
-      {currentShows.map((show) => (
+      {showsNow.map((show) => (
         <section className={styles.now} key={show.title} aria-label="Exposición actual">
           <div>
             <p className={styles.nowLabel}>Actualmente en exhibición</p>
@@ -51,7 +59,7 @@ export default function TrayectoriaPage() {
           Exposiciones
         </h2>
         <ul className={styles.timelineList}>
-          {pastShows.map((show) => (
+          {showsPast.map((show) => (
             <li className={styles.timelineRow} key={`${show.year}-${show.title}`}>
               <span className={styles.timelineYear}>{show.year}</span>
               <h3 className={styles.timelineTitle}>{show.title}</h3>
@@ -67,7 +75,7 @@ export default function TrayectoriaPage() {
             Formación
           </h2>
           <ul className={styles.list}>
-            {education.map((entry) => (
+            {studies.map((entry) => (
               <li className={styles.listItem} key={entry.title}>
                 <span className={styles.listTitle}>{entry.title}</span>
                 <span className={styles.listMeta}>{entry.meta}</span>
@@ -81,7 +89,7 @@ export default function TrayectoriaPage() {
             Reconocimientos
           </h2>
           <ul className={styles.list}>
-            {awards.map((entry) => (
+            {recognitions.map((entry) => (
               <li className={styles.listItem} key={entry.title}>
                 <span className={styles.listTitle}>{entry.title}</span>
                 <span className={styles.listMeta}>{entry.meta}</span>

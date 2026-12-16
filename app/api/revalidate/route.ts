@@ -8,6 +8,9 @@ const TAGS_BY_TYPE: Record<string, string> = {
   tattoo: "tattoo",
   scenicWork: "scenicWork",
   pageContent: "pageContent",
+  aftercareGuide: "aftercareGuide",
+  quoteGuide: "quoteGuide",
+  trajectory: "trajectory",
 };
 
 function sameSecret(candidate: string, expected: string): boolean {

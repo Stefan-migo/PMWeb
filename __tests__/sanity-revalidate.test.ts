@@ -51,9 +51,15 @@ describe("POST /api/revalidate", () => {
   it("expires the pageContent and scenicWork tags", async () => {
     await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "pageContent" });
     await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "scenicWork" });
+    await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "aftercareGuide" });
+    await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "quoteGuide" });
+    await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "trajectory" });
 
     expect(revalidateTag).toHaveBeenNthCalledWith(1, "pageContent", "max");
     expect(revalidateTag).toHaveBeenNthCalledWith(2, "scenicWork", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(3, "aftercareGuide", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(4, "quoteGuide", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(5, "trajectory", "max");
   });
 
   it("ignores document types that are not tagged yet", async () => {

@@ -7,7 +7,7 @@ import { TattooBreadcrumb, TattooPageIntro } from "@/app/_components/tattoo/Tatt
 import { whatsAppLink } from "@/app/_lib/tattoo/contact";
 import "./CuidadosPage.css";
 
-const stages = [
+const defaultStages = [
   {
     tab: "Primeras 24 h",
     eyebrow: "Primeras 24 h",
@@ -35,9 +35,15 @@ const stages = [
 ];
 
 const symbols = ["☼", "≈", "⌁", "left-right"] as const;
-const avoid = ["Sol directo", "Piscina o jacuzzi", "Fricción y rascado", "Ropa ajustada"];
+const defaultAvoid = ["Sol directo", "Piscina o jacuzzi", "Fricción y rascado", "Ropa ajustada"];
 
-export function CuidadosPage() {
+type CuidadosPageProps = {
+  /** Stages and things to avoid edited in Sanity; the approved copy is the default. */
+  stages?: { tab: string; title: string; text: string; eyebrow?: string }[];
+  avoid?: string[];
+};
+
+export function CuidadosPage({ stages = defaultStages, avoid = defaultAvoid }: CuidadosPageProps = {}) {
   const [active, setActive] = useState(0);
   const tabsRef = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -138,7 +144,7 @@ export function CuidadosPage() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <p className="tattoo-eyebrow">{stage.eyebrow}</p>
+                    <p className="tattoo-eyebrow">{stage.eyebrow ?? stage.tab}</p>
                     <h3>{stage.title}</h3>
                     <p>{stage.text}</p>
                   </div>

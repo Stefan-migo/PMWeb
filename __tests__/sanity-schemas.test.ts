@@ -58,10 +58,13 @@ const requiresValue = (field: SchemaField): boolean => {
 describe("Sanity schema types", () => {
   it("declares exactly the documents the artist curates", () => {
     expect(docs.map((doc) => doc.name).sort()).toEqual([
+      "aftercareGuide",
       "artwork",
       "pageContent",
+      "quoteGuide",
       "scenicWork",
       "tattoo",
+      "trajectory",
     ]);
     for (const doc of docs) expect(doc.type).toBe("document");
   });
