@@ -59,10 +59,16 @@ describe("Sanity schema types", () => {
   it("declares exactly the documents the artist curates", () => {
     expect(docs.map((doc) => doc.name).sort()).toEqual([
       "aftercareGuide",
+      "arteGalleryCopy",
+      "arteLanding",
+      "arteSobreMi",
+      "arteTienda",
+      "arteWorkDetailCopy",
       "artwork",
       "pageContent",
       "quoteGuide",
-      "scenicCopy",
+      "scenicLanding",
+      "scenicSheetCopy",
       "scenicWork",
       "tattoo",
       "tattooCotizar",
@@ -80,6 +86,11 @@ describe("Sanity schema types", () => {
     for (const name of [
       "artwork",
       "tattoo",
+      "arteLanding",
+      "arteGalleryCopy",
+      "arteWorkDetailCopy",
+      "arteSobreMi",
+      "arteTienda",
       "tattooLanding",
       "tattooPortfolioCopy",
       "tattooDesignsCopy",
@@ -206,6 +217,31 @@ describe("Tattoo page documents", () => {
     expect(fieldOf("tattooSobreMi", "universeStyles").type).toBe("array");
     for (const name of ["aboutTitle", "aboutCtaEyebrow", "aboutCtaLabel"]) {
       expect(fieldOf("tattooSobreMi", name)).toBeDefined();
+    }
+  });
+});
+
+describe("Arte page documents", () => {
+  it("gives the landing hero images, about image and section copy", () => {
+    expect(fieldOf("arteLanding", "heroImages").type).toBe("array");
+    expect(fieldOf("arteLanding", "miradaImage").type).toBe("image");
+    for (const name of ["heroTitle", "galleryTitle", "miradaTitle", "contactTitle"]) {
+      expect(fieldOf("arteLanding", name)).toBeDefined();
+    }
+  });
+
+  it("gives the gallery, detail, about and shop their copy", () => {
+    expect(fieldOf("arteGalleryCopy", "pageTitle")).toBeDefined();
+    expect(fieldOf("arteWorkDetailCopy", "relatedHeading")).toBeDefined();
+    expect(fieldOf("arteSobreMi", "statementBody").type).toBe("array");
+    expect(fieldOf("arteSobreMi", "image").type).toBe("image");
+    expect(fieldOf("arteTienda", "products").type).toBe("array");
+    expect(fieldOf("arteTienda", "shippingParagraphs").type).toBe("array");
+  });
+
+  it("adds the page copy fields to the trajectory document", () => {
+    for (const name of ["pageEyebrow", "pageTitle", "pageLead", "ctaAboutLabel"]) {
+      expect(fieldOf("trajectory", name)).toBeDefined();
     }
   });
 });

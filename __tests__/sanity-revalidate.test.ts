@@ -54,7 +54,8 @@ describe("POST /api/revalidate", () => {
     await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "aftercareGuide" });
     await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "quoteGuide" });
     await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "trajectory" });
-    await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "scenicCopy" });
+    await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "scenicLanding" });
+    await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "scenicSheetCopy" });
     await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "tattooLanding" });
     await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "tattooPortfolioCopy" });
     await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "tattooDesignsCopy" });
@@ -67,13 +68,26 @@ describe("POST /api/revalidate", () => {
     expect(revalidateTag).toHaveBeenNthCalledWith(3, "aftercareGuide", "max");
     expect(revalidateTag).toHaveBeenNthCalledWith(4, "quoteGuide", "max");
     expect(revalidateTag).toHaveBeenNthCalledWith(5, "trajectory", "max");
-    expect(revalidateTag).toHaveBeenNthCalledWith(6, "scenicCopy", "max");
-    expect(revalidateTag).toHaveBeenNthCalledWith(7, "tattooLanding", "max");
-    expect(revalidateTag).toHaveBeenNthCalledWith(8, "tattooPortfolioCopy", "max");
-    expect(revalidateTag).toHaveBeenNthCalledWith(9, "tattooDesignsCopy", "max");
-    expect(revalidateTag).toHaveBeenNthCalledWith(10, "tattooSobreMi", "max");
-    expect(revalidateTag).toHaveBeenNthCalledWith(11, "tattooCuidados", "max");
-    expect(revalidateTag).toHaveBeenNthCalledWith(12, "tattooCotizar", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(6, "scenicLanding", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(7, "scenicSheetCopy", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(8, "tattooLanding", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(9, "tattooPortfolioCopy", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(10, "tattooDesignsCopy", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(11, "tattooSobreMi", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(12, "tattooCuidados", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(13, "tattooCotizar", "max");
+  });
+
+  it("expires the arte page copy tags", async () => {
+    for (const type of ["arteLanding", "arteGalleryCopy", "arteWorkDetailCopy", "arteSobreMi", "arteTienda"]) {
+      await post(`http://localhost/api/revalidate?secret=s3cr3t`, { _type: type });
+    }
+
+    expect(revalidateTag).toHaveBeenNthCalledWith(1, "arteLanding", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(2, "arteGalleryCopy", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(3, "arteWorkDetailCopy", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(4, "arteSobreMi", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(5, "arteTienda", "max");
   });
 
   it("ignores document types that are not tagged yet", async () => {

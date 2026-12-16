@@ -20,7 +20,9 @@ export const TRAJECTORY_QUERY = defineQuery(`*[_type == "trajectory" && isPublis
   currentShows[]{ title, venue, year, date },
   pastShows[]{ title, venue, year },
   education[]{ title, meta },
-  awards[]{ title, meta }
+  awards[]{ title, meta },
+  pageEyebrow, pageTitle, pageTitleEm, pageLead, currentLabel,
+  showsHeading, educationHeading, awardsHeading, ctaContactLabel, ctaAboutLabel
 }`);
 
 export const GUIDE_REVALIDATE_SECONDS = 300;

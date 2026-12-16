@@ -433,10 +433,16 @@ export function refreshFeaturedWorks(sheets: ScenicWork[]): FeaturedWork[] {
     if (!sheet) return item;
 
     const paragraphs = summaryParagraphs(sheet);
+    const cover = sheet.media?.image?.src
+      ? sheet.media.image
+      : sheet.media?.poster?.src
+        ? sheet.media.poster
+        : null;
 
     return {
       ...item,
       work: sheet,
+      ...(cover ? { cover } : {}),
       intro: paragraphs.length > 0 ? paragraphs : item.intro,
       artDirection:
         item.artDirection !== undefined

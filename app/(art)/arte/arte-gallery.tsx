@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import styles from "./arte.module.css";
 import { Glyph, GlyphPair } from "@/app/_components/shared/Glyph";
+import type { ArteGalleryCopy } from "@/app/_lib/arte/arte-pages";
 import {
   arteCategories,
   arteCountLabel,
@@ -17,6 +18,7 @@ const instagramUrl = "https://www.instagram.com/pajaro_maca/";
 
 interface ArteGalleryProps {
   works: ArteWork[];
+  copy?: ArteGalleryCopy | null;
 }
 
 /**
@@ -25,7 +27,7 @@ interface ArteGalleryProps {
  * behaviour — arrow keys, Escape, scroll lock and focus return — implemented
  * with React state instead of DOM APIs.
  */
-export function ArteGallery({ works }: ArteGalleryProps) {
+export function ArteGallery({ works, copy = null }: ArteGalleryProps) {
   const [category, setCategory] = useState<ArteCategoryFilter>("Todas");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const reducedMotion = useReducedMotion();
@@ -97,7 +99,7 @@ export function ArteGallery({ works }: ArteGalleryProps) {
 
       {visible.length === 0 ? (
         <p className={styles.emptyGallery}>
-          Todavía no hay obras en esta categoría.
+          {copy?.emptyLabel || "Todavía no hay obras en esta categoría."}
         </p>
       ) : (
         <div className={styles.gallery} key={category}>
@@ -144,8 +146,8 @@ export function ArteGallery({ works }: ArteGalleryProps) {
       )}
 
       <p className={styles.curationNote}>
-        Agrupaciones curatoriales propuestas para esta selección. Las piezas sin
-        título confirmado se presentan como «Sin título».
+        {copy?.curationNote ||
+          "Agrupaciones curatoriales propuestas para esta selección. Las piezas sin título confirmado se presentan como «Sin título»."}
       </p>
 
       <dialog
@@ -174,7 +176,7 @@ export function ArteGallery({ works }: ArteGalleryProps) {
                 ? ""
                 : `${String(activeIndex + 1).padStart(2, "0")} / ${String(visible.length).padStart(2, "0")}`}
             </span>
-            <span>PÁJARO MACA · OBRA VISUAL</span>
+            <span>{copy?.viewerEyebrow || "PÁJARO MACA · OBRA VISUAL"}</span>
             <button
               type="button"
               className={styles.viewerClose}
@@ -228,7 +230,7 @@ export function ArteGallery({ works }: ArteGalleryProps) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <GlyphPair kind="up-right">Consultar por esta obra</GlyphPair>
+              <GlyphPair kind="up-right">{copy?.consultLabel || "Consultar por esta obra"}</GlyphPair>
             </a>
           </div>
         </div>

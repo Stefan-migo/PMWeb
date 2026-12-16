@@ -5,6 +5,11 @@ import { revalidateSecret } from "@/sanity/env";
 /** Sanity document types whose fetches are tagged, mapped to their Next cache tag. */
 const TAGS_BY_TYPE: Record<string, string> = {
   artwork: "artwork",
+  arteLanding: "arteLanding",
+  arteGalleryCopy: "arteGalleryCopy",
+  arteWorkDetailCopy: "arteWorkDetailCopy",
+  arteSobreMi: "arteSobreMi",
+  arteTienda: "arteTienda",
   tattoo: "tattoo",
   tattooLanding: "tattooLanding",
   tattooPortfolioCopy: "tattooPortfolioCopy",
@@ -17,7 +22,8 @@ const TAGS_BY_TYPE: Record<string, string> = {
   aftercareGuide: "aftercareGuide",
   quoteGuide: "quoteGuide",
   trajectory: "trajectory",
-  scenicCopy: "scenicCopy",
+  scenicLanding: "scenicLanding",
+  scenicSheetCopy: "scenicSheetCopy",
 };
 
 function sameSecret(candidate: string, expected: string): boolean {

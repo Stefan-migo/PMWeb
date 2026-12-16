@@ -130,6 +130,12 @@ export type ScenicWork = {
   sourcePages: number[];
   /** What the photograph should be, until the artist provides the files. */
   mediaPlaceholder: string;
+  /** Media uploaded to Sanity for this work (image, poster or video). */
+  media?: {
+    image?: { src: string; alt: string };
+    poster?: { src: string; alt: string };
+    videoUrl?: string | null;
+  } | null;
 };
 
 export const works: ScenicWork[] = [

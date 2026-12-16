@@ -8,6 +8,7 @@ import {
 } from "@/app/_lib/arte/arte-source";
 import { ImageLightbox } from "@/app/_components/shared/ImageLightbox";
 import { Reveal } from "@/app/_components/shared/Reveal";
+import { getArteWorkDetailCopy } from "@/app/_lib/arte/arte-pages";
 
 export async function generateStaticParams() {
   const slugs = await getArteWorkSlugs();
@@ -46,16 +47,19 @@ export default async function ArtworkPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const work = await getArteWorkDetail(slug);
+  const [work, copy] = await Promise.all([
+    getArteWorkDetail(slug),
+    getArteWorkDetailCopy().catch(() => null),
+  ]);
 
   if (!work) {
     return (
       <div className="py-24 px-4 text-center">
         <h1 className="font-[family-name:var(--font-cormorant)] text-2xl font-semibold mb-4">
-          Obra no encontrada
+          {copy?.notFoundTitle || "Obra no encontrada"}
         </h1>
         <Link href="/arte/galeria" className="text-[#78716c] hover:text-[#1c1917] transition-colors">
-          Volver a la galer&iacute;a
+          {copy?.notFoundBackLabel || "Volver a la galería"}
         </Link>
       </div>
     );
@@ -74,7 +78,7 @@ export default async function ArtworkPage({
             className="inline-flex items-center gap-2 text-[#78716c] hover:text-[#1c1917] transition-colors mb-8 focus-visible:outline-2 focus-visible:outline-[#1c1917] focus-visible:outline-offset-2"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            Volver a la galer&iacute;a
+            {copy?.backLabel || "Volver a la galería"}
           </Link>
         </Reveal>
 
@@ -120,7 +124,7 @@ export default async function ArtworkPage({
           <Reveal delay={0.2}>
             <div className="mt-16">
               <h2 className="font-[family-name:var(--font-cormorant)] text-2xl font-semibold mb-6">
-                Obras Relacionadas
+                {copy?.relatedHeading || "Obras Relacionadas"}
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {relatedWorks.map((related) => (
