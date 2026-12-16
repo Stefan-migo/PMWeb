@@ -5,16 +5,6 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "*.cdninstagram.com",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "*.fbcdn.net",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
         hostname: "cdn.sanity.io",
         pathname: "/**",
       },
@@ -55,7 +45,7 @@ const nextConfig: NextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-               "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://*.cdninstagram.com https://*.fbcdn.net https://cdn.sanity.io data: blob:; connect-src 'self' https://va.vercel-scripts.com https://*.sanity.io wss://*.sanity.io; media-src 'self' https://cdn.sanity.io blob:; font-src 'self'; frame-ancestors 'none';",
+               "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://cdn.sanity.io data: blob:; connect-src 'self' https://va.vercel-scripts.com https://*.sanity.io wss://*.sanity.io; media-src 'self' https://cdn.sanity.io blob:; font-src 'self'; frame-ancestors 'none';",
           },
           {
             key: "Strict-Transport-Security",

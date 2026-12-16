@@ -40,14 +40,15 @@ describe("Sanity in next.config.ts", () => {
     expect(directive(policy, "connect-src")).toContain("https://*.sanity.io");
   });
 
-  it("keeps the Instagram media hosts and the self-only default without the retired R2/Supabase hosts", async () => {
+  it("keeps the self-only default without the retired R2/Supabase/Instagram media hosts", async () => {
     const policy = await csp();
 
     expect(directive(policy, "default-src")).toBe("default-src 'self'");
     expect(directive(policy, "media-src")).toContain("https://cdn.sanity.io");
     expect(directive(policy, "media-src")).toContain("blob:");
-    expect(directive(policy, "img-src")).toContain("https://*.cdninstagram.com");
-    expect(directive(policy, "img-src")).toContain("https://*.fbcdn.net");
+    expect(directive(policy, "img-src")).toContain("https://cdn.sanity.io");
+    expect(directive(policy, "img-src")).not.toContain("cdninstagram.com");
+    expect(directive(policy, "img-src")).not.toContain("fbcdn.net");
     expect(directive(policy, "img-src")).not.toContain("r2.dev");
     expect(directive(policy, "img-src")).not.toContain("supabase.co");
     expect(directive(policy, "connect-src")).not.toContain("r2.cloudflarestorage.com");
