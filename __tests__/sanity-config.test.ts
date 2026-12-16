@@ -46,6 +46,8 @@ describe("Sanity in next.config.ts", () => {
     const policy = await csp();
 
     expect(directive(policy, "default-src")).toBe("default-src 'self'");
+    expect(directive(policy, "media-src")).toContain("https://cdn.sanity.io");
+    expect(directive(policy, "media-src")).toContain("blob:");
     expect(directive(policy, "img-src")).toContain("*.r2.dev");
     expect(directive(policy, "img-src")).toContain("*.supabase.co");
     expect(directive(policy, "connect-src")).toContain("https://*.r2.cloudflarestorage.com");

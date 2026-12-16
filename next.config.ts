@@ -54,7 +54,7 @@ const nextConfig: NextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-               "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' *.r2.dev *.supabase.co https://*.cdninstagram.com https://*.fbcdn.net https://cdn.sanity.io data: blob:; connect-src 'self' https://*.r2.cloudflarestorage.com https://va.vercel-scripts.com https://*.sanity.io wss://*.sanity.io; font-src 'self'; frame-ancestors 'none';",
+               "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' *.r2.dev *.supabase.co https://*.cdninstagram.com https://*.fbcdn.net https://cdn.sanity.io data: blob:; connect-src 'self' https://*.r2.cloudflarestorage.com https://va.vercel-scripts.com https://*.sanity.io wss://*.sanity.io; media-src 'self' https://cdn.sanity.io blob:; font-src 'self'; frame-ancestors 'none';",
           },
           {
             key: "Strict-Transport-Security",
