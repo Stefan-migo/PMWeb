@@ -2,11 +2,8 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./e2e",
-  // This suite is not parallel-safe: the CMS journeys mutate a shared remote
-  // Supabase database and upload to R2. Parallel workers race each other
-  // (concurrent creates/deletes, and R2 uploads hitting their 30s abort
-  // timeout under load), which produced false failures in `npm run test:all`.
-  // Keep execution serial everywhere, not only in CI.
+  // Keep execution serial everywhere, not only in CI: the journeys read
+  // remote Sanity content and share a single local/production server.
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
@@ -16,8 +13,7 @@ export default defineConfig({
   // impossible to attribute to a test, a skip, or a server crash.
   reporter: [["html"], ["line"]],
   use: {
-    // Allow targeting an alternate server (e.g. a local-Supabase instance on
-    // another port) without editing .env.local.
+    // Allow targeting an alternate server without editing .env.local.
     baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3000",
     // Retain the trace of every failure, not only of the first retry: the retries
     // were failing identically, so the interesting evidence was the first attempt.

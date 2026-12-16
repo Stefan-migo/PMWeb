@@ -99,10 +99,6 @@ export default function RootLayout({
       lang="es"
       className={`${inter.variable} ${spaceGrotesk.variable} ${cormorant.variable} ${bebasNeue.variable}`}
     >
-      <head>
-        <link rel="preconnect" href="https://*.r2.dev" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://*.r2.dev" />
-      </head>
       <body className="min-h-screen antialiased">
         {children}
         <Analytics />
