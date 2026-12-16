@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import SobreMiPage from "../app/(tattoo)/tatuajes/sobre-mi/page";
 
 // This suite pins the approved fallback copy: keep Sanity out of the unit run.
-vi.mock("@/app/_lib/tattoo/tattoo-copy", () => ({ getTattooCopy: async () => null }));
+vi.mock("@/app/_lib/tattoo/tattoo-copy", () => ({ getTattooSobreMi: async () => null }));
 
 /**
  * The page is an async server component: it awaits the editable copy from

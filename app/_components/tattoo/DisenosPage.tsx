@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { AvailableDesign } from "@/app/_lib/tattoo/designs";
-import type { TattooCopy } from "@/app/_lib/tattoo/tattoo-copy";
+import type { TattooDesignsCopy } from "@/app/_lib/tattoo/tattoo-copy";
 import { Glyph, GlyphPair } from "@/app/_components/shared/Glyph";
 import { TattooBreadcrumb, TattooPageCta, TattooPageIntro } from "@/app/_components/tattoo/TattooSubpage";
 import "./DisenosPage.css";
@@ -13,7 +13,7 @@ type Filter = "todos" | "disponible" | "reservado";
 
 type DisenosPageProps = {
   designs: AvailableDesign[];
-  copy?: TattooCopy | null;
+  copy?: TattooDesignsCopy | null;
 };
 
 const DEFAULT_PROCESS_STEPS = [

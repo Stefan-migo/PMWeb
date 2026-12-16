@@ -6,7 +6,12 @@ import { revalidateSecret } from "@/sanity/env";
 const TAGS_BY_TYPE: Record<string, string> = {
   artwork: "artwork",
   tattoo: "tattoo",
-  tattooCopy: "tattooCopy",
+  tattooLanding: "tattooLanding",
+  tattooPortfolioCopy: "tattooPortfolioCopy",
+  tattooDesignsCopy: "tattooDesignsCopy",
+  tattooSobreMi: "tattooSobreMi",
+  tattooCuidados: "tattooCuidados",
+  tattooCotizar: "tattooCotizar",
   scenicWork: "scenicWork",
   pageContent: "pageContent",
   aftercareGuide: "aftercareGuide",

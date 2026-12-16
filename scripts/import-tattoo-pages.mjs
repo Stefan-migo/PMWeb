@@ -1,47 +1,50 @@
 #!/usr/bin/env node
 /**
- * One-off import of the editable copy and images of the Tatuajes section.
+ * One-off import of the editable pages of the Tatuajes section.
  *
- * Creates the `tattooCopy` document with the approved copy and uploads the
- * hero carousel images and the Sobre mí photo to cdn.sanity.io using the
- * logged-in Sanity CLI user. No tokens are read or printed.
+ * Creates one document per route (`tattooLanding`, `tattooPortfolioCopy`,
+ * `tattooDesignsCopy`, `tattooSobreMi`, `tattooCuidados`, `tattooCotizar`)
+ * with the approved copy. Images reuse the assets already uploaded to the
+ * project; no tokens are read or printed.
  *
- * Run: node scripts/import-tattoo-copy.mjs
+ * Run: node scripts/import-tattoo-pages.mjs
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 const PROJECT_ID = "q99vq6fn";
 const DATASET = "production";
 const SANITY_CLI = "sanity@6.28.2";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const publicAsset = (relative) => {
-  const file = path.join(root, "public", relative);
-  if (!existsSync(file)) throw new Error(`Missing image: ${file}`);
-  return {
-    _type: "image",
-    _sanityAsset: `image@${pathToFileURL(file).href}`,
-  };
-};
 
-const doc = {
-  _id: "tattooCopy",
-  _type: "tattooCopy",
-  title: "Tatuajes · textos e imágenes",
+const imageRef = (ref, alt) => ({
+  _type: "image",
+  asset: { _type: "reference", _ref: ref },
+  alt,
+});
+
+const block = (key, text) => ({
+  _key: key,
+  _type: "block",
+  children: [{ _key: `${key}-span`, _type: "span", marks: [], text }],
+  markDefs: [],
+  style: "normal",
+});
+
+const landing = {
+  _id: "tattooLanding",
+  _type: "tattooLanding",
+  title: "Landing Page",
   isPublished: true,
   heroImages: [
-    { _key: "hero-1", ...publicAsset("design/tatuajes-redesign/tattoo-2.webp"), alt: "Tatuaje botánico sobre el hombro" },
-    { _key: "hero-2", ...publicAsset("design/tatuajes-redesign/tattoo-1.webp"), alt: "Tatuaje de corazón y flores" },
-    { _key: "hero-3", ...publicAsset("design/tatuajes-redesign/tattoo-4.webp"), alt: "Tatuaje de ave en vuelo" },
+    { _key: "hero-1", ...imageRef("image-e49f099a70c1a96750fbecf4afb86ebf2f1ed3ec-1800x1013-webp", "Tatuaje botánico sobre el hombro") },
+    { _key: "hero-2", ...imageRef("image-4af9641077d9d879460adf09c4621f473d78f50e-1800x1013-webp", "Tatuaje de corazón y flores") },
+    { _key: "hero-3", ...imageRef("image-d370b43ddc52f1c1bb030cd96e190c109bc54f40-1800x1013-webp", "Tatuaje de ave en vuelo") },
   ],
-  aboutImage: {
-    ...publicAsset("design/tatuajes-redesign/tattoo-detail.webp"),
-    alt: "Detalle de un tatuaje ornamental realizado por Pájaro Maca",
-  },
   landingIntroClaim: "Un trazo. Una historia. Tu piel.",
   landingIntroNote: "Diseños pensados para acompañarte por mucho tiempo.",
   landingWorkEyebrow: "01 / Trabajo reciente",
@@ -66,6 +69,7 @@ const doc = {
     "Cada sesión comienza escuchando tu idea. Juntos definimos el lenguaje visual, la ubicación y el tamaño para que el resultado se sienta verdaderamente tuyo.",
   landingAboutCta: "Conoce mi universo",
   landingAboutLocation: "Villarrica, Chile",
+  landingAboutImage: imageRef("image-0ba423135df25e397b3650580945264ba5d0ad5b-1800x1013-webp", "Tatuaje floral en las piernas"),
   landingQuoteEyebrow: "04 / Tu idea, el primer paso",
   landingQuoteTitle: "Todo empieza",
   landingQuoteTitleEm: "con un «¿y si…?»",
@@ -83,6 +87,13 @@ const doc = {
     "Cuida tu tatuaje desde el primer día. La guía completa te acompaña paso a paso durante la cicatrización.",
   landingCareCta: "Leer guía de cuidados",
   landingCarePoints: ["Lava suavemente", "Hidrata con una capa fina", "Evita sol, piscinas y fricción"],
+};
+
+const portfolio = {
+  _id: "tattooPortfolioCopy",
+  _type: "tattooPortfolioCopy",
+  title: "Portafolio · textos",
+  isPublished: true,
   portfolioEyebrow: "01 / TRABAJO EN PIEL",
   portfolioTitle: "Portafolio",
   portfolioTitleEm: "en la piel.",
@@ -95,6 +106,13 @@ const doc = {
   portfolioCtaTitle: "Hagámosle",
   portfolioCtaTitleEm: "un lugar.",
   portfolioCtaLabel: "Hablemos de tu idea",
+};
+
+const designs = {
+  _id: "tattooDesignsCopy",
+  _type: "tattooDesignsCopy",
+  title: "Diseños disponibles · textos",
+  isPublished: true,
   designsEyebrow: "02 / DISEÑOS DISPONIBLES",
   designsTitle: "Una idea",
   designsTitleEm: "esperando encontrarte.",
@@ -114,10 +132,29 @@ const doc = {
   designsCtaTitle: "Del papel a",
   designsCtaTitleEm: "tu piel.",
   designsCtaLabel: "Consultar un diseño",
+};
+
+const sobreMi = {
+  _id: "tattooSobreMi",
+  _type: "tattooSobreMi",
+  title: "Sobre mí",
+  isPublished: true,
+  aboutImage: imageRef("image-79e7394dcb1576bf901878f3ee2c24878596cde4-1080x1080-webp", "Detalle de un tatuaje ornamental realizado por Pájaro Maca"),
   aboutImageLabel: "El detalle también cuenta una historia.",
   aboutEyebrow: "03 / Sobre mí",
   aboutTitle: "Mi trazo.",
   aboutTitleEm: "Tu historia.",
+  aboutStory: [
+    block("tattoo-p1", "Soy tatuadora y artista visual."),
+    block(
+      "tattoo-p2",
+      "Mi pasión por el arte me llevó a especializarme en diseños personalizados que cuentan historias únicas en la piel de cada persona.",
+    ),
+    block(
+      "tattoo-p3",
+      "Cada tatuaje es una colaboración entre tú y yo. Me gusta conocer la historia detrás de cada diseño antes de empezar a tatuar.",
+    ),
+  ],
   aboutPlaceEyebrow: "01 / Dónde",
   aboutPlaceTitle: "Villarrica, Chile",
   aboutPlaceText: "Diseño personalizado, en el sur.",
@@ -140,6 +177,13 @@ const doc = {
   aboutCtaTitle: "Lo creamos",
   aboutCtaTitleEm: "juntos.",
   aboutCtaLabel: "Hablemos de tu idea",
+};
+
+const cuidados = {
+  _id: "tattooCuidados",
+  _type: "tattooCuidados",
+  title: "Cuidados · textos",
+  isPublished: true,
   careEyebrow: "04 / Después de la sesión",
   careTitle: "El cuidado también",
   careTitleEm: "arte.",
@@ -171,6 +215,13 @@ const doc = {
   careContactText:
     "Si tienes dudas sobre tu sesión o el proceso de cicatrización, puedes escribirme. Para síntomas de alarma, consulta siempre a un profesional de salud.",
   careContactCta: "Consultar por WhatsApp",
+};
+
+const cotizar = {
+  _id: "tattooCotizar",
+  _type: "tattooCotizar",
+  title: "Cómo cotizar · textos",
+  isPublished: true,
   quoteEyebrow: "05 / El primer paso",
   quoteTitle: "Cuéntame",
   quoteTitleEm: "tu idea.",
@@ -193,11 +244,12 @@ const doc = {
   quoteFaqTitleEm: "preguntabas…",
 };
 
-const dir = mkdtempSync(path.join(tmpdir(), "sanity-tattoo-copy-"));
-const file = path.join(dir, "tattoo-copy.ndjson");
-writeFileSync(file, JSON.stringify(doc) + "\n");
+const documents = [landing, portfolio, designs, sobreMi, cuidados, cotizar];
+const dir = mkdtempSync(path.join(tmpdir(), "sanity-tattoo-pages-"));
+const file = path.join(dir, "tattoo-pages.ndjson");
+writeFileSync(file, documents.map((doc) => JSON.stringify(doc)).join("\n") + "\n");
 
-console.log(`Importing tattooCopy into ${PROJECT_ID}/${DATASET}`);
+console.log(`Importing ${documents.length} tattoo page documents into ${PROJECT_ID}/${DATASET}`);
 
 execFileSync(
   "npx",
@@ -205,4 +257,4 @@ execFileSync(
   { cwd: root, stdio: "inherit", input: "y\n" },
 );
 
-console.log("Tattoo copy import finished.");
+console.log("Tattoo pages import finished.");

@@ -3,8 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/app/_components/shared/Reveal";
 import { PageSections } from "@/app/_components/shared/PageSections";
-import { getPageContent } from "@/app/_lib/pages/page-content";
-import { getTattooCopy } from "@/app/_lib/tattoo/tattoo-copy";
+import { getTattooSobreMi } from "@/app/_lib/tattoo/tattoo-copy";
 import { TattooMark } from "@/app/_components/tattoo/TattooMark";
 import { TattooBreadcrumb, TattooPageCta } from "@/app/_components/tattoo/TattooSubpage";
 import "./SobreMiPage.css";
@@ -20,11 +19,11 @@ const styles = ["Blackwork", "Dotwork", "Geométrico", "Neo-tradicional", "Linew
 export default async function SobreMiPage() {
   // Copy edited in Sanity (pageContent route tatuajes/sobre-mi); the approved
   // text below stays as the fallback when nothing is published.
-  const [story, copy] = await Promise.all([
-    getPageContent("tatuajes/sobre-mi").catch(() => null),
-    getTattooCopy().catch(() => null),
-  ]);
+  const copy = await getTattooSobreMi().catch(() => null);
   const stylesList = copy?.universeStyles?.length ? copy.universeStyles : styles;
+  const story = copy?.aboutStory?.length
+    ? [{ heading: "", paragraphs: copy.aboutStory, image: null }]
+    : null;
 
   return (
     <div className="tattoo-subpage tp-sobre-mi">
@@ -53,7 +52,7 @@ export default async function SobreMiPage() {
               <em>{copy?.aboutTitleEm || "Tu historia."}</em>
             </h1>
             {story ? (
-              <PageSections sections={story.sections} />
+              <PageSections sections={story} />
             ) : (
               <>
                 <p className="tp-sobre-mi__opening">

@@ -6,7 +6,7 @@ import { TattooMark } from "@/app/_components/tattoo/TattooMark";
 import { TattooBreadcrumb, TattooPageIntro } from "@/app/_components/tattoo/TattooSubpage";
 import { whatsAppLink } from "@/app/_lib/tattoo/contact";
 import { CopyLines } from "@/app/_components/tattoo/CopyLines";
-import type { TattooCopy } from "@/app/_lib/tattoo/tattoo-copy";
+import type { TattooCuidadosCopy } from "@/app/_lib/tattoo/tattoo-copy";
 import "./CuidadosPage.css";
 
 const defaultStages = [
@@ -48,7 +48,7 @@ type CuidadosPageProps = {
   /** Stages and things to avoid edited in Sanity; the approved copy is the default. */
   stages?: { tab: string; title: string; text: string; eyebrow?: string }[];
   avoid?: string[];
-  copy?: TattooCopy | null;
+  copy?: TattooCuidadosCopy | null;
 };
 
 export function CuidadosPage({ stages = defaultStages, avoid = defaultAvoid, copy = null }: CuidadosPageProps = {}) {
