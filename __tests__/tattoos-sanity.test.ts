@@ -113,7 +113,7 @@ describe("getAvailableDesigns", () => {
     expect(await getAvailableDesigns(failing)).toEqual(availableDesigns);
   });
 
-  it("lists only designs offered from Sanity and keeps the reserved one out", async () => {
+  it("lists the designs offered from Sanity and keeps the reserved one visible as Reservado", async () => {
     const designs = await getAvailableDesigns(
       loader([
         doc({ id: "portfolio", title: "Solo portafolio", isDesign: false }),
@@ -128,10 +128,11 @@ describe("getAvailableDesigns", () => {
       ]),
     );
 
-    expect(designs.map((design) => design.id)).toEqual(["design"]);
+    expect(designs.map((design) => design.id)).toEqual(["design", "reservado"]);
     expect(designs[0].name).toBe("Diseño disponible");
     expect(designs[0].status).toBe("Disponible");
     expect(designs[0].size).toBe("Mediana");
     expect(designs[0].detail).toBe("Listo para reservar");
+    expect(designs[1].status).toBe("Reservado");
   });
 });

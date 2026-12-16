@@ -116,18 +116,13 @@ export function toPortfolioImages(records: Tattoo[]): TattooImage[] {
 
 export function toAvailableDesigns(records: Tattoo[]): AvailableDesign[] {
   return records
-    .filter(
-      (record) =>
-        record.is_design !== false &&
-        record.is_available !== false &&
-        record.availability !== "Reservado",
-    )
+    .filter((record) => record.is_design !== false)
     .map((record) => ({
       id: String(record.id),
       src: record.image_path,
       alt: record.title,
       name: record.title,
-      status: "Disponible",
+      status: record.availability === "Reservado" ? "Reservado" : "Disponible",
       detail: record.description || "Pieza adaptable a tu tamaño y ubicación.",
       style: record.style || undefined,
       size: record.size ?? undefined,

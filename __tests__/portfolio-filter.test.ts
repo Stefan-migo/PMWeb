@@ -83,14 +83,14 @@ describe("the local collection is a fallback, not data", () => {
     });
   });
 
-  it("hides reserved database pieces from the available catalogue", () => {
+  it("keeps reserved database pieces in the catalogue with their status", () => {
     const reserved: Tattoo[] = [
       { ...databaseRecords[0], availability: "Reservado" },
       { ...databaseRecords[0], id: 13, availability: "Disponible" },
     ];
+    const designs = designsForSource(reserved, "database");
 
-    expect(designsForSource(reserved, "database").map((design) => design.id)).toEqual([
-      "13",
-    ]);
+    expect(designs.map((design) => design.id)).toEqual(["12", "13"]);
+    expect(designs.map((design) => design.status)).toEqual(["Reservado", "Disponible"]);
   });
 });
