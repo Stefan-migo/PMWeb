@@ -6,12 +6,12 @@ import {
   getScenicWorks,
   toScenicWorks,
   type ScenicDocsLoader,
-  type ScenicMediaDoc,
+  type ScenicWorkDoc,
 } from "@/app/_lib/queries/scenic";
 
 const CDN = "https://cdn.sanity.io/images/q99vq6fn/production";
 
-const doc = (overrides: Partial<ScenicMediaDoc> = {}): ScenicMediaDoc => ({
+const doc = (overrides: Partial<ScenicWorkDoc> = {}): ScenicWorkDoc => ({
   id: "scenic-work-1",
   title: "Tensión Superficial",
   slug: "tension-superficial",
@@ -25,7 +25,7 @@ const doc = (overrides: Partial<ScenicMediaDoc> = {}): ScenicMediaDoc => ({
   ...overrides,
 });
 
-const loader = (docs: ScenicMediaDoc[]): ScenicDocsLoader => async () => docs;
+const loader = (docs: ScenicWorkDoc[]): ScenicDocsLoader => async () => docs;
 const failing: ScenicDocsLoader = async () => {
   throw new Error("Sanity unreachable");
 };

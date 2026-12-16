@@ -420,3 +420,36 @@ export function workSheetCredits(work: ScenicWork): Array<{ role: string; person
     ...(work.duration ? [{ role: "Duración", person: work.duration }] : []),
   ];
 }
+
+/**
+ * Landing presentation refreshed with the sheets edited in Sanity.
+ *
+ * Presentation (covers, photos, category) stays static; the work text comes
+ * from the sheets. Items without a published sheet keep their static data.
+ */
+export function refreshFeaturedWorks(sheets: ScenicWork[]): FeaturedWork[] {
+  return featuredWorks.map((item) => {
+    const sheet = sheets.find((work) => work.slug === item.work.slug);
+    if (!sheet) return item;
+
+    const paragraphs = summaryParagraphs(sheet);
+
+    return {
+      ...item,
+      work: sheet,
+      intro: paragraphs.length > 0 ? paragraphs : item.intro,
+      artDirection:
+        item.artDirection !== undefined
+          ? (sheet.artDirectionNote ?? item.artDirection)
+          : item.artDirection,
+    };
+  });
+}
+
+export function refreshOtherWorks(sheets: ScenicWork[]): OtherWork[] {
+  return otherWorks.map((item) => {
+    const sheet = sheets.find((work) => work.slug === item.slug);
+    if (!sheet) return item;
+    return { ...item, title: sheet.title, period: sheet.yearLabel };
+  });
+}

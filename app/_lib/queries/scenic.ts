@@ -17,7 +17,7 @@ export type ScenicWork = {
 };
 
 /** Scenic work document shape returned by the GROQ query in `sanity/queries/scenic.ts`. */
-export interface ScenicMediaDoc {
+export interface ScenicWorkDoc {
   id?: string | null;
   title?: string | null;
   slug?: string | null;
@@ -28,12 +28,22 @@ export interface ScenicMediaDoc {
   alt?: string | null;
   videoUrl?: string | null;
   posterUrl?: string | null;
+  kind?: string | null;
+  yearLabel?: string | null;
+  entity?: string | null;
+  place?: string | null;
+  credits?: Array<{ role?: string | null; person?: string | null }> | null;
+  macarenaRoles?: (string | null)[] | null;
+  duration?: string | null;
+  premiered?: boolean | null;
+  artDirectionNote?: string | null;
+  cast?: (string | null)[] | null;
 }
 
-export type ScenicDocsLoader = () => Promise<ScenicMediaDoc[]>;
+export type ScenicDocsLoader = () => Promise<ScenicWorkDoc[]>;
 
 /** Maps Sanity scenic works to the media items the scenic gallery appends. */
-export function toScenicWorks(docs: ScenicMediaDoc[]): ScenicWork[] {
+export function toScenicWorks(docs: ScenicWorkDoc[]): ScenicWork[] {
   return (docs ?? [])
     .map((doc, index) => {
       const title = doc.title?.trim() || "Sin título";
@@ -61,7 +71,7 @@ export function toScenicWorks(docs: ScenicMediaDoc[]): ScenicWork[] {
     .filter((work) => work.media_url.length > 0);
 }
 
-async function loadFromSanity(): Promise<ScenicMediaDoc[]> {
+async function loadFromSanity(): Promise<ScenicWorkDoc[]> {
   const { fetchScenicWorkDocs } = await import("@/sanity/queries/scenic");
   return fetchScenicWorkDocs();
 }

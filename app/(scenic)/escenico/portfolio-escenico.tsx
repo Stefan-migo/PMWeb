@@ -13,6 +13,7 @@ import {
 import type { CSSProperties, MouseEvent as ReactMouseEvent } from "react";
 import styles from "./escenico.module.css";
 import type { ScenicCopy } from "@/app/_lib/scenic/scenic-copy";
+import type { OtherWork } from "@/app/_lib/scenic/portfolio";
 import {
   featuredWorks,
   galleryCopy,
@@ -85,6 +86,9 @@ type PortfolioEscenicoProps = {
   about?: ScenicAbout;
   /** Section copy edited in Sanity (pageContent sections carry the «Mi mirada» block). */
   copy?: ScenicCopy | null;
+  /** Landing works with their sheet text refreshed from Sanity. */
+  featured?: FeaturedWork[];
+  other?: OtherWork[];
 };
 
 function subtitleFor(item: FeaturedWork): string | undefined {
@@ -150,7 +154,13 @@ function WorkCard({
   );
 }
 
-export function PortfolioEscenico({ media = [], about, copy }: PortfolioEscenicoProps) {
+export function PortfolioEscenico({
+  media = [],
+  about,
+  copy,
+  featured = featuredWorks,
+  other = otherWorks,
+}: PortfolioEscenicoProps) {
   const [activeWork, setActiveWork] = useState<FeaturedWork | null>(null);
   const [gallery, setGallery] = useState<GalleryState | null>(null);
   const [slideIndex, setSlideIndex] = useState(0);
@@ -574,14 +584,14 @@ export function PortfolioEscenico({ media = [], about, copy }: PortfolioEscenico
           <p>{copy?.works.intro || sections.works.intro}</p>
         </div>
 
-        {featuredWorks
+        {featured
           .filter((item) => item.feature)
           .map((item) => (
             <WorkCard key={item.work.slug} item={item} onOpen={openWork} feature />
           ))}
 
         <div className={styles.workGrid}>
-          {featuredWorks
+          {featured
             .filter((item) => !item.feature)
             .map((item) => (
               <WorkCard key={item.work.slug} item={item} onOpen={openWork} />
@@ -590,7 +600,7 @@ export function PortfolioEscenico({ media = [], about, copy }: PortfolioEscenico
 
         <div className={styles.otherWorks}>
           <p className={styles.eyebrow} data-reveal>OTROS CRUCES CREATIVOS</p>
-          {otherWorks.map((item) => (
+          {other.map((item) => (
             <Link key={item.slug} href={`/escenico/${item.slug}`} className={styles.otherRow} data-reveal>
               <span>{item.period}</span>
               <h3>{item.title}</h3>

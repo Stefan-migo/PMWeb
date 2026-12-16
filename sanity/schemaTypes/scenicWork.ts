@@ -43,7 +43,65 @@ export const scenicWork: SchemaTypeDefinition = {
       options: { hotspot: true },
       description: "Imagen fija que se ve antes de reproducir el video.",
     },
-    { name: "description", title: "Descripción", type: "text", rows: 4 },
+    { name: "description", title: "Resumen de la obra", type: "text", rows: 6 },
+    {
+      name: "kind",
+      title: "Tipo",
+      type: "string",
+      options: {
+        list: [
+          { title: "Obra", value: "obra" },
+          { title: "Videoclip", value: "videoclip" },
+          { title: "Espacio", value: "espacio" },
+        ],
+      },
+      initialValue: "obra",
+    },
+    {
+      name: "yearLabel",
+      title: "Periodo (tal como se escribe)",
+      type: "string",
+      description: "Por ejemplo: 2025-2026.",
+    },
+    { name: "entity", title: "Compañía, colectivo o artista", type: "string" },
+    { name: "place", title: "Lugar", type: "string" },
+    {
+      name: "credits",
+      title: "Créditos de otras personas",
+      type: "array",
+      of: [
+        {
+          type: "object",
+          name: "credit",
+          fields: [
+            { name: "role", title: "Rol", type: "string", validation: required },
+            { name: "person", title: "Persona", type: "string", validation: required },
+          ],
+          preview: { select: { title: "role", subtitle: "person" } },
+        },
+      ],
+    },
+    {
+      name: "macarenaRoles",
+      title: "Roles de Macarena",
+      type: "array",
+      of: [{ type: "string" }],
+    },
+    { name: "duration", title: "Duración", type: "string" },
+    {
+      name: "premiered",
+      title: "Estrenada",
+      type: "boolean",
+      description: "Sólo si la fuente o la artista confirman el estreno.",
+      initialValue: false,
+    },
+    { name: "artDirectionNote", title: "Nota de dirección de arte", type: "text", rows: 5 },
+    {
+      name: "cast",
+      title: "Elenco / intérpretes",
+      type: "array",
+      of: [{ type: "string" }],
+    },
     { name: "projectLabel", title: "Proyecto o dirección", type: "string" },
     {
       name: "year",
