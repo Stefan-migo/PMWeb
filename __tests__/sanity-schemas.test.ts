@@ -1,0 +1,133 @@
+/**
+ * Sanity schema contract.
+ *
+ * The artist edits arte, tatuajes and escénico from the Studio, so the three
+ * document types must expose the fields the public pages read: texts, image
+ * with alternative text, ordering and publish visibility.
+ */
+import { describe, it, expect } from "vitest";
+import { schemaTypes } from "@/sanity/schemaTypes";
+
+type SchemaField = {
+  name: string;
+  type: string;
+  title?: string;
+  description?: string;
+  initialValue?: unknown;
+  options?: { list?: unknown; hotspot?: boolean; accept?: string };
+  fields?: SchemaField[];
+  validation?: (rule: unknown) => unknown;
+};
+
+type SchemaDoc = {
+  name: string;
+  title?: string;
+  type: string;
+  fields: SchemaField[];
+};
+
+const docs = schemaTypes as unknown as SchemaDoc[];
+
+const docByName = (name: string): SchemaDoc => {
+  const doc = docs.find((candidate) => candidate.name === name);
+  if (!doc) throw new Error(`Missing schema document: ${name}`);
+  return doc;
+};
+
+const fieldOf = (docName: string, fieldName: string): SchemaField => {
+  const field = docByName(docName).fields.find((candidate) => candidate.name === fieldName);
+  if (!field) throw new Error(`Missing field ${docName}.${fieldName}`);
+  return field;
+};
+
+/** Runs the field's validation callback against a recording Rule mock. */
+const requiresValue = (field: SchemaField): boolean => {
+  let required = false;
+  const rule: unknown = new Proxy(function () {}, {
+    get: (_target, prop) => () => {
+      if (prop === "required") required = true;
+      return rule;
+    },
+    apply: () => rule,
+  });
+  field.validation?.(rule);
+  return required;
+};
+
+describe("Sanity schema types", () => {
+  it("declares exactly the three documents the artist curates", () => {
+    expect(docs.map((doc) => doc.name).sort()).toEqual(["artwork", "scenicWork", "tattoo"]);
+    for (const doc of docs) expect(doc.type).toBe("document");
+  });
+
+  it("publishes every document only when isPublished is on", () => {
+    for (const name of ["artwork", "tattoo", "scenicWork"]) {
+      const published = fieldOf(name, "isPublished");
+      expect(published.type).toBe("boolean");
+      expect(published.initialValue).toBe(true);
+    }
+  });
+
+  it("orders every collection with sortOrder starting at zero", () => {
+    for (const name of ["artwork", "tattoo", "scenicWork"]) {
+      const order = fieldOf(name, "sortOrder");
+      expect(order.type).toBe("number");
+      expect(order.initialValue).toBe(0);
+    }
+  });
+
+  it("gives each work a required title, slug and image with alternative text", () => {
+    for (const name of ["artwork", "tattoo"]) {
+      const title = fieldOf(name, "title");
+      expect(title.type).toBe("string");
+      expect(requiresValue(title)).toBe(true);
+
+      const slug = fieldOf(name, "slug");
+      expect(slug.type).toBe("slug");
+      expect(requiresValue(slug)).toBe(true);
+
+      const image = fieldOf(name, "image");
+      expect(image.type).toBe("image");
+      expect(image.options?.hotspot).toBe(true);
+      expect(requiresValue(image)).toBe(true);
+
+      const alt = image.fields?.find((candidate) => candidate.name === "alt");
+      expect(alt?.type).toBe("string");
+      expect(requiresValue(alt as SchemaField)).toBe(true);
+    }
+  });
+
+  it("keeps the arte fields the gallery filters and captions read", () => {
+    const category = fieldOf("artwork", "category");
+    expect(category.type).toBe("string");
+    expect(category.options?.list).toEqual([
+      { title: "Cuerpo y naturaleza", value: "Cuerpo y naturaleza" },
+      { title: "Fauna", value: "Fauna" },
+      { title: "Símbolos", value: "Símbolos" },
+    ]);
+    expect(requiresValue(category)).toBe(true);
+
+    expect(fieldOf("artwork", "medium").type).toBe("string");
+    expect(fieldOf("artwork", "year").type).toBe("number");
+    expect(fieldOf("artwork", "description").type).toBe("text");
+    expect(fieldOf("artwork", "isFeatured").type).toBe("boolean");
+  });
+
+  it("lets a scenic work be an image or a video with an optional poster", () => {
+    const title = fieldOf("scenicWork", "title");
+    expect(title.type).toBe("string");
+    expect(requiresValue(title)).toBe(true);
+
+    expect(fieldOf("scenicWork", "slug").type).toBe("slug");
+    expect(fieldOf("scenicWork", "image").type).toBe("image");
+    expect(fieldOf("scenicWork", "poster").type).toBe("image");
+
+    const video = fieldOf("scenicWork", "video");
+    expect(video.type).toBe("file");
+    expect(video.options?.accept).toBe("video/*");
+
+    expect(fieldOf("scenicWork", "year").type).toBe("number");
+    expect(fieldOf("scenicWork", "projectLabel").type).toBe("string");
+    expect(fieldOf("scenicWork", "description").type).toBe("text");
+  });
+});
