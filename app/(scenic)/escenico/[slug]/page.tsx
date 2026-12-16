@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getWorkBySlug, works } from "@/app/_lib/scenic/content";
+import { getScenicSheetBySlug, getScenicSheets } from "@/app/_lib/scenic/scenic-sheets";
 import { featuredWorks, workSheetCredits } from "@/app/_lib/scenic/portfolio";
 import { Glyph } from "@/app/_components/shared/Glyph";
 import styles from "../escenico.module.css";
@@ -17,13 +17,14 @@ type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export function generateStaticParams() {
-  return works.map((work) => ({ slug: work.slug }));
+export async function generateStaticParams() {
+  const sheets = await getScenicSheets();
+  return sheets.map((work) => ({ slug: work.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const work = getWorkBySlug(slug);
+  const work = await getScenicSheetBySlug(slug);
 
   if (!work) {
     return { title: "Obra no encontrada — Escénico" };
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ScenicWorkPage({ params }: PageProps) {
   const { slug } = await params;
-  const work = getWorkBySlug(slug);
+  const work = await getScenicSheetBySlug(slug);
 
   if (!work) {
     notFound();

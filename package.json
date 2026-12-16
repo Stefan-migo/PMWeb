@@ -17,23 +17,23 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1131.0",
-    "@aws-sdk/s3-request-presigner": "^3.1131.0",
     "@hookform/resolvers": "^3.10.0",
-    "@supabase/ssr": "^0.6.1",
-    "@supabase/supabase-js": "^2.49.0",
+    "@sanity/client": "^8.18.0",
+    "@sanity/image-url": "^2.2.0",
     "@vercel/analytics": "^1.5.0",
     "@vercel/speed-insights": "^1.2.0",
     "framer-motion": "^12.0.0",
     "lucide-react": "^0.511.0",
     "next": "16.2.4",
+    "next-sanity": "^13.5.2",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-hook-form": "^7.56.0",
     "react-photo-album": "^3.6.0",
+    "sanity": "^6.28.2",
     "server-only": "^0.0.1",
-    "yet-another-react-lightbox": "^3.21.0",
-    "zod": "^3.25.0"
+    "styled-components": "^6.7.0",
+    "yet-another-react-lightbox": "^3.21.0"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "latest",
@@ -58,7 +58,6 @@
     "jsdom": "^29.1.1",
     "playwright": "latest",
     "storybook": "^10.5.7",
-    "supabase": "^2.117.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vite": "latest",

@@ -13,7 +13,7 @@ import {
 } from "@/app/_lib/tattoo/contact";
 import "./CotizarPage.css";
 
-const processSteps = [
+const defaultSteps = [
   {
     title: "Me escribes tu idea",
     text: "Cuéntame qué quieres tatuarte, dónde y qué tamaño imaginas.",
@@ -32,7 +32,7 @@ const processSteps = [
   },
 ];
 
-const faqs = [
+const defaultFaqs = [
   {
     question: "¿Cómo se calcula el precio?",
     answer:
@@ -50,7 +50,13 @@ const faqs = [
   },
 ];
 
-export function CotizarPage() {
+type CotizarPageProps = {
+  /** Steps and FAQs edited in Sanity; the approved copy is the default. */
+  steps?: { title: string; text: string }[];
+  faqs?: { question: string; answer: string }[];
+};
+
+export function CotizarPage({ steps = defaultSteps, faqs = defaultFaqs }: CotizarPageProps = {}) {
   const ideaRef = useRef<HTMLTextAreaElement>(null);
   const reviewRef = useRef<HTMLDivElement>(null);
   const [message, setMessage] = useState("");
@@ -251,7 +257,7 @@ export function CotizarPage() {
           </h2>
         </div>
         <div className="tp-cotizar__steps">
-          {processSteps.map((step, index) => (
+          {steps.map((step, index) => (
             <article key={step.title}>
               <span>{String(index + 1).padStart(2, "0")}</span>
               <h3>{step.title}</h3>

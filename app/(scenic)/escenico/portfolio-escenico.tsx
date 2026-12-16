@@ -12,6 +12,8 @@ import {
 } from "react";
 import type { CSSProperties, MouseEvent as ReactMouseEvent } from "react";
 import styles from "./escenico.module.css";
+import type { ScenicCopy } from "@/app/_lib/scenic/scenic-copy";
+import type { OtherWork } from "@/app/_lib/scenic/portfolio";
 import {
   featuredWorks,
   galleryCopy,
@@ -69,9 +71,24 @@ type GalleryState = {
   index: number;
 };
 
+/** Copy for the «Mi mirada» block published from Sanity (pageContent route escenico). */
+type ScenicAbout = {
+  heading?: string;
+  lead: string;
+  paragraphs: string[];
+  image: { src: string; alt: string } | null;
+};
+
 type PortfolioEscenicoProps = {
   /** Optional media published from the CMS; appended to the scene gallery. */
   media?: ScenicMediaItem[];
+  /** Editable copy from Sanity; when absent the approved static copy is used. */
+  about?: ScenicAbout;
+  /** Section copy edited in Sanity (pageContent sections carry the «Mi mirada» block). */
+  copy?: ScenicCopy | null;
+  /** Landing works with their sheet text refreshed from Sanity. */
+  featured?: FeaturedWork[];
+  other?: OtherWork[];
 };
 
 function subtitleFor(item: FeaturedWork): string | undefined {
@@ -137,7 +154,13 @@ function WorkCard({
   );
 }
 
-export function PortfolioEscenico({ media = [] }: PortfolioEscenicoProps) {
+export function PortfolioEscenico({
+  media = [],
+  about,
+  copy,
+  featured = featuredWorks,
+  other = otherWorks,
+}: PortfolioEscenicoProps) {
   const [activeWork, setActiveWork] = useState<FeaturedWork | null>(null);
   const [gallery, setGallery] = useState<GalleryState | null>(null);
   const [slideIndex, setSlideIndex] = useState(0);
@@ -547,24 +570,28 @@ export function PortfolioEscenico({ media = [] }: PortfolioEscenicoProps) {
 
       <section id="obras" aria-labelledby="obras-heading" className={`${styles.section} ${styles.works}`}>
         <div className={styles.sectionTop} data-reveal>
-          <p className={styles.eyebrow}>{sections.works.eyebrow}</p>
-          <span className={styles.smallNote}>{sections.works.note}</span>
+          <p className={styles.eyebrow}>{copy?.works.eyebrow || sections.works.eyebrow}</p>
+          <span className={styles.smallNote}>{copy?.works.note || sections.works.note}</span>
         </div>
         <div className={styles.sectionHeading} data-reveal>
-          <h2 id="obras-heading">
-            La escena, <em>un cuerpo vivo.</em>
-          </h2>
-          <p>{sections.works.intro}</p>
+          {copy?.works.heading ? (
+            <h2 id="obras-heading">{copy.works.heading}</h2>
+          ) : (
+            <h2 id="obras-heading">
+              La escena, <em>un cuerpo vivo.</em>
+            </h2>
+          )}
+          <p>{copy?.works.intro || sections.works.intro}</p>
         </div>
 
-        {featuredWorks
+        {featured
           .filter((item) => item.feature)
           .map((item) => (
             <WorkCard key={item.work.slug} item={item} onOpen={openWork} feature />
           ))}
 
         <div className={styles.workGrid}>
-          {featuredWorks
+          {featured
             .filter((item) => !item.feature)
             .map((item) => (
               <WorkCard key={item.work.slug} item={item} onOpen={openWork} />
@@ -573,7 +600,7 @@ export function PortfolioEscenico({ media = [] }: PortfolioEscenicoProps) {
 
         <div className={styles.otherWorks}>
           <p className={styles.eyebrow} data-reveal>OTROS CRUCES CREATIVOS</p>
-          {otherWorks.map((item) => (
+          {other.map((item) => (
             <Link key={item.slug} href={`/escenico/${item.slug}`} className={styles.otherRow} data-reveal>
               <span>{item.period}</span>
               <h3>{item.title}</h3>
@@ -587,8 +614,8 @@ export function PortfolioEscenico({ media = [] }: PortfolioEscenicoProps) {
       <section id="mirada" aria-labelledby="mirada-heading" className={`${styles.about} ${styles.section}`}>
         <div className={styles.aboutPhoto} data-reveal>
           <Image
-            src={sections.about.image.src}
-            alt={sections.about.image.alt}
+            src={about?.image?.src ?? sections.about.image.src}
+            alt={about?.image?.alt ?? sections.about.image.alt}
             fill
             sizes="(max-width: 760px) 100vw, 45vw"
           />
@@ -596,13 +623,17 @@ export function PortfolioEscenico({ media = [] }: PortfolioEscenicoProps) {
         </div>
         <div className={styles.aboutCopy}>
           <p className={styles.eyebrow} data-reveal>{sections.about.eyebrow}</p>
-          <h2 id="mirada-heading" data-reveal>
-            De las artes visuales
-            <br />
-            al <em>cuerpo en escena.</em>
-          </h2>
-          <p className={styles.lead} data-reveal>{sections.about.lead}</p>
-          {sections.about.paragraphs.map((paragraph) => (
+          {about?.heading ? (
+            <h2 id="mirada-heading" data-reveal>{about.heading}</h2>
+          ) : (
+            <h2 id="mirada-heading" data-reveal>
+              De las artes visuales
+              <br />
+              al <em>cuerpo en escena.</em>
+            </h2>
+          )}
+          <p className={styles.lead} data-reveal>{about?.lead ?? sections.about.lead}</p>
+          {(about?.paragraphs.length ? about.paragraphs : sections.about.paragraphs).map((paragraph) => (
             <p key={paragraph.slice(0, 40)} data-reveal>{paragraph}</p>
           ))}
           <blockquote data-reveal>{sections.about.quote}</blockquote>
@@ -618,18 +649,22 @@ export function PortfolioEscenico({ media = [] }: PortfolioEscenicoProps) {
         className={`${styles.section} ${styles.international}`}
       >
         <div className={styles.sectionTop} data-reveal>
-          <p className={styles.eyebrow}>{sections.international.eyebrow}</p>
+          <p className={styles.eyebrow}>{copy?.international.eyebrow || sections.international.eyebrow}</p>
           <span className={styles.smallNote}>
-            {sections.international.noteBefore}{" "}
+            {copy?.international.noteBefore || sections.international.noteBefore}{" "}
             <Glyph kind="left-right" />{" "}
-            {sections.international.noteAfter}
+            {copy?.international.noteAfter || sections.international.noteAfter}
           </span>
         </div>
         <div className={styles.sectionHeading} data-reveal>
-          <h2 id="encuentros-heading">
-            Un lenguaje <em>que viaja.</em>
-          </h2>
-          <p>{sections.international.intro}</p>
+          {copy?.international.heading ? (
+            <h2 id="encuentros-heading">{copy.international.heading}</h2>
+          ) : (
+            <h2 id="encuentros-heading">
+              Un lenguaje <em>que viaja.</em>
+            </h2>
+          )}
+          <p>{copy?.international.intro || sections.international.intro}</p>
         </div>
 
         <div className={styles.internationalGrid}>
@@ -691,13 +726,17 @@ export function PortfolioEscenico({ media = [] }: PortfolioEscenicoProps) {
         className={`${styles.section} ${styles.trajectory}`}
       >
         <div className={styles.trajectoryIntro}>
-          <p className={styles.eyebrow} data-reveal>{sections.trajectory.eyebrow}</p>
-          <h2 id="trayectoria-heading" data-reveal>
-            Una práctica
-            <br />
-            en <em>movimiento.</em>
-          </h2>
-          <p data-reveal>{sections.trajectory.intro}</p>
+          <p className={styles.eyebrow} data-reveal>{copy?.trajectory.eyebrow || sections.trajectory.eyebrow}</p>
+          {copy?.trajectory.heading ? (
+            <h2 id="trayectoria-heading" data-reveal>{copy.trajectory.heading}</h2>
+          ) : (
+            <h2 id="trayectoria-heading" data-reveal>
+              Una práctica
+              <br />
+              en <em>movimiento.</em>
+            </h2>
+          )}
+          <p data-reveal>{copy?.trajectory.intro || sections.trajectory.intro}</p>
           <a className={styles.textLink} href={portfolioPdf.href} download data-reveal>
             <GlyphPair kind="down">{portfolioPdf.downloadLabel}</GlyphPair>
           </a>
@@ -718,7 +757,7 @@ export function PortfolioEscenico({ media = [] }: PortfolioEscenicoProps) {
 
           <details className={styles.fullTimeline} data-reveal>
             <summary>
-              {sections.trajectory.expandLabel} <span aria-hidden="true">+</span>
+              {copy?.trajectory.expandLabel || sections.trajectory.expandLabel} <span aria-hidden="true">+</span>
             </summary>
             {fullTimeline.map((entry) => (
               <div key={`${entry.period}-${entry.title}`} className={styles.timelineRow} data-reveal>
@@ -739,16 +778,25 @@ export function PortfolioEscenico({ media = [] }: PortfolioEscenicoProps) {
         className={`${styles.section} ${styles.contact}`}
       >
         <div data-reveal>
-          <p className={styles.eyebrow}>{sections.contact.eyebrow}</p>
-          <h2 id="contacto-heading">
-            Hagamos
-            <br />
-            <em>escena.</em>
-            <span className={styles.contactStar} aria-hidden="true">
-              <Glyph kind="asterisk" />
-            </span>
-          </h2>
-          <p>{sections.contact.intro}</p>
+          <p className={styles.eyebrow}>{copy?.contact.eyebrow || sections.contact.eyebrow}</p>
+          {copy?.contact.heading ? (
+            <h2 id="contacto-heading">
+              {copy.contact.heading}
+              <span className={styles.contactStar} aria-hidden="true">
+                <Glyph kind="asterisk" />
+              </span>
+            </h2>
+          ) : (
+            <h2 id="contacto-heading">
+              Hagamos
+              <br />
+              <em>escena.</em>
+              <span className={styles.contactStar} aria-hidden="true">
+                <Glyph kind="asterisk" />
+              </span>
+            </h2>
+          )}
+          <p>{copy?.contact.intro || sections.contact.intro}</p>
           <a href={`mailto:${sections.contact.email}`} className={styles.contactEmail}>
             <GlyphPair kind="up-right">{sections.contact.email}</GlyphPair>
           </a>

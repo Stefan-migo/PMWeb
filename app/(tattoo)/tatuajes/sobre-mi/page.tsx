@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/app/_components/shared/Reveal";
+import { PageSections } from "@/app/_components/shared/PageSections";
+import { getPageContent } from "@/app/_lib/pages/page-content";
 import { TattooMark } from "@/app/_components/tattoo/TattooMark";
 import { TattooBreadcrumb, TattooPageCta } from "@/app/_components/tattoo/TattooSubpage";
 import "./SobreMiPage.css";
@@ -14,7 +16,11 @@ export const metadata: Metadata = {
 
 const styles = ["Blackwork", "Dotwork", "Geométrico", "Neo-tradicional", "Linework"];
 
-export default function SobreMiPage() {
+export default async function SobreMiPage() {
+  // Copy edited in Sanity (pageContent route tatuajes/sobre-mi); the approved
+  // text below stays as the fallback when nothing is published.
+  const copy = await getPageContent("tatuajes/sobre-mi").catch(() => null);
+
   return (
     <div className="tattoo-subpage tp-sobre-mi">
       <TattooBreadcrumb current="Sobre mí" />
@@ -41,19 +47,25 @@ export default function SobreMiPage() {
               <br />
               <em>Tu historia.</em>
             </h1>
-            <p className="tp-sobre-mi__opening">
-              Soy tatuadora
-              <br />
-              y artista visual.
-            </p>
-            <p className="tp-sobre-mi__text">
-              Mi pasión por el arte me llevó a especializarme en diseños personalizados que cuentan
-              historias únicas en la piel de cada persona.
-            </p>
-            <p className="tp-sobre-mi__text">
-              Cada tatuaje es una colaboración entre tú y yo. Me gusta conocer la historia detrás de
-              cada diseño antes de empezar a tatuar.
-            </p>
+            {copy ? (
+              <PageSections sections={copy.sections} />
+            ) : (
+              <>
+                <p className="tp-sobre-mi__opening">
+                  Soy tatuadora
+                  <br />
+                  y artista visual.
+                </p>
+                <p className="tp-sobre-mi__text">
+                  Mi pasión por el arte me llevó a especializarme en diseños personalizados que cuentan
+                  historias únicas en la piel de cada persona.
+                </p>
+                <p className="tp-sobre-mi__text">
+                  Cada tatuaje es una colaboración entre tú y yo. Me gusta conocer la historia detrás de
+                  cada diseño antes de empezar a tatuar.
+                </p>
+              </>
+            )}
             <a
               className="tattoo-text-link"
               href="https://instagram.com/pajaro_maca"

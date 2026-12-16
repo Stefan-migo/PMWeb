@@ -5,22 +5,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "*.r2.dev",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "*.supabase.co",
-        pathname: "/storage/v1/render/image/public/**",
-      },
-      {
-        protocol: "https",
-        hostname: "*.cdninstagram.com",
-        pathname: "/**",
-      },
-      {
-        protocol: "https",
-        hostname: "*.fbcdn.net",
+        hostname: "cdn.sanity.io",
         pathname: "/**",
       },
     ],
@@ -32,11 +17,22 @@ const nextConfig: NextConfig = {
     },
   },
   async redirects() {
-    // The trajectory page owns the exhibitions list now.
+    // The trajectory page owns the exhibitions list now, and the old admin
+    // was replaced by the embedded Sanity Studio.
     return [
       {
         source: "/arte/exposiciones",
         destination: "/arte/trayectoria",
+        permanent: true,
+      },
+      {
+        source: "/admin",
+        destination: "/studio",
+        permanent: true,
+      },
+      {
+        source: "/admin/:path*",
+        destination: "/studio",
         permanent: true,
       },
     ];
@@ -49,7 +45,7 @@ const nextConfig: NextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-               "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' *.r2.dev *.supabase.co https://*.cdninstagram.com https://*.fbcdn.net data: blob:; connect-src 'self' https://*.r2.cloudflarestorage.com https://va.vercel-scripts.com; font-src 'self'; frame-ancestors 'none';",
+               "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://cdn.sanity.io data: blob:; connect-src 'self' https://va.vercel-scripts.com https://*.sanity.io wss://*.sanity.io; media-src 'self' https://cdn.sanity.io blob:; font-src 'self'; frame-ancestors 'none';",
           },
           {
             key: "Strict-Transport-Security",

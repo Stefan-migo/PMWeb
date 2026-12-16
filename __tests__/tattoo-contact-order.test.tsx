@@ -6,7 +6,8 @@ import {
   tattooInstagramDmUrl,
   tattooInstagramUrl,
 } from "@/app/_lib/tattoo/contact";
-import CotizarPage from "../app/(tattoo)/tatuajes/cotizar/page";
+// The page is an async server component; the composer lives in the client component.
+import { CotizarPage } from "@/app/_components/tattoo/CotizarPage";
 
 describe("tattoo contact channels", () => {
   afterEach(() => {
