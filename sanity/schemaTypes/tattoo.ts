@@ -39,6 +39,38 @@ export const tattoo: SchemaTypeDefinition = {
       description: "Estilo o descriptor que usa el filtro del portafolio (por ejemplo Botánico).",
     },
     {
+      name: "tags",
+      title: "Etiquetas",
+      type: "array",
+      of: [{ type: "string" }],
+      description: "Descriptores para el filtro del portafolio (por ejemplo Línea fina, Color).",
+    },
+    {
+      name: "isDesign",
+      title: "Se ofrece como diseño disponible",
+      type: "boolean",
+      description: "Si está activo, la pieza aparece en /tatuajes/disenos-disponibles.",
+      initialValue: false,
+    },
+    {
+      name: "availability",
+      title: "Disponibilidad del diseño",
+      type: "string",
+      options: {
+        list: [
+          { title: "Disponible", value: "Disponible" },
+          { title: "Reservado", value: "Reservado" },
+        ],
+      },
+      initialValue: "Disponible",
+    },
+    {
+      name: "size",
+      title: "Tamaño",
+      type: "string",
+      description: "Por ejemplo Mediana o Grande.",
+    },
+    {
       name: "isFeatured",
       title: "Destacado",
       type: "boolean",
