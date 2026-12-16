@@ -10,6 +10,15 @@ Migra el CMS del admin propio (Supabase + Cloudflare R2) a Sanity Studio: la art
 - **S4** — Credenciales, literal: «donde deberia poner las credenciales en el .env. local?» Viven en `.env.local` (raíz, gitignoreado); `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_SANITY_API_VERSION` son públicos; `SANITY_REVALIDATE_SECRET` y `SANITY_API_WRITE_TOKEN` son server-only.
 - **S5** — Conservar: `DESIGN.md` (tokens visuales intactos), contenido en español, y las reglas editoriales de escénico de `odd/tasks/escenico-page.md` (no inventar formación, premios ni créditos).
 
+## Delivery slices
+
+- `adb0ccd` — dependencias y lock (fuera del presupuesto de revisión nativa).
+- `11f3f6a..4871967` — fundación Sanity y contenido de las tres áreas (T1–T2e).
+- `2fe0f04` — retiro del admin propio (T3).
+- `012d52b` — diseños reservados en el catálogo de tatuajes.
+- `15f94a5`, `0b7dedd` — documentación, CI y test de entorno (T4a).
+- Al publicar, dividir en PRs encadenados si el diff supera el slice revisable (~400 líneas).
+
 ## Tasks
 
 - [x] T1 — Fundación Sanity: dependencias fijadas (`sanity`, `next-sanity`, `@sanity/client`, `@sanity/image-url`, `styled-components`), `sanity/` (env, client, schemas `artwork`/`tattoo`/`scenicWork`), Studio embebido en `/studio`, `cdn.sanity.io` en `images.remotePatterns` y en el CSP, env de Sanity en CI. (S1, S2, S3, S4) · `adb0ccd` (deps) + `11f3f6a` (código, revisado: `review-3da8441afa107751`)
