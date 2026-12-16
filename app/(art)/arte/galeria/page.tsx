@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import styles from "../arte.module.css";
 import { ArteGallery } from "../arte-gallery";
-import { arteWorks } from "@/app/_lib/arte/works";
+import { getArteWorks } from "@/app/_lib/arte/arte-source";
 
 export const metadata: Metadata = {
   title: "Galería de Arte",
@@ -13,7 +13,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function GaleriaPage() {
+export default async function GaleriaPage() {
+  const works = await getArteWorks();
+
   return (
     <div className={`${styles.page} ${styles.wrap}`}>
       <div className={styles.pageHead}>
@@ -25,7 +27,7 @@ export default function GaleriaPage() {
         </p>
       </div>
 
-      <ArteGallery works={arteWorks} />
+      <ArteGallery works={works} />
     </div>
   );
 }

@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Calendar, Palette } from "lucide-react";
-import { getArtworkBySlug, getArtworkSlugs, getArtworks } from "@/app/_lib/queries/artworks";
+import {
+  getArteWorkDetail,
+  getArteWorkDetails,
+  getArteWorkSlugs,
+} from "@/app/_lib/arte/arte-source";
 import { ImageLightbox } from "@/app/_components/shared/ImageLightbox";
 import { Reveal } from "@/app/_components/shared/Reveal";
 
 export async function generateStaticParams() {
-  return getArtworkSlugs();
+  const slugs = await getArteWorkSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -15,19 +20,22 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const artwork = await getArtworkBySlug(slug);
+  const work = await getArteWorkDetail(slug);
 
-  if (!artwork) {
+  if (!work) {
     return { title: "Obra no encontrada" };
   }
 
+  const description =
+    work.description || `${work.title} — ${work.medium || "Arte visual"}`;
+
   return {
-    title: artwork.title,
-    description: artwork.description || `${artwork.title} — ${artwork.medium || "Arte visual"}`,
+    title: work.title,
+    description,
     openGraph: {
-      title: `${artwork.title} | PajaroMaca`,
-      description: artwork.description || `${artwork.title} — ${artwork.medium || "Arte visual"}`,
-      images: [{ url: artwork.image_path }],
+      title: `${work.title} | PajaroMaca`,
+      description,
+      images: [{ url: work.src }],
     },
   };
 }
@@ -38,9 +46,9 @@ export default async function ArtworkPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const artwork = await getArtworkBySlug(slug);
+  const work = await getArteWorkDetail(slug);
 
-  if (!artwork) {
+  if (!work) {
     return (
       <div className="py-24 px-4 text-center">
         <h1 className="font-[family-name:var(--font-cormorant)] text-2xl font-semibold mb-4">
@@ -53,9 +61,9 @@ export default async function ArtworkPage({
     );
   }
 
-  const relatedArtworks = (await getArtworks()).filter(
-    (a) => a.id !== artwork.id
-  ).slice(0, 4);
+  const relatedWorks = (await getArteWorkDetails())
+    .filter((candidate) => candidate.slug !== work.slug)
+    .slice(0, 4);
 
   return (
     <div className="py-16 px-4 sm:px-6 lg:px-8">
@@ -74,63 +82,50 @@ export default async function ArtworkPage({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div className="aspect-[4/3] bg-white border border-[#e7e5e4] rounded-xl overflow-hidden">
               <ImageLightbox
-                images={[
-                  { src: artwork.image_path, alt: artwork.title },
-                ]}
+                images={[{ src: work.src, alt: work.alt }]}
                 variant="art"
               />
             </div>
 
             <div>
               <h1 className="font-[family-name:var(--font-cormorant)] text-3xl lg:text-4xl font-semibold mb-4">
-                {artwork.title}
+                {work.title}
               </h1>
 
               <div className="space-y-4 mb-8">
-                {artwork.medium && (
+                {work.medium && (
                   <div className="flex items-center gap-3 text-[#78716c]">
                     <Palette className="w-4 h-4" aria-hidden="true" />
-                    <span>{artwork.medium}</span>
+                    <span>{work.medium}</span>
                   </div>
                 )}
-                {artwork.year && (
+                {work.year && (
                   <div className="flex items-center gap-3 text-[#78716c]">
                     <Calendar className="w-4 h-4" aria-hidden="true" />
-                    <span>{artwork.year}</span>
+                    <span>{work.year}</span>
                   </div>
                 )}
               </div>
 
-              {artwork.description && (
+              {work.description && (
                 <p className="text-[#78716c] leading-relaxed mb-8">
-                  {artwork.description}
+                  {work.description}
                 </p>
-              )}
-
-              {artwork.is_for_sale && artwork.price_cents && (
-                <div className="p-6 bg-white border border-[#e7e5e4] rounded-xl">
-                  <p className="text-2xl font-medium">
-                    ${(artwork.price_cents / 100).toLocaleString("es-CL")} CLP
-                  </p>
-                  <p className="text-[#78716c] text-sm mt-1">
-                    Obra original disponible
-                  </p>
-                </div>
               )}
             </div>
           </div>
         </Reveal>
 
-        {relatedArtworks.length > 0 && (
+        {relatedWorks.length > 0 && (
           <Reveal delay={0.2}>
             <div className="mt-16">
               <h2 className="font-[family-name:var(--font-cormorant)] text-2xl font-semibold mb-6">
                 Obras Relacionadas
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                {relatedArtworks.map((related) => (
+                {relatedWorks.map((related) => (
                   <Link
-                    key={related.id}
+                    key={related.slug}
                     href={`/arte/galeria/${related.slug}`}
                     className="block focus-visible:outline-2 focus-visible:outline-[#1c1917] focus-visible:outline-offset-2"
                   >

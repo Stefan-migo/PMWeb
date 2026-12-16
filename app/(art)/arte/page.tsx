@@ -6,7 +6,8 @@ import { ArteGallery } from "./arte-gallery";
 import { ArteHero } from "./arte-hero";
 import { ArteReveal } from "./arte-reveal";
 import { Glyph, GlyphPair } from "@/app/_components/shared/Glyph";
-import { arteMiradaWork, arteWorks } from "@/app/_lib/arte/works";
+import { getArteWorks } from "@/app/_lib/arte/arte-source";
+import { arteMiradaWork } from "@/app/_lib/arte/works";
 
 export const metadata: Metadata = {
   title: "Arte",
@@ -25,7 +26,9 @@ const instagramUrl = "https://www.instagram.com/pajaro_maca/";
  * Art landing, ported from the approved reference package. The header and
  * footer live in the section layout, so this page starts at the hero.
  */
-export default function ArtePage() {
+export default async function ArtePage() {
+  const works = await getArteWorks();
+
   return (
     <>
       <ArteHero />
@@ -57,7 +60,7 @@ export default function ArtePage() {
           </ArteReveal>
         </div>
 
-        <ArteGallery works={arteWorks} />
+        <ArteGallery works={works} />
       </section>
 
       <section className={`${styles.section} ${styles.mirada} ${styles.anchor}`} id="mirada">
