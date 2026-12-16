@@ -12,7 +12,7 @@ import {
   whatsAppLink,
 } from "@/app/_lib/tattoo/contact";
 import { CopyLines } from "@/app/_components/tattoo/CopyLines";
-import type { TattooCopy } from "@/app/_lib/tattoo/tattoo-copy";
+import type { TattooCotizarCopy } from "@/app/_lib/tattoo/tattoo-copy";
 import "./CotizarPage.css";
 
 const defaultSteps = [
@@ -56,7 +56,7 @@ type CotizarPageProps = {
   /** Steps and FAQs edited in Sanity; the approved copy is the default. */
   steps?: { title: string; text: string }[];
   faqs?: { question: string; answer: string }[];
-  copy?: TattooCopy | null;
+  copy?: TattooCotizarCopy | null;
 };
 
 export function CotizarPage({ steps = defaultSteps, faqs = defaultFaqs, copy = null }: CotizarPageProps = {}) {

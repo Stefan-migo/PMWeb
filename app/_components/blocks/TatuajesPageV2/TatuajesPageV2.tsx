@@ -10,7 +10,7 @@ import { TattooHeroCarousel } from "@/app/_components/tattoo/TattooHeroCarousel"
 import { TattooLightbox } from "@/app/_components/tattoo/TattooLightbox";
 import { TattooMark } from "@/app/_components/tattoo/TattooMark";
 import { CopyLines } from "@/app/_components/tattoo/CopyLines";
-import type { TattooCopy } from "@/app/_lib/tattoo/tattoo-copy";
+import type { TattooLandingCopy } from "@/app/_lib/tattoo/tattoo-copy";
 import {
   availableDesigns,
   portfolioImages as localPortfolioImages,
@@ -48,7 +48,7 @@ function captionOf(image: TattooImage) {
 type TatuajesPageV2Props = {
   portfolioImages?: TattooImage[];
   designs?: AvailableDesign[];
-  copy?: TattooCopy | null;
+  copy?: TattooLandingCopy | null;
 };
 
 export function TatuajesPageV2({
@@ -73,7 +73,7 @@ export function TatuajesPageV2({
   const carePoints = copy?.landingCarePoints?.length ? copy.landingCarePoints : DEFAULT_CARE_POINTS;
   const featuredWorks = portfolioImages.slice(0, WORK_SLOTS.length);
   const moreWorks = portfolioImages.slice(WORK_SLOTS.length);
-  const aboutImage = portfolioImages[5] ?? portfolioImages[0];
+  const aboutImage = copy?.landingAboutImage ?? portfolioImages[5] ?? portfolioImages[0];
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
 
   return (
@@ -297,14 +297,9 @@ export function TatuajesPageV2({
               {copy?.landingAboutText2 ||
                 "Cada sesión comienza escuchando tu idea. Juntos definimos el lenguaje visual, la ubicación y el tamaño para que el resultado se sienta verdaderamente tuyo."}
             </p>
-            <a
-              className="tatuajes-page-v2__text-link"
-              href="https://instagram.com/pajaro_maca"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link className="tatuajes-page-v2__text-link" href="/tatuajes/sobre-mi">
               <GlyphPair kind="up-right">{copy?.landingAboutCta || "Conoce mi universo"}</GlyphPair>
-            </a>
+            </Link>
             <p className="tatuajes-page-v2__location">
               <span className="tatuajes-page-v2__dot" aria-hidden="true" />
               {copy?.landingAboutLocation || "Villarrica, Chile"}

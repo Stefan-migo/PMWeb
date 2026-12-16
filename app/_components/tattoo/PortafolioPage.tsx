@@ -9,7 +9,7 @@ import { TattooBreadcrumb, TattooPageCta, TattooPageIntro } from "@/app/_compone
 import { TattooMark } from "@/app/_components/tattoo/TattooMark";
 import { TattooLightbox } from "@/app/_components/tattoo/TattooLightbox";
 import { CopyLines } from "@/app/_components/tattoo/CopyLines";
-import type { TattooCopy } from "@/app/_lib/tattoo/tattoo-copy";
+import type { TattooPortfolioCopy } from "@/app/_lib/tattoo/tattoo-copy";
 import { PortfolioGallery } from "@/app/_components/tattoo/PortfolioGallery";
 import "@/app/_components/tattoo/PortafolioPage.css";
 
@@ -17,7 +17,7 @@ function pad(value: number) {
   return String(value).padStart(2, "0");
 }
 
-export function PortafolioPage({ records, copy = null }: { records: Tattoo[]; copy?: TattooCopy | null }) {
+export function PortafolioPage({ records, copy = null }: { records: Tattoo[]; copy?: TattooPortfolioCopy | null }) {
   const items = useMemo<TattooImage[]>(
     () => records.map((record) => ({
       src: record.image_path,
