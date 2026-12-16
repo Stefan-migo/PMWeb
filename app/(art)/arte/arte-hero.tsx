@@ -8,6 +8,18 @@ import {
   arteHeroDuration,
   arteHeroWorks,
 } from "@/app/_lib/arte/works";
+import type { ArteLandingCopy } from "@/app/_lib/arte/arte-pages";
+
+type HeroSlide = {
+  id: number;
+  code: string;
+  alt: string;
+  src: string;
+  width: number;
+  height: number;
+  bg: string;
+  ink: string;
+};
 
 const iconPause = (
   <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -20,8 +32,6 @@ const iconPlay = (
     <path d="m6 3 10 7-10 7Z" />
   </svg>
 );
-
-const total = arteHeroWorks.length;
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
@@ -50,7 +60,13 @@ function getReducedMotion() {
  * obras» selector was removed with the page it opened, so the markers are the
  * only way to pick a work.
  */
-export function ArteHero() {
+type ArteHeroProps = {
+  /** Sanity hero images; when empty the approved static slides are used. */
+  slides?: ArteLandingCopy["heroImages"];
+  copy?: ArteLandingCopy | null;
+};
+
+export function ArteHero({ slides, copy = null }: ArteHeroProps = {}) {
   // The carousel starts paused when the visitor asked for reduced motion, and
   // follows that preference until they use the pause control themselves.
   const reducedMotion = useSyncExternalStore(
@@ -73,7 +89,20 @@ export function ArteHero() {
   const fillRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const swipeRef = useRef<{ x: number; y: number } | null>(null);
 
-  const work = arteHeroWorks[index];
+  const list: HeroSlide[] = slides?.length
+    ? slides.map((slide, position) => ({
+        id: position + 1,
+        code: String(position + 1).padStart(2, "0"),
+        alt: slide.alt,
+        src: slide.src,
+        width: 1600,
+        height: 1600,
+        bg: slide.bg,
+        ink: slide.ink,
+      }))
+    : arteHeroWorks;
+  const total = list.length;
+  const work = list[index] ?? list[0];
 
   const resetFills = useCallback(() => {
     for (const fill of fillRefs.current) {
@@ -97,7 +126,7 @@ export function ArteHero() {
 
       if (manual) {
         setAnnouncement(
-          `Obra ${target + 1} de ${total}. ${arteHeroWorks[target].alt}`,
+          `Obra ${target + 1} de ${total}. ${list[target].alt}`,
         );
       }
     },
@@ -226,17 +255,17 @@ export function ArteHero() {
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
-      <h1 className={styles.srOnly}>La vida en otros colores.</h1>
+      <h1 className={styles.srOnly}>{copy?.heroTitle || "La vida en otros colores."}</h1>
 
       <p className={styles.vertical} aria-hidden="true">
-        CUERPO · COLOR · IMAGINACIÓN
+        {copy?.heroKicker || "CUERPO · COLOR · IMAGINACIÓN"}
       </p>
       <p className={styles.signature} aria-hidden="true">
-        Un universo en movimiento
+        {copy?.heroSubtitle || "Un universo en movimiento"}
       </p>
 
       <div className={styles.stage}>
-        {arteHeroWorks.map((item, i) => {
+        {list.map((item, i) => {
           const isActive = i === index;
           const isLeaving = i === previous && !isActive;
 
@@ -270,22 +299,22 @@ export function ArteHero() {
       <p
         className={`${styles.hint} ${paused && !reducedMotion ? styles.hintShow : ""}`}
       >
-        PAUSA PARA CONTEMPLAR
+        {copy?.heroPausedLabel || "PAUSA PARA CONTEMPLAR"}
       </p>
 
       <footer className={styles.heroFooter}>
         <div className={styles.info}>
-          <span className={styles.label}>Obra visual</span>
+          <span className={styles.label}>{copy?.heroSlideLabel || "Obra visual"}</span>
           <div className={styles.infoLine}>
             <span className={styles.number}>
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className={styles.description}>Selección de ilustraciones</span>
+            <span className={styles.description}>{copy?.heroSelectionLabel || "Selección de ilustraciones"}</span>
           </div>
         </div>
 
         <div className={styles.timeline} role="group" aria-label="Seleccionar obra">
-          {arteHeroWorks.map((item, i) => (
+          {list.map((item, i) => (
             <button
               key={item.id}
               type="button"

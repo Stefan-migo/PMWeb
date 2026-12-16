@@ -12,7 +12,7 @@ import {
 } from "react";
 import type { CSSProperties, MouseEvent as ReactMouseEvent } from "react";
 import styles from "./escenico.module.css";
-import type { ScenicCopy } from "@/app/_lib/scenic/scenic-copy";
+import type { ScenicLandingCopy } from "@/app/_lib/scenic/scenic-landing";
 import type { OtherWork } from "@/app/_lib/scenic/portfolio";
 import {
   featuredWorks,
@@ -71,21 +71,11 @@ type GalleryState = {
   index: number;
 };
 
-/** Copy for the «Mi mirada» block published from Sanity (pageContent route escenico). */
-type ScenicAbout = {
-  heading?: string;
-  lead: string;
-  paragraphs: string[];
-  image: { src: string; alt: string } | null;
-};
-
 type PortfolioEscenicoProps = {
   /** Optional media published from the CMS; appended to the scene gallery. */
   media?: ScenicMediaItem[];
-  /** Editable copy from Sanity; when absent the approved static copy is used. */
-  about?: ScenicAbout;
-  /** Section copy edited in Sanity (pageContent sections carry the «Mi mirada» block). */
-  copy?: ScenicCopy | null;
+  /** Editable copy and images from Sanity; when absent the approved static copy is used. */
+  copy?: ScenicLandingCopy | null;
   /** Landing works with their sheet text refreshed from Sanity. */
   featured?: FeaturedWork[];
   other?: OtherWork[];
@@ -102,10 +92,12 @@ function WorkCard({
   item,
   onOpen,
   feature = false,
+  exploreLabel,
 }: {
   item: FeaturedWork;
   onOpen: (item: FeaturedWork, trigger: HTMLElement) => void;
   feature?: boolean;
+  exploreLabel?: string;
 }) {
   return (
     <button
@@ -141,7 +133,7 @@ function WorkCard({
               <span className={styles.muted}>{item.meta[1]}</span>
             </p>
             <span className={styles.workLink}>
-              <GlyphPair kind="up-right">Explorar obra</GlyphPair>
+              <GlyphPair kind="up-right">{exploreLabel || "Explorar obra"}</GlyphPair>
             </span>
           </>
         ) : (
@@ -156,7 +148,6 @@ function WorkCard({
 
 export function PortfolioEscenico({
   media = [],
-  about,
   copy,
   featured = featuredWorks,
   other = otherWorks,
@@ -200,10 +191,63 @@ export function PortfolioEscenico({
     [media],
   );
 
-  const allScenePhotos = useMemo(
-    () => [...sceneGallery, ...cmsPhotos],
-    [cmsPhotos],
+  const slides = useMemo(
+    () =>
+      copy?.hero.images.length
+        ? copy.hero.images.map((slide) => ({
+            ...slide,
+            focus: "50% 48%",
+            mobileFocus: "50% 48%",
+          }))
+        : heroSlides,
+    [copy],
   );
+
+  const stages = useMemo(
+    () => {
+      const fromSanity = (copy?.international.stages ?? [])
+        .filter((stage) => stage.photo?.src)
+        .map((stage) => ({
+          name: stage.name,
+          detail: stage.detail,
+          place: stage.place,
+          role: stage.role || undefined,
+          photo: stage.photo as PortfolioPhoto,
+        }));
+      return fromSanity.length > 0 ? fromSanity : internationalStages;
+    },
+    [copy],
+  );
+
+  const scenePhotos = copy?.gallery.images.length ? copy.gallery.images : sceneGallery;
+
+  const allScenePhotos = useMemo(
+    () => [...scenePhotos, ...cmsPhotos],
+    [scenePhotos, cmsPhotos],
+  );
+
+  const mainTimelineEntries = copy?.trajectory.main.length ? copy.trajectory.main : mainTimeline;
+  const fullTimelineEntries = copy?.trajectory.full.length ? copy.trajectory.full : fullTimeline;
+
+  const contactCopy = {
+    email: copy?.contact.email || sections.contact.email,
+    city: copy?.contact.city || sections.contact.sideCity,
+    instagram: {
+      href: copy?.contact.instagram.href || sections.contact.instagram.href,
+      label: copy?.contact.instagram.label || sections.contact.instagram.label,
+      detail: copy?.contact.instagram.detail || sections.contact.instagram.detail,
+    },
+    phone: {
+      href: copy?.contact.phone.href || sections.contact.phone.href,
+      label: copy?.contact.phone.label || sections.contact.phone.label,
+      detail: copy?.contact.phone.detail || sections.contact.phone.detail,
+    },
+    portfolio: {
+      href: sections.contact.portfolio.href,
+      label: copy?.contact.portfolio.label || sections.contact.portfolio.label,
+      detail: copy?.contact.portfolio.detail || sections.contact.portfolio.detail,
+    },
+  };
 
   const openWork = useCallback((item: FeaturedWork, trigger: HTMLElement) => {
     workTriggerRef.current = trigger;
@@ -239,7 +283,7 @@ export function PortfolioEscenico({
   }, []);
 
   const goToSlide = useCallback((next: number, manual = false) => {
-    const total = heroSlides.length;
+    const total = slides.length;
     const index = ((next % total) + total) % total;
     setSlideIndex(index);
     thumbsRef.current
@@ -249,10 +293,10 @@ export function PortfolioEscenico({
       });
     if (manual) {
       setSlideAnnouncement(
-        `Fotografía ${index + 1} de ${total}. ${heroSlides[index].title}`,
+        `Fotografía ${index + 1} de ${total}. ${slides[index].title}`,
       );
     }
-  }, []);
+  }, [slides]);
 
   const openHeroViewer = useCallback((trigger: HTMLElement) => {
     heroTriggerRef.current = trigger;
@@ -318,7 +362,7 @@ export function PortfolioEscenico({
         }
         if (elapsed >= heroSlideDuration) {
           elapsed = 0;
-          setSlideIndex((current) => (current + 1) % heroSlides.length);
+          setSlideIndex((current) => (current + 1) % slides.length);
         }
       }
 
@@ -449,7 +493,7 @@ export function PortfolioEscenico({
         }}
       >
         <div className={styles.stageSlides}>
-          {heroSlides.map((slide, index) => (
+          {slides.map((slide, index) => (
             <div
               key={slide.src}
               className={`${styles.stageSlide} ${
@@ -457,7 +501,7 @@ export function PortfolioEscenico({
               }`}
               role="group"
               aria-roledescription="diapositiva"
-              aria-label={`${index + 1} de ${heroSlides.length}`}
+              aria-label={`${index + 1} de ${slides.length}`}
               aria-hidden={index !== slideIndex}
               style={
                 {
@@ -497,11 +541,13 @@ export function PortfolioEscenico({
           <div className={styles.stageCount}>
             <span>{String(slideIndex + 1).padStart(2, "0")}</span>
             <span className={styles.stageTotal}>
-              / {String(heroSlides.length).padStart(2, "0")}
+              / {String(slides.length).padStart(2, "0")}
             </span>
             <span className={styles.stageAuthor}>
-              {heroCopy.author}
-              <span className={styles.stageDiscipline}>ARTES ESCÉNICAS</span>
+              {copy?.hero.author || heroCopy.author}
+              <span className={styles.stageDiscipline}>
+                {copy?.hero.discipline || "ARTES ESCÉNICAS"}
+              </span>
             </span>
           </div>
 
@@ -511,7 +557,7 @@ export function PortfolioEscenico({
             role="group"
             aria-label="Elegir fotografía"
           >
-            {heroSlides.map((slide, index) => (
+            {slides.map((slide, index) => (
               <button
                 key={slide.src}
                 type="button"
@@ -561,7 +607,7 @@ export function PortfolioEscenico({
         </div>
 
         <a className={styles.stageScroll} href="#obras" aria-label="Bajar a las obras">
-          <GlyphPair kind="down">{heroCopy.explore}</GlyphPair>
+          <GlyphPair kind="down">{copy?.hero.explore || heroCopy.explore}</GlyphPair>
         </a>
         <p className={styles.srOnly} aria-live="polite">
           {slideAnnouncement}
@@ -587,19 +633,19 @@ export function PortfolioEscenico({
         {featured
           .filter((item) => item.feature)
           .map((item) => (
-            <WorkCard key={item.work.slug} item={item} onOpen={openWork} feature />
+            <WorkCard key={item.work.slug} item={item} onOpen={openWork} feature exploreLabel={copy?.works.exploreLabel} />
           ))}
 
         <div className={styles.workGrid}>
           {featured
             .filter((item) => !item.feature)
             .map((item) => (
-              <WorkCard key={item.work.slug} item={item} onOpen={openWork} />
+              <WorkCard key={item.work.slug} item={item} onOpen={openWork} exploreLabel={copy?.works.exploreLabel} />
             ))}
         </div>
 
         <div className={styles.otherWorks}>
-          <p className={styles.eyebrow} data-reveal>OTROS CRUCES CREATIVOS</p>
+          <p className={styles.eyebrow} data-reveal>{copy?.works.otherLabel || "OTROS CRUCES CREATIVOS"}</p>
           {other.map((item) => (
             <Link key={item.slug} href={`/escenico/${item.slug}`} className={styles.otherRow} data-reveal>
               <span>{item.period}</span>
@@ -614,17 +660,19 @@ export function PortfolioEscenico({
       <section id="mirada" aria-labelledby="mirada-heading" className={`${styles.about} ${styles.section}`}>
         <div className={styles.aboutPhoto} data-reveal>
           <Image
-            src={about?.image?.src ?? sections.about.image.src}
-            alt={about?.image?.alt ?? sections.about.image.alt}
+            src={copy?.about.image?.src || sections.about.image.src}
+            alt={copy?.about.image?.alt || sections.about.image.alt}
             fill
             sizes="(max-width: 760px) 100vw, 45vw"
           />
-          <p className={styles.photoCaption}>{sections.about.imageCaption}</p>
+          <p className={styles.photoCaption}>
+            {copy?.about.imageCaption || sections.about.imageCaption}
+          </p>
         </div>
         <div className={styles.aboutCopy}>
-          <p className={styles.eyebrow} data-reveal>{sections.about.eyebrow}</p>
-          {about?.heading ? (
-            <h2 id="mirada-heading" data-reveal>{about.heading}</h2>
+          <p className={styles.eyebrow} data-reveal>{copy?.about.eyebrow || sections.about.eyebrow}</p>
+          {copy?.about.heading ? (
+            <h2 id="mirada-heading" data-reveal>{copy.about.heading}</h2>
           ) : (
             <h2 id="mirada-heading" data-reveal>
               De las artes visuales
@@ -632,13 +680,17 @@ export function PortfolioEscenico({
               al <em>cuerpo en escena.</em>
             </h2>
           )}
-          <p className={styles.lead} data-reveal>{about?.lead ?? sections.about.lead}</p>
-          {(about?.paragraphs.length ? about.paragraphs : sections.about.paragraphs).map((paragraph) => (
+          <p className={styles.lead} data-reveal>
+            {copy?.about.lead || sections.about.lead}
+          </p>
+          {(copy?.about.paragraphs.length ? copy.about.paragraphs : sections.about.paragraphs).map((paragraph) => (
             <p key={paragraph.slice(0, 40)} data-reveal>{paragraph}</p>
           ))}
-          <blockquote data-reveal>{sections.about.quote}</blockquote>
+          <blockquote data-reveal>{copy?.about.quote || sections.about.quote}</blockquote>
           <a className={styles.textLink} href={sections.about.link.href} data-reveal>
-            <GlyphPair kind="down">{sections.about.link.label}</GlyphPair>
+            <GlyphPair kind="down">
+              {copy?.about.linkLabel || sections.about.link.label}
+            </GlyphPair>
           </a>
         </div>
       </section>
@@ -668,14 +720,14 @@ export function PortfolioEscenico({
         </div>
 
         <div className={styles.internationalGrid}>
-          {internationalStages.map((stage, index) => (
+          {stages.map((stage, index) => (
             <figure key={stage.name} data-reveal>
               <button
                 type="button"
                 aria-label={`Ampliar fotografía de ${stage.name}`}
                 onClick={(event) =>
                   openGallery(
-                    internationalStages.map((entry) => entry.photo),
+                    stages.map((entry) => entry.photo),
                     index,
                     event.currentTarget,
                   )
@@ -699,9 +751,9 @@ export function PortfolioEscenico({
         </div>
 
         <div className={styles.galleryHeader} data-reveal>
-          <h3>{galleryCopy.heading}</h3>
+          <h3>{copy?.gallery.heading || galleryCopy.heading}</h3>
           <p>
-            <GlyphPair kind="down-right">{galleryCopy.intro}</GlyphPair>
+            <GlyphPair kind="down-right">{copy?.gallery.intro || galleryCopy.intro}</GlyphPair>
           </p>
         </div>
         <div className={styles.sceneGallery} aria-label="Galería de presentaciones">
@@ -717,7 +769,7 @@ export function PortfolioEscenico({
             </button>
           ))}
         </div>
-        <p className={styles.galleryHint} data-reveal>{galleryCopy.hint}</p>
+        <p className={styles.galleryHint} data-reveal>{copy?.gallery.hint || galleryCopy.hint}</p>
       </section>
 
       <section
@@ -738,13 +790,13 @@ export function PortfolioEscenico({
           )}
           <p data-reveal>{copy?.trajectory.intro || sections.trajectory.intro}</p>
           <a className={styles.textLink} href={portfolioPdf.href} download data-reveal>
-            <GlyphPair kind="down">{portfolioPdf.downloadLabel}</GlyphPair>
+            <GlyphPair kind="down">{copy?.trajectory.downloadLabel || portfolioPdf.downloadLabel}</GlyphPair>
           </a>
         </div>
 
         <div>
           <div className={styles.timeline}>
-            {mainTimeline.map((entry) => (
+            {mainTimelineEntries.map((entry) => (
               <div key={`${entry.period}-${entry.title}`} className={styles.timelineRow} data-reveal>
                 <span>{entry.period}</span>
                 <div>
@@ -759,7 +811,7 @@ export function PortfolioEscenico({
             <summary>
               {copy?.trajectory.expandLabel || sections.trajectory.expandLabel} <span aria-hidden="true">+</span>
             </summary>
-            {fullTimeline.map((entry) => (
+            {fullTimelineEntries.map((entry) => (
               <div key={`${entry.period}-${entry.title}`} className={styles.timelineRow} data-reveal>
                 <span>{entry.period}</span>
                 <div>
@@ -797,35 +849,35 @@ export function PortfolioEscenico({
             </h2>
           )}
           <p>{copy?.contact.intro || sections.contact.intro}</p>
-          <a href={`mailto:${sections.contact.email}`} className={styles.contactEmail}>
-            <GlyphPair kind="up-right">{sections.contact.email}</GlyphPair>
+          <a href={`mailto:${contactCopy.email}`} className={styles.contactEmail}>
+            <GlyphPair kind="up-right">{contactCopy.email}</GlyphPair>
           </a>
         </div>
         <div className={styles.contactSide} data-reveal>
           <p>
             {identity.name.toUpperCase()}
             <br />
-            <span>{sections.contact.sideCity}</span>
+            <span>{contactCopy.city}</span>
           </p>
           <a
-            href={sections.contact.instagram.href}
+            href={contactCopy.instagram.href}
             target="_blank"
             rel="noopener noreferrer"
           >
-            {sections.contact.instagram.label}{" "}
+            {contactCopy.instagram.label}{" "}
             <span>
-              <GlyphPair kind="up-right">{sections.contact.instagram.detail}</GlyphPair>
+              <GlyphPair kind="up-right">{contactCopy.instagram.detail}</GlyphPair>
             </span>
           </a>
-          <a href={sections.contact.phone.href}>
-            {sections.contact.phone.label} <span>
-              <GlyphPair kind="up-right">{sections.contact.phone.detail}</GlyphPair>
+          <a href={contactCopy.phone.href}>
+            {contactCopy.phone.label} <span>
+              <GlyphPair kind="up-right">{contactCopy.phone.detail}</GlyphPair>
             </span>
           </a>
-          <a href={sections.contact.portfolio.href} download>
-            {sections.contact.portfolio.label}{" "}
+          <a href={contactCopy.portfolio.href} download>
+            {contactCopy.portfolio.label}{" "}
             <span>
-              <GlyphPair kind="down">{sections.contact.portfolio.detail}</GlyphPair>
+              <GlyphPair kind="down">{contactCopy.portfolio.detail}</GlyphPair>
             </span>
           </a>
         </div>
@@ -977,7 +1029,7 @@ export function PortfolioEscenico({
       >
         <div className={styles.galleryToolbar}>
           <span>
-            {galleryCopy.counterLabel} / {String((gallery?.index ?? 0) + 1).padStart(2, "0")} —{" "}
+            {copy?.gallery.counterLabel || galleryCopy.counterLabel} / {String((gallery?.index ?? 0) + 1).padStart(2, "0")} —{" "}
             {String(activePhotos.length).padStart(2, "0")}
           </span>
           <button
@@ -1040,8 +1092,8 @@ export function PortfolioEscenico({
         </div>
         <div className={styles.stageViewerImage}>
           <Image
-            src={heroSlides[slideIndex].src}
-            alt={heroSlides[slideIndex].alt}
+            src={slides[slideIndex].src}
+            alt={slides[slideIndex].alt}
             fill
             sizes="100vw"
           />
