@@ -42,7 +42,6 @@ jobs:
 
       - name: Unit tests
         run: npm run test:unit
-        env:
 
       - name: Build
         run: npm run build
