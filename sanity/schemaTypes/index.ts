@@ -6,13 +6,23 @@ import { quoteGuide } from "./quoteGuide";
 import { scenicCopy } from "./scenicCopy";
 import { scenicWork } from "./scenicWork";
 import { tattoo } from "./tattoo";
-import { tattooCopy } from "./tattooCopy";
+import { tattooCotizar } from "./tattooCotizar";
+import { tattooCuidados } from "./tattooCuidados";
+import { tattooDesignsCopy } from "./tattooDesignsCopy";
+import { tattooLanding } from "./tattooLanding";
+import { tattooPortfolioCopy } from "./tattooPortfolioCopy";
+import { tattooSobreMi } from "./tattooSobreMi";
 import { trajectory } from "./trajectory";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   artwork,
   tattoo,
-  tattooCopy,
+  tattooLanding,
+  tattooPortfolioCopy,
+  tattooDesignsCopy,
+  tattooSobreMi,
+  tattooCuidados,
+  tattooCotizar,
   scenicWork,
   scenicCopy,
   pageContent,

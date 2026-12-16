@@ -1,0 +1,48 @@
+import type { SchemaTypeDefinition } from "sanity";
+import { copyField, required } from "./helpers";
+
+export const tattooCuidados: SchemaTypeDefinition = {
+  name: "tattooCuidados",
+  title: "Textos e imágenes de cuidados",
+  type: "document",
+  fieldsets: [
+    { name: "intro", title: "Encabezado", options: { collapsible: true } },
+    { name: "sections", title: "Secciones", options: { collapsible: true } },
+  ],
+  fields: [
+    { name: "title", title: "Nombre interno", type: "string", initialValue: "Cuidados · textos", validation: required },
+    copyField("careEyebrow", "Antetítulo", "string", "intro"),
+    copyField("careTitle", "Título", "string", "intro"),
+    copyField("careTitleEm", "Énfasis en cursiva", "string", "intro"),
+    copyField("careLead", "Bajada", "text", "intro"),
+    copyField("carePrintLabel", "Botón imprimir", "string", "intro"),
+    copyField("carePrintNote", "Nota de impresión", "string", "intro"),
+    copyField("carePrintSmall", "Nota pequeña de impresión", "string", "intro"),
+    copyField("careStepsEyebrow", "Etapas · antetítulo", "string", "sections"),
+    copyField("careStepsTitle", "Etapas · título", "string", "sections"),
+    copyField("careStepsTitleEm", "Etapas · énfasis en cursiva", "string", "sections"),
+    copyField("careCaption", "Nota bajo las etapas", "string", "sections"),
+    copyField("careSignalsEyebrow", "Señales · antetítulo", "string", "sections"),
+    copyField("careSignalsTitle", "Señales · título", "string", "sections"),
+    copyField("careSignalsTitleEm", "Señales · énfasis en cursiva", "string", "sections"),
+    copyField("careSignalsNormalTitle", "Señales normales · título", "string", "sections"),
+    {
+      name: "careSignalsNormalItems",
+      title: "Señales normales (lista)",
+      type: "array",
+      fieldset: "sections",
+      of: [{ type: "string" }],
+    },
+    copyField("careSignalsAlertTitle", "Alerta · título", "string", "sections"),
+    copyField("careSignalsAlertText", "Alerta · texto", "text", "sections"),
+    copyField("careAvoidEyebrow", "Evitar · antetítulo", "string", "sections"),
+    copyField("careAvoidTitle", "Evitar · título", "string", "sections"),
+    copyField("careAvoidTitleEm", "Evitar · énfasis en cursiva", "string", "sections"),
+    copyField("careContactTitle", "Contacto · título", "string", "sections"),
+    copyField("careContactTitleEm", "Contacto · énfasis en cursiva", "string", "sections"),
+    copyField("careContactText", "Contacto · texto", "text", "sections"),
+    copyField("careContactCta", "Contacto · botón", "string", "sections"),
+    { name: "isPublished", title: "Publicado", type: "boolean", description: "Si está desactivado, el sitio usa los textos originales.", initialValue: true },
+  ],
+  preview: { select: { title: "title" } },
+};
