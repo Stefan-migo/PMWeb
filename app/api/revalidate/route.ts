@@ -11,6 +11,7 @@ const TAGS_BY_TYPE: Record<string, string> = {
   aftercareGuide: "aftercareGuide",
   quoteGuide: "quoteGuide",
   trajectory: "trajectory",
+  scenicCopy: "scenicCopy",
 };
 
 function sameSecret(candidate: string, expected: string): boolean {

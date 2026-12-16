@@ -54,12 +54,14 @@ describe("POST /api/revalidate", () => {
     await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "aftercareGuide" });
     await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "quoteGuide" });
     await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "trajectory" });
+    await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "scenicCopy" });
 
     expect(revalidateTag).toHaveBeenNthCalledWith(1, "pageContent", "max");
     expect(revalidateTag).toHaveBeenNthCalledWith(2, "scenicWork", "max");
     expect(revalidateTag).toHaveBeenNthCalledWith(3, "aftercareGuide", "max");
     expect(revalidateTag).toHaveBeenNthCalledWith(4, "quoteGuide", "max");
     expect(revalidateTag).toHaveBeenNthCalledWith(5, "trajectory", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(6, "scenicCopy", "max");
   });
 
   it("ignores document types that are not tagged yet", async () => {

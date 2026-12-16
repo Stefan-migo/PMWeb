@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getPageContent } from "@/app/_lib/pages/page-content";
 import { getScenicWorks } from "@/app/_lib/queries/scenic";
+import { getScenicCopy } from "@/app/_lib/scenic/scenic-copy";
 import { PortfolioEscenico } from "./portfolio-escenico";
 
 export const metadata: Metadata = {
@@ -36,10 +37,11 @@ function aboutFromPage(sections: Awaited<ReturnType<typeof getPageContent>>) {
 export default async function EscenicoPage() {
   // Both sources are optional: the gallery falls back to its static photos and
   // the about block to its approved copy when Sanity has nothing published.
-  const [media, page] = await Promise.all([
+  const [media, page, copy] = await Promise.all([
     getScenicWorks().catch(() => []),
     getPageContent("escenico").catch(() => null),
+    getScenicCopy().catch(() => null),
   ]);
 
-  return <PortfolioEscenico media={media} about={aboutFromPage(page)} />;
+  return <PortfolioEscenico media={media} about={aboutFromPage(page)} copy={copy} />;
 }

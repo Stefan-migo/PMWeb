@@ -62,6 +62,7 @@ describe("Sanity schema types", () => {
       "artwork",
       "pageContent",
       "quoteGuide",
+      "scenicCopy",
       "scenicWork",
       "tattoo",
       "trajectory",
