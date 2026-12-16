@@ -6,11 +6,13 @@ import { quoteGuide } from "./quoteGuide";
 import { scenicCopy } from "./scenicCopy";
 import { scenicWork } from "./scenicWork";
 import { tattoo } from "./tattoo";
+import { tattooCopy } from "./tattooCopy";
 import { trajectory } from "./trajectory";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   artwork,
   tattoo,
+  tattooCopy,
   scenicWork,
   scenicCopy,
   pageContent,

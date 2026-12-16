@@ -11,6 +11,8 @@ import {
   tattooInstagramDmUrl,
   whatsAppLink,
 } from "@/app/_lib/tattoo/contact";
+import { CopyLines } from "@/app/_components/tattoo/CopyLines";
+import type { TattooCopy } from "@/app/_lib/tattoo/tattoo-copy";
 import "./CotizarPage.css";
 
 const defaultSteps = [
@@ -54,9 +56,10 @@ type CotizarPageProps = {
   /** Steps and FAQs edited in Sanity; the approved copy is the default. */
   steps?: { title: string; text: string }[];
   faqs?: { question: string; answer: string }[];
+  copy?: TattooCopy | null;
 };
 
-export function CotizarPage({ steps = defaultSteps, faqs = defaultFaqs }: CotizarPageProps = {}) {
+export function CotizarPage({ steps = defaultSteps, faqs = defaultFaqs, copy = null }: CotizarPageProps = {}) {
   const ideaRef = useRef<HTMLTextAreaElement>(null);
   const reviewRef = useRef<HTMLDivElement>(null);
   const [message, setMessage] = useState("");
@@ -117,22 +120,23 @@ export function CotizarPage({ steps = defaultSteps, faqs = defaultFaqs }: Cotiza
       <TattooBreadcrumb current="Cotizar" />
 
       <TattooPageIntro
-        eyebrow="05 / El primer paso"
+        eyebrow={copy?.quoteEyebrow || "05 / El primer paso"}
         title={
           <>
-            Cuéntame
+            {copy?.quoteTitle || "Cuéntame"}
             <br />
-            <em>tu idea.</em>
+            <em>{copy?.quoteTitleEm || "tu idea."}</em>
           </>
         }
-        lead="Cada tatuaje comienza con una conversación. Comparte tu idea, ubicación y tamaño para orientarte sobre el diseño, el valor y la disponibilidad."
+        lead={
+          copy?.quoteLead ||
+          "Cada tatuaje comienza con una conversación. Comparte tu idea, ubicación y tamaño para orientarte sobre el diseño, el valor y la disponibilidad."
+        }
         aside={
           <>
             <TattooMark className="tp-cotizar__intro-mark" />
             <p>
-              De una idea
-              <br />
-              a algo tuyo.
+              <CopyLines text={copy?.quoteAside || "De una idea\na algo tuyo."} />
             </p>
           </>
         }
@@ -140,23 +144,28 @@ export function CotizarPage({ steps = defaultSteps, faqs = defaultFaqs }: Cotiza
 
       <section className="tp-cotizar__inquiry">
         <aside className="tp-cotizar__aside">
-          <p className="tattoo-eyebrow">Una conversación, sin prisa</p>
+          <p className="tattoo-eyebrow">
+            {copy?.quoteAsideEyebrow || "Una conversación, sin prisa"}
+          </p>
           <h2>
-            Le damos forma
+            {copy?.quoteAsideTitle || "Le damos forma"}
             <br />
-            <em>juntos.</em>
+            <em>{copy?.quoteAsideTitleEm || "juntos."}</em>
           </h2>
           <p>
-            Completa estos tres datos y prepara tu mensaje. Podrás revisarlo y copiarlo antes de
-            escribirme por Instagram.
+            {copy?.quoteAsideText ||
+              "Completa estos tres datos y prepara tu mensaje. Podrás revisarlo y copiarlo antes de escribirme por Instagram."}
           </p>
           <div className="tp-cotizar__note">
-            <span className="tp-cotizar__dot" aria-hidden="true" /> Villarrica, Chile
+            <span className="tp-cotizar__dot" aria-hidden="true" />{" "}
+            {copy?.quoteAsideLocation || "Villarrica, Chile"}
             <br />
-            <span>Lunes a sábado · 10:00 — 19:00</span>
+            <span>{copy?.quoteAsideHours || "Lunes a sábado · 10:00 — 19:00"}</span>
           </div>
           <Link className="tattoo-text-link" href="/tatuajes/disenos-disponibles">
-            <GlyphPair kind="up-right">¿Buscas inspiración?</GlyphPair>
+            <GlyphPair kind="up-right">
+              {copy?.quoteAsideInspiration || "¿Buscas inspiración?"}
+            </GlyphPair>
           </Link>
         </aside>
 
@@ -249,11 +258,11 @@ export function CotizarPage({ steps = defaultSteps, faqs = defaultFaqs }: Cotiza
 
       <section className="tp-cotizar__process">
         <div>
-          <p className="tattoo-eyebrow">El proceso</p>
+          <p className="tattoo-eyebrow">{copy?.quoteProcessEyebrow || "El proceso"}</p>
           <h2>
-            De la idea
+            {copy?.quoteProcessTitle || "De la idea"}
             <br />
-            <em>a la sesión.</em>
+            <em>{copy?.quoteProcessTitleEm || "a la sesión."}</em>
           </h2>
         </div>
         <div className="tp-cotizar__steps">
@@ -269,11 +278,11 @@ export function CotizarPage({ steps = defaultSteps, faqs = defaultFaqs }: Cotiza
 
       <section className="tp-cotizar__faq">
         <div>
-          <p className="tattoo-eyebrow">Antes de empezar</p>
+          <p className="tattoo-eyebrow">{copy?.quoteFaqEyebrow || "Antes de empezar"}</p>
           <h2>
-            Quizás te
+            {copy?.quoteFaqTitle || "Quizás te"}
             <br />
-            <em>preguntabas…</em>
+            <em>{copy?.quoteFaqTitleEm || "preguntabas…"}</em>
           </h2>
         </div>
         <div className="tp-cotizar__faq-list">

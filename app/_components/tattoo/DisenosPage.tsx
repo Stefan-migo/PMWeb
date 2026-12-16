@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { AvailableDesign } from "@/app/_lib/tattoo/designs";
+import type { TattooCopy } from "@/app/_lib/tattoo/tattoo-copy";
 import { Glyph, GlyphPair } from "@/app/_components/shared/Glyph";
 import { TattooBreadcrumb, TattooPageCta, TattooPageIntro } from "@/app/_components/tattoo/TattooSubpage";
 import "./DisenosPage.css";
@@ -12,7 +13,14 @@ type Filter = "todos" | "disponible" | "reservado";
 
 type DisenosPageProps = {
   designs: AvailableDesign[];
+  copy?: TattooCopy | null;
 };
+
+const DEFAULT_PROCESS_STEPS = [
+  { title: "Elige una pieza", text: "Escríbeme indicando el nombre del diseño que te interesa." },
+  { title: "Ajustamos los detalles", text: "Conversamos sobre ubicación, tamaño y cualquier adaptación." },
+  { title: "Confirmamos tu fecha", text: "Con el diseño listo, coordinamos la sesión y la reserva." },
+];
 
 function consultationHref(design: AvailableDesign): string {
   const params = new URLSearchParams({ diseno: design.name });
@@ -29,7 +37,10 @@ function Availability({ status }: { status: AvailableDesign["status"] }) {
   );
 }
 
-export function DisenosPage({ designs }: DisenosPageProps) {
+export function DisenosPage({ designs, copy = null }: DisenosPageProps) {
+  const processSteps = copy?.designsProcessSteps?.length
+    ? copy.designsProcessSteps
+    : DEFAULT_PROCESS_STEPS;
   const [filter, setFilter] = useState<Filter>("todos");
   const [selected, setSelected] = useState<AvailableDesign | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -76,13 +87,22 @@ export function DisenosPage({ designs }: DisenosPageProps) {
     <div className="tattoo-subpage dp-page">
       <TattooBreadcrumb current="Diseños disponibles" />
       <TattooPageIntro
-        eyebrow="02 / DISEÑOS DISPONIBLES"
-        title={<>Una idea<br /><em>esperando encontrarte.</em></>}
-        lead="Explora piezas para llevar a tu piel. Si alguna ya está reservada, podemos conversar sobre una variación personalizada."
+        eyebrow={copy?.designsEyebrow || "02 / DISEÑOS DISPONIBLES"}
+        title={
+          <>
+            {copy?.designsTitle || "Una idea"}
+            <br />
+            <em>{copy?.designsTitleEm || "esperando encontrarte."}</em>
+          </>
+        }
+        lead={
+          copy?.designsLead ||
+          "Explora piezas para llevar a tu piel. Si alguna ya está reservada, podemos conversar sobre una variación personalizada."
+        }
         aside={
           <div className="dp-summary">
             <span>{String(availableCount).padStart(2, "0")}</span>
-            <p>PIEZAS DISPONIBLES<br /><small>Consulta disponibilidad al reservar.</small></p>
+            <p>{copy?.designsAsideNote ? <>{copy.designsAsideNote}</> : <>PIEZAS DISPONIBLES<br /><small>Consulta disponibilidad al reservar.</small></>}</p>
           </div>
         }
       />
@@ -130,22 +150,42 @@ export function DisenosPage({ designs }: DisenosPageProps) {
             );
           })}
         </div>
-        <p className="dp-footnote">Las imágenes muestran las piezas sobre piel como referencia de su composición.</p>
+        <p className="dp-footnote">{copy?.designsFootnote || "Las imágenes muestran las piezas sobre piel como referencia de su composición."}</p>
       </section>
 
       <section className="dp-process">
         <div>
-          <p className="tattoo-eyebrow">DEL CATÁLOGO A TU PIEL</p>
-          <h2>Así lo<br /><em>hacemos tuyo.</em></h2>
+          <p className="tattoo-eyebrow">{copy?.designsProcessEyebrow || "DEL CATÁLOGO A TU PIEL"}</p>
+          <h2>
+            {copy?.designsProcessTitle || "Así lo"}
+            <br />
+            <em>{copy?.designsProcessTitleEm || "hacemos tuyo."}</em>
+          </h2>
         </div>
         <ol className="dp-steps">
-          <li><span>01</span><div><h3>Elige una pieza</h3><p>Escríbeme indicando el nombre del diseño que te interesa.</p></div></li>
-          <li><span>02</span><div><h3>Ajustamos los detalles</h3><p>Conversamos sobre ubicación, tamaño y cualquier adaptación.</p></div></li>
-          <li><span>03</span><div><h3>Confirmamos tu fecha</h3><p>Con el diseño listo, coordinamos la sesión y la reserva.</p></div></li>
+          {processSteps.map((step, index) => (
+            <li key={step.title}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </li>
+          ))}
         </ol>
       </section>
 
-      <TattooPageCta eyebrow="¿ENCONTRASTE TU PIEZA?" title={<>Del papel a <em>tu piel.</em></>} href="/tatuajes/cotizar" label="Consultar un diseño" />
+      <TattooPageCta
+        eyebrow={copy?.designsCtaEyebrow || "¿ENCONTRASTE TU PIEZA?"}
+        title={
+          <>
+            {copy?.designsCtaTitle || "Del papel a"}{" "}
+            <em>{copy?.designsCtaTitleEm || "tu piel."}</em>
+          </>
+        }
+        href="/tatuajes/cotizar"
+        label={copy?.designsCtaLabel || "Consultar un diseño"}
+      />
 
       <dialog
         ref={dialogRef}

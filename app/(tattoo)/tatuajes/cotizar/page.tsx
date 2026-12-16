@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CotizarPage } from "@/app/_components/tattoo/CotizarPage";
 import { getQuoteGuide } from "@/app/_lib/tattoo/guides-source";
+import { getTattooCopy } from "@/app/_lib/tattoo/tattoo-copy";
 
 export const metadata: Metadata = {
   title: "Cotizar",
@@ -9,11 +10,15 @@ export const metadata: Metadata = {
 
 export default async function Cotizar() {
   // The steps and FAQs edited in Sanity win when published; the approved copy is the fallback.
-  const guide = await getQuoteGuide().catch(() => null);
+  const [guide, copy] = await Promise.all([
+    getQuoteGuide().catch(() => null),
+    getTattooCopy().catch(() => null),
+  ]);
 
   return (
     <CotizarPage
       {...(guide ? { steps: guide.steps, faqs: guide.faqs } : {})}
+      copy={copy}
     />
   );
 }
