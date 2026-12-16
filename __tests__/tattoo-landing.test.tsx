@@ -122,7 +122,7 @@ describe("TatuajesPageV2", () => {
     );
     expect(screen.getByRole("link", { name: /Conoce mi universo/ })).toHaveAttribute(
       "href",
-      "https://instagram.com/pajaro_maca",
+      "/tatuajes/sobre-mi",
     );
   });
 

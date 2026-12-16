@@ -55,7 +55,12 @@ describe("POST /api/revalidate", () => {
     await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "quoteGuide" });
     await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "trajectory" });
     await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "scenicCopy" });
-    await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "tattooCopy" });
+    await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "tattooLanding" });
+    await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "tattooPortfolioCopy" });
+    await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "tattooDesignsCopy" });
+    await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "tattooSobreMi" });
+    await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "tattooCuidados" });
+    await post("http://localhost/api/revalidate?secret=s3cr3t", { _type: "tattooCotizar" });
 
     expect(revalidateTag).toHaveBeenNthCalledWith(1, "pageContent", "max");
     expect(revalidateTag).toHaveBeenNthCalledWith(2, "scenicWork", "max");
@@ -63,7 +68,12 @@ describe("POST /api/revalidate", () => {
     expect(revalidateTag).toHaveBeenNthCalledWith(4, "quoteGuide", "max");
     expect(revalidateTag).toHaveBeenNthCalledWith(5, "trajectory", "max");
     expect(revalidateTag).toHaveBeenNthCalledWith(6, "scenicCopy", "max");
-    expect(revalidateTag).toHaveBeenNthCalledWith(7, "tattooCopy", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(7, "tattooLanding", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(8, "tattooPortfolioCopy", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(9, "tattooDesignsCopy", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(10, "tattooSobreMi", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(11, "tattooCuidados", "max");
+    expect(revalidateTag).toHaveBeenNthCalledWith(12, "tattooCotizar", "max");
   });
 
   it("ignores document types that are not tagged yet", async () => {

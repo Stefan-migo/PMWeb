@@ -65,14 +65,29 @@ describe("Sanity schema types", () => {
       "scenicCopy",
       "scenicWork",
       "tattoo",
-      "tattooCopy",
+      "tattooCotizar",
+      "tattooCuidados",
+      "tattooDesignsCopy",
+      "tattooLanding",
+      "tattooPortfolioCopy",
+      "tattooSobreMi",
       "trajectory",
     ]);
     for (const doc of docs) expect(doc.type).toBe("document");
   });
 
   it("publishes every document only when isPublished is on", () => {
-    for (const name of ["artwork", "tattoo", "tattooCopy", "scenicWork"]) {
+    for (const name of [
+      "artwork",
+      "tattoo",
+      "tattooLanding",
+      "tattooPortfolioCopy",
+      "tattooDesignsCopy",
+      "tattooSobreMi",
+      "tattooCuidados",
+      "tattooCotizar",
+      "scenicWork",
+    ]) {
       const published = fieldOf(name, "isPublished");
       expect(published.type).toBe("boolean");
       expect(published.initialValue).toBe(true);
@@ -161,22 +176,36 @@ describe("Sanity schema types", () => {
   });
 });
 
-describe("Tattoo copy document", () => {
-  it("exposes the hero images, the universe styles and the sobre mí image", () => {
-    expect(fieldOf("tattooCopy", "heroImages").type).toBe("array");
-    expect(fieldOf("tattooCopy", "universeStyles").type).toBe("array");
-    expect(fieldOf("tattooCopy", "aboutImage").type).toBe("image");
-    for (const name of [
-      "landingWorkEyebrow",
-      "landingWorkTitle",
-      "landingWorkAside",
-      "landingQuoteSteps",
-      "portfolioLead",
-      "designsLead",
-      "careTitle",
-      "quoteTitle",
-    ]) {
-      expect(fieldOf("tattooCopy", name)).toBeDefined();
+describe("Tattoo page documents", () => {
+  it("gives the landing its hero images, about image and section copy", () => {
+    for (const name of ["heroImages", "landingWorkTitle", "landingWorkAside", "landingQuoteSteps"]) {
+      expect(fieldOf("tattooLanding", name)).toBeDefined();
+    }
+    expect(fieldOf("tattooLanding", "heroImages").type).toBe("array");
+    expect(fieldOf("tattooLanding", "landingAboutImage").type).toBe("image");
+  });
+
+  it("gives each auxiliary page its own copy document", () => {
+    for (const name of ["portfolioTitle", "portfolioLead", "portfolioCtaLabel"]) {
+      expect(fieldOf("tattooPortfolioCopy", name)).toBeDefined();
+    }
+    for (const name of ["designsTitle", "designsLead", "designsProcessSteps"]) {
+      expect(fieldOf("tattooDesignsCopy", name)).toBeDefined();
+    }
+    for (const name of ["careTitle", "careLead", "careSignalsNormalItems"]) {
+      expect(fieldOf("tattooCuidados", name)).toBeDefined();
+    }
+    for (const name of ["quoteTitle", "quoteLead", "quoteFaqEyebrow"]) {
+      expect(fieldOf("tattooCotizar", name)).toBeDefined();
+    }
+  });
+
+  it("gives Sobre mí its story, image, universe styles and CTA", () => {
+    expect(fieldOf("tattooSobreMi", "aboutStory").type).toBe("array");
+    expect(fieldOf("tattooSobreMi", "aboutImage").type).toBe("image");
+    expect(fieldOf("tattooSobreMi", "universeStyles").type).toBe("array");
+    for (const name of ["aboutTitle", "aboutCtaEyebrow", "aboutCtaLabel"]) {
+      expect(fieldOf("tattooSobreMi", name)).toBeDefined();
     }
   });
 });
