@@ -6,6 +6,7 @@ import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { dataset, projectId } from "./sanity/env";
 import { schemaTypes } from "./sanity/schemaTypes";
+import { structure } from "./sanity/structure";
 
 export default defineConfig({
   name: "pajaro-maca-web",
@@ -13,6 +14,25 @@ export default defineConfig({
   projectId,
   dataset,
   basePath: "/studio",
-  plugins: [structureTool()],
-  schema: { types: schemaTypes },
+  plugins: [structureTool({ structure })],
+  schema: {
+    types: schemaTypes,
+    templates: (previous) => [
+      ...previous.filter(
+        (template) => template.id !== "tattoo-portfolio" && template.id !== "tattoo-design",
+      ),
+      {
+        id: "tattoo-portfolio",
+        title: "Tatuaje de portafolio",
+        schemaType: "tattoo",
+        value: { isDesign: false },
+      },
+      {
+        id: "tattoo-design",
+        title: "Diseño disponible",
+        schemaType: "tattoo",
+        value: { isDesign: true },
+      },
+    ],
+  },
 });
