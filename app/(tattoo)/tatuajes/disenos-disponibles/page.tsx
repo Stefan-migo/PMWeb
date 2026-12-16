@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DisenosPage } from "@/app/_components/tattoo/DisenosPage";
 import { getAvailableDesigns } from "@/app/_lib/queries/tattoos";
+import { getTattooCopy } from "@/app/_lib/tattoo/tattoo-copy";
 
 export const metadata: Metadata = {
   title: "Diseños disponibles",
@@ -8,6 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default async function DisenosDisponiblesPage() {
-  const designs = await getAvailableDesigns();
-  return <DisenosPage designs={designs} />;
+  const [designs, copy] = await Promise.all([
+    getAvailableDesigns(),
+    getTattooCopy().catch(() => null),
+  ]);
+  return <DisenosPage designs={designs} copy={copy} />;
 }

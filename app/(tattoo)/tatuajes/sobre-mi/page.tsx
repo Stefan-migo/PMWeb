@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Reveal } from "@/app/_components/shared/Reveal";
 import { PageSections } from "@/app/_components/shared/PageSections";
 import { getPageContent } from "@/app/_lib/pages/page-content";
+import { getTattooCopy } from "@/app/_lib/tattoo/tattoo-copy";
 import { TattooMark } from "@/app/_components/tattoo/TattooMark";
 import { TattooBreadcrumb, TattooPageCta } from "@/app/_components/tattoo/TattooSubpage";
 import "./SobreMiPage.css";
@@ -19,7 +20,11 @@ const styles = ["Blackwork", "Dotwork", "Geométrico", "Neo-tradicional", "Linew
 export default async function SobreMiPage() {
   // Copy edited in Sanity (pageContent route tatuajes/sobre-mi); the approved
   // text below stays as the fallback when nothing is published.
-  const copy = await getPageContent("tatuajes/sobre-mi").catch(() => null);
+  const [story, copy] = await Promise.all([
+    getPageContent("tatuajes/sobre-mi").catch(() => null),
+    getTattooCopy().catch(() => null),
+  ]);
+  const stylesList = copy?.universeStyles?.length ? copy.universeStyles : styles;
 
   return (
     <div className="tattoo-subpage tp-sobre-mi">
@@ -28,27 +33,27 @@ export default async function SobreMiPage() {
       <section className="tp-sobre-mi__artist">
         <div className="tp-sobre-mi__image">
           <Image
-            src="/design/tatuajes-redesign/tattoo-detail.webp"
-            alt="Detalle de un tatuaje ornamental realizado por Pájaro Maca"
+            src={copy?.aboutImage?.src || "/design/tatuajes-redesign/tattoo-detail.webp"}
+            alt={copy?.aboutImage?.alt || "Detalle de un tatuaje ornamental realizado por Pájaro Maca"}
             fill
             sizes="(max-width: 700px) 92vw, 50vw"
             className="tp-sobre-mi__image-photo"
           />
           <span className="tp-sobre-mi__image-label">
-            El detalle también cuenta una historia.
+            {copy?.aboutImageLabel || "El detalle también cuenta una historia."}
           </span>
         </div>
 
         <Reveal className="tp-sobre-mi__story" delay={0.1}>
           <div>
-            <p className="tattoo-eyebrow">03 / Sobre mí</p>
+            <p className="tattoo-eyebrow">{copy?.aboutEyebrow || "03 / Sobre mí"}</p>
             <h1>
-              Mi trazo.
+              {copy?.aboutTitle || "Mi trazo."}
               <br />
-              <em>Tu historia.</em>
+              <em>{copy?.aboutTitleEm || "Tu historia."}</em>
             </h1>
-            {copy ? (
-              <PageSections sections={copy.sections} />
+            {story ? (
+              <PageSections sections={story.sections} />
             ) : (
               <>
                 <p className="tp-sobre-mi__opening">
@@ -80,31 +85,33 @@ export default async function SobreMiPage() {
 
       <section className="tp-sobre-mi__studio" aria-label="Datos del estudio">
         <div>
-          <span>01 / Dónde</span>
-          <h2>Villarrica, Chile</h2>
-          <p>Diseño personalizado, en el sur.</p>
+          <span>{copy?.aboutPlaceEyebrow || "01 / Dónde"}</span>
+          <h2>{copy?.aboutPlaceTitle || "Villarrica, Chile"}</h2>
+          <p>{copy?.aboutPlaceText || "Diseño personalizado, en el sur."}</p>
         </div>
         <div>
-          <span>02 / Cuándo</span>
-          <h2>Lunes a sábado</h2>
-          <p>10:00 — 19:00</p>
+          <span>{copy?.aboutScheduleEyebrow || "02 / Cuándo"}</span>
+          <h2>{copy?.aboutScheduleTitle || "Lunes a sábado"}</h2>
+          <p>{copy?.aboutScheduleText || "10:00 — 19:00"}</p>
         </div>
         <Link href="/tatuajes/cotizar">
-          <span>03 / Conversemos</span>
+          <span>{copy?.aboutContactEyebrow || "03 / Conversemos"}</span>
           <h2>
-            Tu idea es el comienzo <Glyph kind="up-right" />
+            {copy?.aboutContactTitle || "Tu idea es el comienzo"} <Glyph kind="up-right" />
           </h2>
-          <p>Hablemos de tu próxima pieza.</p>
+          <p>{copy?.aboutContactText || "Hablemos de tu próxima pieza."}</p>
         </Link>
       </section>
 
       <Reveal>
         <section className="tp-sobre-mi__philosophy">
-          <p className="tattoo-eyebrow">Una colaboración en la piel</p>
+          <p className="tattoo-eyebrow">
+            {copy?.aboutPhilosophyEyebrow || "Una colaboración en la piel"}
+          </p>
           <p className="tp-sobre-mi__quote">
-            Antes de dibujar,
+            {copy?.aboutPhilosophyQuote || "Antes de dibujar,"}
             <br />
-            <em>me gusta escuchar.</em>
+            <em>{copy?.aboutPhilosophyQuoteEm || "me gusta escuchar."}</em>
           </p>
           <TattooMark className="tp-sobre-mi__philosophy-mark" />
         </section>
@@ -113,21 +120,25 @@ export default async function SobreMiPage() {
       <section className="tp-sobre-mi__styles">
         <Reveal>
           <div>
-            <p className="tattoo-eyebrow">Lenguajes que exploro</p>
+            <p className="tattoo-eyebrow">
+              {copy?.aboutStylesEyebrow || "Lenguajes que exploro"}
+            </p>
             <h2>
-              Un universo.
+              {copy?.aboutStylesTitle || "Un universo."}
               <br />
-              <em>Muchos trazos.</em>
+              <em>{copy?.aboutStylesTitleEm || "Muchos trazos."}</em>
             </h2>
-            <p className="tp-sobre-mi__text">Cada idea encuentra su propio lenguaje visual.</p>
+            <p className="tp-sobre-mi__text">
+              {copy?.aboutStylesText || "Cada idea encuentra su propio lenguaje visual."}
+            </p>
             <Link className="tattoo-text-link" href="/tatuajes/portafolio">
-              Explorar mi trabajo <Glyph kind="up-right" />
+              {copy?.aboutStylesCta || "Explorar mi trabajo"} <Glyph kind="up-right" />
             </Link>
           </div>
         </Reveal>
 
         <ol className="tp-sobre-mi__style-list">
-          {styles.map((style, index) => (
+          {stylesList.map((style, index) => (
             <li key={style}>
               <span>{String(index + 1).padStart(2, "0")}</span>
               <h3>{style}</h3>
@@ -138,14 +149,15 @@ export default async function SobreMiPage() {
       </section>
 
       <TattooPageCta
-        eyebrow="Una idea. Una conversación."
+        eyebrow={copy?.aboutCtaEyebrow || "Una idea. Una conversación."}
         title={
           <>
-            Lo creamos <em>juntos.</em>
+            {copy?.aboutCtaTitle || "Lo creamos"}{" "}
+            <em>{copy?.aboutCtaTitleEm || "juntos."}</em>
           </>
         }
         href="/tatuajes/cotizar"
-        label="Hablemos de tu idea"
+        label={copy?.aboutCtaLabel || "Hablemos de tu idea"}
       />
     </div>
   );

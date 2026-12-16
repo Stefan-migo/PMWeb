@@ -9,6 +9,8 @@ import { TattooFooter } from "@/app/_components/tattoo/TattooFooter";
 import { TattooHeroCarousel } from "@/app/_components/tattoo/TattooHeroCarousel";
 import { TattooLightbox } from "@/app/_components/tattoo/TattooLightbox";
 import { TattooMark } from "@/app/_components/tattoo/TattooMark";
+import { CopyLines } from "@/app/_components/tattoo/CopyLines";
+import type { TattooCopy } from "@/app/_lib/tattoo/tattoo-copy";
 import {
   availableDesigns,
   portfolioImages as localPortfolioImages,
@@ -22,6 +24,18 @@ const HERO_ORDER = [1, 0, 3];
 /** Gallery slots: two wide frames, one tall frame and a wide closing frame. */
 const WORK_SLOTS = ["a", "b", "c", "d"];
 
+const DEFAULT_QUOTE_STEPS = [
+  { title: "Tu idea", text: "Una historia, un símbolo o una referencia visual. No necesitas tener todo resuelto." },
+  { title: "El lugar y el tamaño", text: "Dónde te gustaría llevarlo y sus medidas aproximadas." },
+  { title: "Lo creamos contigo", text: "Con esa información puedo orientarte sobre el diseño, el valor y la disponibilidad." },
+];
+
+const DEFAULT_CARE_POINTS = [
+  "Lava suavemente",
+  "Hidrata con una capa fina",
+  "Evita sol, piscinas y fricción",
+];
+
 function pad(value: number) {
   return String(value).padStart(2, "0");
 }
@@ -34,11 +48,13 @@ function captionOf(image: TattooImage) {
 type TatuajesPageV2Props = {
   portfolioImages?: TattooImage[];
   designs?: AvailableDesign[];
+  copy?: TattooCopy | null;
 };
 
 export function TatuajesPageV2({
   portfolioImages = localPortfolioImages,
   designs = availableDesigns,
+  copy = null,
 }: TatuajesPageV2Props = {}) {
   const [expanded, setExpanded] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -46,7 +62,15 @@ export function TatuajesPageV2({
   const heroImages = HERO_ORDER.map((position) => portfolioImages[position]).filter(
     (image): image is TattooImage => Boolean(image),
   );
-  const heroSlides = heroImages.length === HERO_ORDER.length ? heroImages : portfolioImages.slice(0, 3);
+  const heroOverride = copy?.heroImages ?? [];
+  const heroSlides =
+    heroOverride.length > 0
+      ? heroOverride
+      : heroImages.length === HERO_ORDER.length
+        ? heroImages
+        : portfolioImages.slice(0, 3);
+  const quoteSteps = copy?.landingQuoteSteps?.length ? copy.landingQuoteSteps : DEFAULT_QUOTE_STEPS;
+  const carePoints = copy?.landingCarePoints?.length ? copy.landingCarePoints : DEFAULT_CARE_POINTS;
   const featuredWorks = portfolioImages.slice(0, WORK_SLOTS.length);
   const moreWorks = portfolioImages.slice(WORK_SLOTS.length);
   const aboutImage = portfolioImages[5] ?? portfolioImages[0];
@@ -57,10 +81,10 @@ export function TatuajesPageV2({
       <TattooHeroCarousel images={heroSlides} />
 
       <div className="tatuajes-page-v2__intro">
-        <span className="tatuajes-page-v2__intro-claim">Un trazo. Una historia. Tu piel.</span>
+        <span className="tatuajes-page-v2__intro-claim">{copy?.landingIntroClaim || "Un trazo. Una historia. Tu piel."}</span>
         <TattooMark className="tatuajes-page-v2__intro-mark" />
         <p className="tatuajes-page-v2__intro-note">
-          Diseños pensados para acompañarte por mucho tiempo.
+          {copy?.landingIntroNote || "Diseños pensados para acompañarte por mucho tiempo."}
         </p>
       </div>
 
@@ -68,21 +92,24 @@ export function TatuajesPageV2({
         <Reveal>
           <div className="tatuajes-page-v2__heading">
             <div>
-              <p className="tatuajes-page-v2__eyebrow">01 / Trabajo reciente</p>
+              <p className="tatuajes-page-v2__eyebrow">{copy?.landingWorkEyebrow || "01 / Trabajo reciente"}</p>
               <h2>
-                El arte de
+                {copy?.landingWorkTitle || "El arte de"}
                 <br />
-                <em>hacerlo tuyo.</em>
+                <em>{copy?.landingWorkTitleEm || "hacerlo tuyo."}</em>
               </h2>
             </div>
             <div className="tatuajes-page-v2__heading-aside">
               <p>
-                Botánica, fauna y universos personales.
-                <br />
-                Un recorrido por mis últimos trabajos.
+                <CopyLines
+                  text={
+                    copy?.landingWorkAside ||
+                    "Botánica, fauna y universos personales.\nUn recorrido por mis últimos trabajos."
+                  }
+                />
               </p>
               <Link className="tatuajes-page-v2__text-link" href="/tatuajes/portafolio">
-                <GlyphPair kind="up-right">Ver portafolio completo</GlyphPair>
+                <GlyphPair kind="up-right">{copy?.landingWorkCta || "Ver portafolio completo"}</GlyphPair>
               </Link>
             </div>
           </div>
@@ -156,7 +183,7 @@ export function TatuajesPageV2({
         </div>
 
         <div className="tatuajes-page-v2__gallery-footer">
-          <span>Una selección de mi trabajo</span>
+          <span>{copy?.landingWorkFooter || "Una selección de mi trabajo"}</span>
           {moreWorks.length > 0 ? (
             <button
               type="button"
@@ -165,7 +192,9 @@ export function TatuajesPageV2({
               aria-expanded={expanded}
               aria-controls="tatuajes-more-gallery"
             >
-              {expanded ? "Ver menos" : "Ver más tatuajes"}{" "}
+              {expanded
+                ? copy?.landingWorkLess || "Ver menos"
+                : copy?.landingWorkMore || "Ver más tatuajes"}{" "}
               <span aria-hidden="true">{expanded ? "−" : "＋"}</span>
             </button>
           ) : null}
@@ -176,24 +205,27 @@ export function TatuajesPageV2({
         <Reveal>
           <div className="tatuajes-page-v2__heading">
             <div>
-              <p className="tatuajes-page-v2__eyebrow">02 / Piezas para elegir</p>
+              <p className="tatuajes-page-v2__eyebrow">{copy?.landingDesignsEyebrow || "02 / Piezas para elegir"}</p>
               <h2>
-                Una idea esperando
+                {copy?.landingDesignsTitle || "Una idea esperando"}
                 <br />
-                <em>encontrarte.</em>
+                <em>{copy?.landingDesignsTitleEm || "encontrarte."}</em>
               </h2>
             </div>
             <div className="tatuajes-page-v2__heading-aside">
               <p>
-                Explora ideas listas para llevar a tu piel
-                <br />
-                o adaptar contigo.
+                <CopyLines
+                  text={
+                    copy?.landingDesignsAside ||
+                    "Explora ideas listas para llevar a tu piel\no adaptar contigo."
+                  }
+                />
               </p>
               <Link
                 className="tatuajes-page-v2__text-link"
                 href="/tatuajes/disenos-disponibles"
               >
-                <GlyphPair kind="up-right">Ver diseños disponibles</GlyphPair>
+                <GlyphPair kind="up-right">{copy?.landingDesignsCta || "Ver diseños disponibles"}</GlyphPair>
               </Link>
             </div>
           </div>
@@ -251,19 +283,19 @@ export function TatuajesPageV2({
 
         <Reveal className="tatuajes-page-v2__about-copy" delay={0.12} direction="right">
           <div>
-            <p className="tatuajes-page-v2__eyebrow">03 / Sobre mí</p>
+            <p className="tatuajes-page-v2__eyebrow">{copy?.landingAboutEyebrow || "03 / Sobre mí"}</p>
             <h2>
-              Una colaboración
+              {copy?.landingAboutTitle || "Una colaboración"}
               <br />
-              <em>en la piel.</em>
+              <em>{copy?.landingAboutTitleEm || "en la piel."}</em>
             </h2>
             <p className="tatuajes-page-v2__body-text">
-              Soy tatuadora y artista visual. Creo diseños personalizados que convierten historias,
-              símbolos e intuiciones en piezas únicas.
+              {copy?.landingAboutText1 ||
+                "Soy tatuadora y artista visual. Creo diseños personalizados que convierten historias, símbolos e intuiciones en piezas únicas."}
             </p>
             <p className="tatuajes-page-v2__body-text">
-              Cada sesión comienza escuchando tu idea. Juntos definimos el lenguaje visual, la
-              ubicación y el tamaño para que el resultado se sienta verdaderamente tuyo.
+              {copy?.landingAboutText2 ||
+                "Cada sesión comienza escuchando tu idea. Juntos definimos el lenguaje visual, la ubicación y el tamaño para que el resultado se sienta verdaderamente tuyo."}
             </p>
             <a
               className="tatuajes-page-v2__text-link"
@@ -271,11 +303,11 @@ export function TatuajesPageV2({
               target="_blank"
               rel="noopener noreferrer"
             >
-              <GlyphPair kind="up-right">Conoce mi universo</GlyphPair>
+              <GlyphPair kind="up-right">{copy?.landingAboutCta || "Conoce mi universo"}</GlyphPair>
             </a>
             <p className="tatuajes-page-v2__location">
               <span className="tatuajes-page-v2__dot" aria-hidden="true" />
-              Villarrica, Chile
+              {copy?.landingAboutLocation || "Villarrica, Chile"}
             </p>
           </div>
         </Reveal>
@@ -284,51 +316,43 @@ export function TatuajesPageV2({
       <section id="cotizar" className="tatuajes-page-v2__section tatuajes-page-v2__quote">
         <Reveal className="tatuajes-page-v2__quote-heading">
           <div>
-            <p className="tatuajes-page-v2__eyebrow">04 / Tu idea, el primer paso</p>
+            <p className="tatuajes-page-v2__eyebrow">{copy?.landingQuoteEyebrow || "04 / Tu idea, el primer paso"}</p>
             <h2>
-              Todo empieza
+              {copy?.landingQuoteTitle || "Todo empieza"}
               <br />
-              con un <em>«¿y si…?»</em>
+              {copy?.landingQuoteTitleEm ? (
+                <em>{copy.landingQuoteTitleEm}</em>
+              ) : (
+                <>
+                  con un <em>«¿y si…?»</em>
+                </>
+              )}
             </h2>
             <p className="tatuajes-page-v2__body-text">
-              Cuéntame qué tienes en mente.
-              <br />
-              Le damos forma, juntos.
+              <CopyLines
+                text={
+                  copy?.landingQuoteText || "Cuéntame qué tienes en mente.\nLe damos forma, juntos."
+                }
+              />
             </p>
             <Link className="tatuajes-page-v2__button" href="/tatuajes/cotizar">
-              <GlyphPair kind="up-right">Solicitar cotización</GlyphPair>
+              <GlyphPair kind="up-right">{copy?.landingQuoteCta || "Solicitar cotización"}</GlyphPair>
             </Link>
           </div>
         </Reveal>
 
         <Reveal delay={0.12}>
           <div className="tatuajes-page-v2__quote-steps">
-            <div>
-              <span>01</span>
-              <div>
-                <h3>Tu idea</h3>
-                <p>Una historia, un símbolo o una referencia visual. No necesitas tener todo resuelto.</p>
+            {quoteSteps.map((step, index) => (
+              <div key={step.title}>
+                <span>{pad(index + 1)}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+                <b aria-hidden="true"><Glyph kind="up-right" /></b>
               </div>
-              <b aria-hidden="true"><Glyph kind="up-right" /></b>
-            </div>
-            <div>
-              <span>02</span>
-              <div>
-                <h3>El lugar y el tamaño</h3>
-                <p>Dónde te gustaría llevarlo y sus medidas aproximadas.</p>
-              </div>
-              <b aria-hidden="true"><Glyph kind="up-right" /></b>
-            </div>
-            <div>
-              <span>03</span>
-              <div>
-                <h3>Lo creamos contigo</h3>
-                <p>
-                  Con esa información puedo orientarte sobre el diseño, el valor y la disponibilidad.
-                </p>
-              </div>
-              <b aria-hidden="true"><Glyph kind="up-right" /></b>
-            </div>
+            ))}
           </div>
         </Reveal>
       </section>
@@ -340,33 +364,29 @@ export function TatuajesPageV2({
 
         <Reveal className="tatuajes-page-v2__care-copy" delay={0.08}>
           <div>
-            <p className="tatuajes-page-v2__eyebrow">05 / Después de la sesión</p>
+            <p className="tatuajes-page-v2__eyebrow">{copy?.landingCareEyebrow || "05 / Después de la sesión"}</p>
             <h2>
-              El cuidado también
+              {copy?.landingCareTitle || "El cuidado también"}
               <br />
-              es parte del <em>arte.</em>
+              es parte del <em>{copy?.landingCareTitleEm || "arte."}</em>
             </h2>
             <p className="tatuajes-page-v2__body-text">
-              Cuida tu tatuaje desde el primer día. La guía completa te acompaña paso a paso durante
-              la cicatrización.
+              {copy?.landingCareText ||
+                "Cuida tu tatuaje desde el primer día. La guía completa te acompaña paso a paso durante la cicatrización."}
             </p>
             <Link className="tatuajes-page-v2__text-link" href="/tatuajes/cuidados">
-              <GlyphPair kind="up-right">Leer guía de cuidados</GlyphPair>
+              <GlyphPair kind="up-right">{copy?.landingCareCta || "Leer guía de cuidados"}</GlyphPair>
             </Link>
           </div>
         </Reveal>
 
         <Reveal className="tatuajes-page-v2__care-points" delay={0.16} direction="right">
           <>
-            <span>
-              <i>01</i> <b>Lava suavemente</b>
-            </span>
-            <span>
-              <i>02</i> <b>Hidrata con una capa fina</b>
-            </span>
-            <span>
-              <i>03</i> <b>Evita sol, piscinas y fricción</b>
-            </span>
+            {carePoints.map((point, index) => (
+              <span key={point}>
+                <i>{pad(index + 1)}</i> <b>{point}</b>
+              </span>
+            ))}
           </>
         </Reveal>
       </section>

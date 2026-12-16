@@ -8,6 +8,8 @@ import { collectStyles, filterByStyle } from "@/app/_lib/tattoo/portfolio-filter
 import { TattooBreadcrumb, TattooPageCta, TattooPageIntro } from "@/app/_components/tattoo/TattooSubpage";
 import { TattooMark } from "@/app/_components/tattoo/TattooMark";
 import { TattooLightbox } from "@/app/_components/tattoo/TattooLightbox";
+import { CopyLines } from "@/app/_components/tattoo/CopyLines";
+import type { TattooCopy } from "@/app/_lib/tattoo/tattoo-copy";
 import { PortfolioGallery } from "@/app/_components/tattoo/PortfolioGallery";
 import "@/app/_components/tattoo/PortafolioPage.css";
 
@@ -15,7 +17,7 @@ function pad(value: number) {
   return String(value).padStart(2, "0");
 }
 
-export function PortafolioPage({ records }: { records: Tattoo[] }) {
+export function PortafolioPage({ records, copy = null }: { records: Tattoo[]; copy?: TattooCopy | null }) {
   const items = useMemo<TattooImage[]>(
     () => records.map((record) => ({
       src: record.image_path,
@@ -35,13 +37,26 @@ export function PortafolioPage({ records }: { records: Tattoo[] }) {
     <div className="tp-portafolio tattoo-subpage">
       <TattooBreadcrumb current="Portafolio" />
       <TattooPageIntro
-        eyebrow="01 / TRABAJO EN PIEL"
-        title={<>Portafolio<br /><em>en la piel.</em></>}
-        lead="Cada pieza es única, creada especialmente para cada persona. Un recorrido por historias que encontraron su forma."
+        eyebrow={copy?.portfolioEyebrow || "01 / TRABAJO EN PIEL"}
+        title={
+          <>
+            {copy?.portfolioTitle || "Portafolio"}
+            <br />
+            <em>{copy?.portfolioTitleEm || "en la piel."}</em>
+          </>
+        }
+        lead={
+          copy?.portfolioLead ||
+          "Cada pieza es única, creada especialmente para cada persona. Un recorrido por historias que encontraron su forma."
+        }
         aside={
           <>
             <TattooMark tone="light" />
-            <p>UN TRAZO.<br />UNA HISTORIA.<br />TU PIEL.</p>
+            <p>
+              <CopyLines
+                text={copy?.portfolioAside || "UN TRAZO.\nUNA HISTORIA.\nTU PIEL."}
+              />
+            </p>
           </>
         }
       />
@@ -71,18 +86,23 @@ export function PortafolioPage({ records }: { records: Tattoo[] }) {
         <PortfolioGallery items={visible} allItems={items} onOpen={setLightboxIndex} />
 
         <div className="tp-gallery-end">
-          <span>HASTA AQUÍ, UNA PEQUEÑA SELECCIÓN.</span>
+          <span>{copy?.portfolioEndCaption || "HASTA AQUÍ, UNA PEQUEÑA SELECCIÓN."}</span>
           <a className="tattoo-text-link" href="https://instagram.com/pajaro_maca" target="_blank" rel="noopener noreferrer">
-            <GlyphPair kind="up-right">Más en Instagram</GlyphPair>
+            <GlyphPair kind="up-right">{copy?.portfolioIgCta || "Más en Instagram"}</GlyphPair>
           </a>
         </div>
       </section>
 
       <TattooPageCta
-        eyebrow="TU HISTORIA TODAVÍA NO ESTÁ AQUÍ"
-        title={<>Hagámosle <em>un lugar.</em></>}
+        eyebrow={copy?.portfolioCtaEyebrow || "TU HISTORIA TODAVÍA NO ESTÁ AQUÍ"}
+        title={
+          <>
+            {copy?.portfolioCtaTitle || "Hagámosle"}{" "}
+            <em>{copy?.portfolioCtaTitleEm || "un lugar."}</em>
+          </>
+        }
         href="/tatuajes/cotizar"
-        label="Hablemos de tu idea"
+        label={copy?.portfolioCtaLabel || "Hablemos de tu idea"}
       />
 
       <TattooLightbox

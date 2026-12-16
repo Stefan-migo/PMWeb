@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PortafolioPage as PortafolioPageClient } from "@/app/_components/tattoo/PortafolioPage";
 import { getPortfolioRecords } from "@/app/_lib/queries/tattoos";
+import { getTattooCopy } from "@/app/_lib/tattoo/tattoo-copy";
 
 export const metadata: Metadata = {
   title: "Portafolio de Tatuajes",
@@ -14,6 +15,9 @@ export const metadata: Metadata = {
 };
 
 export default async function PortafolioPage() {
-  const records = await getPortfolioRecords();
-  return <PortafolioPageClient records={records} />;
+  const [records, copy] = await Promise.all([
+    getPortfolioRecords(),
+    getTattooCopy().catch(() => null),
+  ]);
+  return <PortafolioPageClient records={records} copy={copy} />;
 }
