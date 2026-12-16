@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "../arte.module.css";
 import { arteMiradaWork } from "@/app/_lib/arte/works";
+import { getPageContent } from "@/app/_lib/pages/page-content";
+import { PageSections } from "@/app/_components/shared/PageSections";
 import { Glyph, GlyphPair } from "@/app/_components/shared/Glyph";
 
 export const metadata: Metadata = {
@@ -17,7 +19,11 @@ export const metadata: Metadata = {
 
 const instagramUrl = "https://www.instagram.com/pajaro_maca/";
 
-export default function MiMiradaPage() {
+export default async function MiMiradaPage() {
+  // Copy edited in Sanity (pageContent route arte/sobre-mi); the approved
+  // statement below stays as the fallback when nothing is published.
+  const copy = await getPageContent("arte/sobre-mi").catch(() => null);
+
   return (
     <div className={`${styles.page} ${styles.wrap}`}>
       <div className={styles.pageHead}>
@@ -43,18 +49,24 @@ export default function MiMiradaPage() {
         />
 
         <div className={styles.prose}>
-          <h2 className={styles.infoCardTitle} id="statement">
-            Artist statement
-          </h2>
-          <p>
-            Soy artista visual con una trayectoria dedicada a la exploración de
-            formas y colores que conectan lo contemporáneo con lo tradicional.
-          </p>
-          <p>
-            Mi trabajo ha sido exhibido en galerías y espacios culturales de Chile
-            y Latinoamérica, buscando siempre crear piezas que generen reflexión y
-            conexión con el espectador.
-          </p>
+          {copy ? (
+            <PageSections sections={copy.sections} />
+          ) : (
+            <>
+              <h2 className={styles.infoCardTitle} id="statement">
+                Artist statement
+              </h2>
+              <p>
+                Soy artista visual con una trayectoria dedicada a la exploración de
+                formas y colores que conectan lo contemporáneo con lo tradicional.
+              </p>
+              <p>
+                Mi trabajo ha sido exhibido en galerías y espacios culturales de Chile
+                y Latinoamérica, buscando siempre crear piezas que generen reflexión y
+                conexión con el espectador.
+              </p>
+            </>
+          )}
           <a
             className={styles.textLink}
             href={instagramUrl}
