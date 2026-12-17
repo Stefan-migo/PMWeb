@@ -38,7 +38,14 @@ describe("arte page copy loaders", () => {
       src: "https://cdn.sanity.io/images/q99vq6fn/production/mirada.webp",
       alt: "Mirada",
     });
-    expect(copy?.contactTitle).toBe("");
+    expect(copy?.contactTitle).toBeUndefined();
+  });
+
+  it("hides a field when its Mostrar toggle is off", () => {
+    const hidden = toArteLandingCopy({ ...landingDoc, showHeroTitle: false });
+    expect(hidden?.heroTitle).toBe("");
+    const shown = toArteLandingCopy({ ...landingDoc, showHeroTitle: true });
+    expect(shown?.heroTitle).toBe("La vida en otros colores.");
   });
 
   it("maps the shop products and shipping paragraphs", () => {

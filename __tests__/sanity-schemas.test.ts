@@ -245,3 +245,24 @@ describe("Arte page documents", () => {
     }
   });
 });
+
+describe("Copy visibility toggles", () => {
+  it("adds a Mostrar toggle after each copy field in every area", () => {
+    for (const [doc, toggle] of [
+      ["tattooLanding", "showLandingWorkEyebrow"],
+      ["tattooPortfolioCopy", "showPortfolioLead"],
+      ["tattooSobreMi", "showAboutTitle"],
+      ["scenicLanding", "showWorksHeading"],
+      ["scenicSheetCopy", "showBackLabel"],
+      ["arteLanding", "showHeroTitle"],
+      ["arteGalleryCopy", "showPageTitle"],
+      ["arteSobreMi", "showPageLead"],
+      ["arteTienda", "showPageTitle"],
+      ["trajectory", "showPageLead"],
+    ] as const) {
+      const toggleField = fieldOf(doc, toggle);
+      expect(toggleField.type).toBe("boolean");
+      expect(toggleField.initialValue).toBe(true);
+    }
+  });
+});
