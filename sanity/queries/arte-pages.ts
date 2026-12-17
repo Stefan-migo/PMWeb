@@ -1,5 +1,6 @@
 import { defineQuery } from "next-sanity";
 import { client } from "@/sanity/client";
+import { toggleName } from "@/app/_lib/content/copy-value";
 import {
   ARTE_GALLERY_FIELDS,
   ARTE_LANDING_FIELDS,
@@ -13,7 +14,7 @@ import {
   type ArteWorkDetailCopyDoc,
 } from "@/app/_lib/arte/arte-pages";
 
-const fields = (names: readonly string[]) => names.join(", ");
+const fields = (names: readonly string[]) => names.flatMap((name) => [name, toggleName(name)]).join(", ");
 const options = (tag: string) => ({ next: { revalidate: 300, tags: [tag] } });
 
 export const ARTE_LANDING_QUERY = defineQuery(`*[_type == "arteLanding" && isPublished == true][0]{
@@ -32,7 +33,7 @@ export const ARTE_WORK_DETAIL_COPY_QUERY = defineQuery(`*[_type == "arteWorkDeta
 
 export const ARTE_SOBRE_MI_QUERY = defineQuery(`*[_type == "arteSobreMi" && isPublished == true][0]{
   ${fields(ARTE_SOBRE_MI_FIELDS)},
-  statementBody,
+  statementBody, showStatementBody,
   "image": select(defined(image.asset) => { "src": image.asset->url, "alt": image.alt })
 }`);
 

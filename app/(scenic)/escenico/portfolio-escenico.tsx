@@ -230,22 +230,22 @@ export function PortfolioEscenico({
   const fullTimelineEntries = copy?.trajectory.full.length ? copy.trajectory.full : fullTimeline;
 
   const contactCopy = {
-    email: copy?.contact.email || sections.contact.email,
-    city: copy?.contact.city || sections.contact.sideCity,
+    email: copy?.contact.email ?? sections.contact.email,
+    city: copy?.contact.city ?? sections.contact.sideCity,
     instagram: {
-      href: copy?.contact.instagram.href || sections.contact.instagram.href,
-      label: copy?.contact.instagram.label || sections.contact.instagram.label,
-      detail: copy?.contact.instagram.detail || sections.contact.instagram.detail,
+      href: copy?.contact.instagram.href ?? sections.contact.instagram.href,
+      label: copy?.contact.instagram.label ?? sections.contact.instagram.label,
+      detail: copy?.contact.instagram.detail ?? sections.contact.instagram.detail,
     },
     phone: {
-      href: copy?.contact.phone.href || sections.contact.phone.href,
-      label: copy?.contact.phone.label || sections.contact.phone.label,
-      detail: copy?.contact.phone.detail || sections.contact.phone.detail,
+      href: copy?.contact.phone.href ?? sections.contact.phone.href,
+      label: copy?.contact.phone.label ?? sections.contact.phone.label,
+      detail: copy?.contact.phone.detail ?? sections.contact.phone.detail,
     },
     portfolio: {
       href: sections.contact.portfolio.href,
-      label: copy?.contact.portfolio.label || sections.contact.portfolio.label,
-      detail: copy?.contact.portfolio.detail || sections.contact.portfolio.detail,
+      label: copy?.contact.portfolio.label ?? sections.contact.portfolio.label,
+      detail: copy?.contact.portfolio.detail ?? sections.contact.portfolio.detail,
     },
   };
 
@@ -544,9 +544,9 @@ export function PortfolioEscenico({
               / {String(slides.length).padStart(2, "0")}
             </span>
             <span className={styles.stageAuthor}>
-              {copy?.hero.author || heroCopy.author}
+              {copy?.hero.author ?? heroCopy.author}
               <span className={styles.stageDiscipline}>
-                {copy?.hero.discipline || "ARTES ESCÉNICAS"}
+                {copy?.hero.discipline ?? "ARTES ESCÉNICAS"}
               </span>
             </span>
           </div>
@@ -607,7 +607,7 @@ export function PortfolioEscenico({
         </div>
 
         <a className={styles.stageScroll} href="#obras" aria-label="Bajar a las obras">
-          <GlyphPair kind="down">{copy?.hero.explore || heroCopy.explore}</GlyphPair>
+          <GlyphPair kind="down">{copy?.hero.explore ?? heroCopy.explore}</GlyphPair>
         </a>
         <p className={styles.srOnly} aria-live="polite">
           {slideAnnouncement}
@@ -616,18 +616,18 @@ export function PortfolioEscenico({
 
       <section id="obras" aria-labelledby="obras-heading" className={`${styles.section} ${styles.works}`}>
         <div className={styles.sectionTop} data-reveal>
-          <p className={styles.eyebrow}>{copy?.works.eyebrow || sections.works.eyebrow}</p>
-          <span className={styles.smallNote}>{copy?.works.note || sections.works.note}</span>
+          <p className={styles.eyebrow}>{copy?.works.eyebrow ?? sections.works.eyebrow}</p>
+          <span className={styles.smallNote}>{copy?.works.note ?? sections.works.note}</span>
         </div>
         <div className={styles.sectionHeading} data-reveal>
-          {copy?.works.heading ? (
+          {copy?.works.heading !== undefined ? (
             <h2 id="obras-heading">{copy.works.heading}</h2>
           ) : (
             <h2 id="obras-heading">
               La escena, <em>un cuerpo vivo.</em>
             </h2>
           )}
-          <p>{copy?.works.intro || sections.works.intro}</p>
+          <p>{copy?.works.intro ?? sections.works.intro}</p>
         </div>
 
         {featured
@@ -645,7 +645,7 @@ export function PortfolioEscenico({
         </div>
 
         <div className={styles.otherWorks}>
-          <p className={styles.eyebrow} data-reveal>{copy?.works.otherLabel || "OTROS CRUCES CREATIVOS"}</p>
+          <p className={styles.eyebrow} data-reveal>{copy?.works.otherLabel ?? "OTROS CRUCES CREATIVOS"}</p>
           {other.map((item) => (
             <Link key={item.slug} href={`/escenico/${item.slug}`} className={styles.otherRow} data-reveal>
               <span>{item.period}</span>
@@ -660,18 +660,18 @@ export function PortfolioEscenico({
       <section id="mirada" aria-labelledby="mirada-heading" className={`${styles.about} ${styles.section}`}>
         <div className={styles.aboutPhoto} data-reveal>
           <Image
-            src={copy?.about.image?.src || sections.about.image.src}
-            alt={copy?.about.image?.alt || sections.about.image.alt}
+            src={copy?.about.image?.src ?? sections.about.image.src}
+            alt={copy?.about.image?.alt ?? sections.about.image.alt}
             fill
             sizes="(max-width: 760px) 100vw, 45vw"
           />
           <p className={styles.photoCaption}>
-            {copy?.about.imageCaption || sections.about.imageCaption}
+            {copy?.about.imageCaption ?? sections.about.imageCaption}
           </p>
         </div>
         <div className={styles.aboutCopy}>
-          <p className={styles.eyebrow} data-reveal>{copy?.about.eyebrow || sections.about.eyebrow}</p>
-          {copy?.about.heading ? (
+          <p className={styles.eyebrow} data-reveal>{copy?.about.eyebrow ?? sections.about.eyebrow}</p>
+          {copy?.about.heading !== undefined ? (
             <h2 id="mirada-heading" data-reveal>{copy.about.heading}</h2>
           ) : (
             <h2 id="mirada-heading" data-reveal>
@@ -681,15 +681,15 @@ export function PortfolioEscenico({
             </h2>
           )}
           <p className={styles.lead} data-reveal>
-            {copy?.about.lead || sections.about.lead}
+            {copy?.about.lead ?? sections.about.lead}
           </p>
-          {(copy?.about.paragraphs.length ? copy.about.paragraphs : sections.about.paragraphs).map((paragraph) => (
+          {(copy?.about.paragraphs ?? sections.about.paragraphs).map((paragraph) => (
             <p key={paragraph.slice(0, 40)} data-reveal>{paragraph}</p>
           ))}
-          <blockquote data-reveal>{copy?.about.quote || sections.about.quote}</blockquote>
+          <blockquote data-reveal>{copy?.about.quote ?? sections.about.quote}</blockquote>
           <a className={styles.textLink} href={sections.about.link.href} data-reveal>
             <GlyphPair kind="down">
-              {copy?.about.linkLabel || sections.about.link.label}
+              {copy?.about.linkLabel ?? sections.about.link.label}
             </GlyphPair>
           </a>
         </div>
@@ -701,22 +701,22 @@ export function PortfolioEscenico({
         className={`${styles.section} ${styles.international}`}
       >
         <div className={styles.sectionTop} data-reveal>
-          <p className={styles.eyebrow}>{copy?.international.eyebrow || sections.international.eyebrow}</p>
+          <p className={styles.eyebrow}>{copy?.international.eyebrow ?? sections.international.eyebrow}</p>
           <span className={styles.smallNote}>
-            {copy?.international.noteBefore || sections.international.noteBefore}{" "}
+            {copy?.international.noteBefore ?? sections.international.noteBefore}{" "}
             <Glyph kind="left-right" />{" "}
-            {copy?.international.noteAfter || sections.international.noteAfter}
+            {copy?.international.noteAfter ?? sections.international.noteAfter}
           </span>
         </div>
         <div className={styles.sectionHeading} data-reveal>
-          {copy?.international.heading ? (
+          {copy?.international.heading !== undefined ? (
             <h2 id="encuentros-heading">{copy.international.heading}</h2>
           ) : (
             <h2 id="encuentros-heading">
               Un lenguaje <em>que viaja.</em>
             </h2>
           )}
-          <p>{copy?.international.intro || sections.international.intro}</p>
+          <p>{copy?.international.intro ?? sections.international.intro}</p>
         </div>
 
         <div className={styles.internationalGrid}>
@@ -751,9 +751,9 @@ export function PortfolioEscenico({
         </div>
 
         <div className={styles.galleryHeader} data-reveal>
-          <h3>{copy?.gallery.heading || galleryCopy.heading}</h3>
+          <h3>{copy?.gallery.heading ?? galleryCopy.heading}</h3>
           <p>
-            <GlyphPair kind="down-right">{copy?.gallery.intro || galleryCopy.intro}</GlyphPair>
+            <GlyphPair kind="down-right">{copy?.gallery.intro ?? galleryCopy.intro}</GlyphPair>
           </p>
         </div>
         <div className={styles.sceneGallery} aria-label="Galería de presentaciones">
@@ -769,7 +769,7 @@ export function PortfolioEscenico({
             </button>
           ))}
         </div>
-        <p className={styles.galleryHint} data-reveal>{copy?.gallery.hint || galleryCopy.hint}</p>
+        <p className={styles.galleryHint} data-reveal>{copy?.gallery.hint ?? galleryCopy.hint}</p>
       </section>
 
       <section
@@ -778,8 +778,8 @@ export function PortfolioEscenico({
         className={`${styles.section} ${styles.trajectory}`}
       >
         <div className={styles.trajectoryIntro}>
-          <p className={styles.eyebrow} data-reveal>{copy?.trajectory.eyebrow || sections.trajectory.eyebrow}</p>
-          {copy?.trajectory.heading ? (
+          <p className={styles.eyebrow} data-reveal>{copy?.trajectory.eyebrow ?? sections.trajectory.eyebrow}</p>
+          {copy?.trajectory.heading !== undefined ? (
             <h2 id="trayectoria-heading" data-reveal>{copy.trajectory.heading}</h2>
           ) : (
             <h2 id="trayectoria-heading" data-reveal>
@@ -788,9 +788,9 @@ export function PortfolioEscenico({
               en <em>movimiento.</em>
             </h2>
           )}
-          <p data-reveal>{copy?.trajectory.intro || sections.trajectory.intro}</p>
+          <p data-reveal>{copy?.trajectory.intro ?? sections.trajectory.intro}</p>
           <a className={styles.textLink} href={portfolioPdf.href} download data-reveal>
-            <GlyphPair kind="down">{copy?.trajectory.downloadLabel || portfolioPdf.downloadLabel}</GlyphPair>
+            <GlyphPair kind="down">{copy?.trajectory.downloadLabel ?? portfolioPdf.downloadLabel}</GlyphPair>
           </a>
         </div>
 
@@ -809,7 +809,7 @@ export function PortfolioEscenico({
 
           <details className={styles.fullTimeline} data-reveal>
             <summary>
-              {copy?.trajectory.expandLabel || sections.trajectory.expandLabel} <span aria-hidden="true">+</span>
+              {copy?.trajectory.expandLabel ?? sections.trajectory.expandLabel} <span aria-hidden="true">+</span>
             </summary>
             {fullTimelineEntries.map((entry) => (
               <div key={`${entry.period}-${entry.title}`} className={styles.timelineRow} data-reveal>
@@ -830,8 +830,8 @@ export function PortfolioEscenico({
         className={`${styles.section} ${styles.contact}`}
       >
         <div data-reveal>
-          <p className={styles.eyebrow}>{copy?.contact.eyebrow || sections.contact.eyebrow}</p>
-          {copy?.contact.heading ? (
+          <p className={styles.eyebrow}>{copy?.contact.eyebrow ?? sections.contact.eyebrow}</p>
+          {copy?.contact.heading !== undefined ? (
             <h2 id="contacto-heading">
               {copy.contact.heading}
               <span className={styles.contactStar} aria-hidden="true">
@@ -848,7 +848,7 @@ export function PortfolioEscenico({
               </span>
             </h2>
           )}
-          <p>{copy?.contact.intro || sections.contact.intro}</p>
+          <p>{copy?.contact.intro ?? sections.contact.intro}</p>
           <a href={`mailto:${contactCopy.email}`} className={styles.contactEmail}>
             <GlyphPair kind="up-right">{contactCopy.email}</GlyphPair>
           </a>
@@ -1029,7 +1029,7 @@ export function PortfolioEscenico({
       >
         <div className={styles.galleryToolbar}>
           <span>
-            {copy?.gallery.counterLabel || galleryCopy.counterLabel} / {String((gallery?.index ?? 0) + 1).padStart(2, "0")} —{" "}
+            {copy?.gallery.counterLabel ?? galleryCopy.counterLabel} / {String((gallery?.index ?? 0) + 1).padStart(2, "0")} —{" "}
             {String(activePhotos.length).padStart(2, "0")}
           </span>
           <button

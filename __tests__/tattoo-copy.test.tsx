@@ -57,7 +57,7 @@ describe("tattoo page copy loaders", () => {
     });
     expect(copy?.landingQuoteSteps).toEqual([{ title: "Cuéntame", text: "Tu idea primero." }]);
     expect(copy?.landingCarePoints).toEqual(["Lava con calma", "Hidrata"]);
-    expect(copy?.landingIntroClaim).toBe("");
+    expect(copy?.landingIntroClaim).toBeUndefined();
   });
 
   it("maps the Sobre mí document including the story paragraphs and styles", () => {
@@ -67,7 +67,7 @@ describe("tattoo page copy loaders", () => {
     expect(copy?.aboutImage?.alt).toBe("Retrato");
     expect(copy?.aboutStory).toEqual(["Soy tatuadora.", "Cada tatuaje es una colaboración."]);
     expect(copy?.universeStyles).toEqual(["Blackwork", "Linework"]);
-    expect(copy?.aboutCtaLabel).toBe("");
+    expect(copy?.aboutCtaLabel).toBeUndefined();
   });
 
   it("returns null when there is no document or Sanity fails", async () => {
@@ -85,6 +85,34 @@ describe("tattoo page copy loaders", () => {
         throw new Error("offline");
       }),
     ).toBeNull();
+  });
+
+  it("hides a field when its Mostrar toggle is off, even if it has text", () => {
+    const copy = toTattooLanding({
+      ...landingDoc,
+      landingWorkEyebrow: "01 / Piezas nuevas",
+      showLandingWorkEyebrow: false,
+    });
+    expect(copy?.landingWorkEyebrow).toBe("");
+
+    const shown = toTattooLanding({
+      ...landingDoc,
+      landingWorkEyebrow: "01 / Piezas nuevas",
+      showLandingWorkEyebrow: true,
+    });
+    expect(shown?.landingWorkEyebrow).toBe("01 / Piezas nuevas");
+
+    const rendered = {
+      ...toTattooLanding({
+        ...landingDoc,
+        landingWorkEyebrow: "01 / Piezas nuevas",
+        showLandingWorkEyebrow: false,
+      })!,
+      heroImages: [{ src: "/hero-a.webp", alt: "Hero A" }],
+      landingAboutImage: { src: "/about.webp", alt: "About" },
+    };
+    render(<TatuajesPageV2 copy={rendered} />);
+    expect(screen.queryByText("01 / Piezas nuevas")).not.toBeInTheDocument();
   });
 
   it("uses the Sanity hero images, about image and landing copy when provided", () => {

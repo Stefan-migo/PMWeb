@@ -37,16 +37,16 @@ export function PortafolioPage({ records, copy = null }: { records: Tattoo[]; co
     <div className="tp-portafolio tattoo-subpage">
       <TattooBreadcrumb current="Portafolio" />
       <TattooPageIntro
-        eyebrow={copy?.portfolioEyebrow || "01 / TRABAJO EN PIEL"}
+        eyebrow={copy?.portfolioEyebrow ?? "01 / TRABAJO EN PIEL"}
         title={
           <>
-            {copy?.portfolioTitle || "Portafolio"}
+            {copy?.portfolioTitle ?? "Portafolio"}
             <br />
-            <em>{copy?.portfolioTitleEm || "en la piel."}</em>
+            <em>{copy?.portfolioTitleEm ?? "en la piel."}</em>
           </>
         }
         lead={
-          copy?.portfolioLead ||
+          copy?.portfolioLead ??
           "Cada pieza es única, creada especialmente para cada persona. Un recorrido por historias que encontraron su forma."
         }
         aside={
@@ -54,7 +54,7 @@ export function PortafolioPage({ records, copy = null }: { records: Tattoo[]; co
             <TattooMark tone="light" />
             <p>
               <CopyLines
-                text={copy?.portfolioAside || "UN TRAZO.\nUNA HISTORIA.\nTU PIEL."}
+                text={copy?.portfolioAside ?? "UN TRAZO.\nUNA HISTORIA.\nTU PIEL."}
               />
             </p>
           </>
@@ -86,23 +86,23 @@ export function PortafolioPage({ records, copy = null }: { records: Tattoo[]; co
         <PortfolioGallery items={visible} allItems={items} onOpen={setLightboxIndex} />
 
         <div className="tp-gallery-end">
-          <span>{copy?.portfolioEndCaption || "HASTA AQUÍ, UNA PEQUEÑA SELECCIÓN."}</span>
+          <span>{copy?.portfolioEndCaption ?? "HASTA AQUÍ, UNA PEQUEÑA SELECCIÓN."}</span>
           <a className="tattoo-text-link" href="https://instagram.com/pajaro_maca" target="_blank" rel="noopener noreferrer">
-            <GlyphPair kind="up-right">{copy?.portfolioIgCta || "Más en Instagram"}</GlyphPair>
+            <GlyphPair kind="up-right">{copy?.portfolioIgCta ?? "Más en Instagram"}</GlyphPair>
           </a>
         </div>
       </section>
 
       <TattooPageCta
-        eyebrow={copy?.portfolioCtaEyebrow || "TU HISTORIA TODAVÍA NO ESTÁ AQUÍ"}
+        eyebrow={copy?.portfolioCtaEyebrow ?? "TU HISTORIA TODAVÍA NO ESTÁ AQUÍ"}
         title={
           <>
-            {copy?.portfolioCtaTitle || "Hagámosle"}{" "}
-            <em>{copy?.portfolioCtaTitleEm || "un lugar."}</em>
+            {copy?.portfolioCtaTitle ?? "Hagámosle"}{" "}
+            <em>{copy?.portfolioCtaTitleEm ?? "un lugar."}</em>
           </>
         }
         href="/tatuajes/cotizar"
-        label={copy?.portfolioCtaLabel || "Hablemos de tu idea"}
+        label={copy?.portfolioCtaLabel ?? "Hablemos de tu idea"}
       />
 
       <TattooLightbox

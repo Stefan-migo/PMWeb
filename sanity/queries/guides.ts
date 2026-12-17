@@ -22,7 +22,9 @@ export const TRAJECTORY_QUERY = defineQuery(`*[_type == "trajectory" && isPublis
   education[]{ title, meta },
   awards[]{ title, meta },
   pageEyebrow, pageTitle, pageTitleEm, pageLead, currentLabel,
-  showsHeading, educationHeading, awardsHeading, ctaContactLabel, ctaAboutLabel
+  showsHeading, educationHeading, awardsHeading, ctaContactLabel, ctaAboutLabel,
+  showPageEyebrow, showPageTitle, showPageTitleEm, showPageLead, showCurrentLabel,
+  showShowsHeading, showEducationHeading, showAwardsHeading, showCtaContactLabel, showCtaAboutLabel
 }`);
 
 export const GUIDE_REVALIDATE_SECONDS = 300;

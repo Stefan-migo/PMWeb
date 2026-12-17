@@ -1,5 +1,5 @@
 import type { SchemaTypeDefinition } from "sanity";
-import { copyField, required } from "./helpers";
+import { copyField, required, withCopyToggles } from "./helpers";
 
 export const tattooSobreMi: SchemaTypeDefinition = {
   name: "tattooSobreMi",
@@ -12,7 +12,7 @@ export const tattooSobreMi: SchemaTypeDefinition = {
     { name: "universe", title: "En mi universo", options: { collapsible: true } },
     { name: "cta", title: "Cierre", options: { collapsible: true } },
   ],
-  fields: [
+  fields: withCopyToggles([
     { name: "title", title: "Nombre interno", type: "string", initialValue: "Sobre mí", validation: required },
     {
       name: "aboutStory",
@@ -21,6 +21,14 @@ export const tattooSobreMi: SchemaTypeDefinition = {
       fieldset: "story",
       description: "Los párrafos de la historia debajo del título.",
       of: [{ type: "block" }],
+    },
+    {
+      name: "showAboutStory",
+      title: "Mostrar · Historia",
+      type: "boolean",
+      fieldset: "story",
+      initialValue: true,
+      description: "Si está desactivado, los párrafos de la historia no se muestran.",
     },
     copyField("aboutImageLabel", "Texto sobre la imagen", "string", "image"),
     {
@@ -64,6 +72,6 @@ export const tattooSobreMi: SchemaTypeDefinition = {
     copyField("aboutCtaTitleEm", "CTA · énfasis en cursiva", "string", "cta"),
     copyField("aboutCtaLabel", "CTA · botón", "string", "cta"),
     { name: "isPublished", title: "Publicado", type: "boolean", description: "Si está desactivado, el sitio usa los textos e imágenes originales.", initialValue: true },
-  ],
+  ]),
   preview: { select: { title: "title" } },
 };

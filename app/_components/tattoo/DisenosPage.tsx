@@ -87,22 +87,22 @@ export function DisenosPage({ designs, copy = null }: DisenosPageProps) {
     <div className="tattoo-subpage dp-page">
       <TattooBreadcrumb current="Diseños disponibles" />
       <TattooPageIntro
-        eyebrow={copy?.designsEyebrow || "02 / DISEÑOS DISPONIBLES"}
+        eyebrow={copy?.designsEyebrow ?? "02 / DISEÑOS DISPONIBLES"}
         title={
           <>
-            {copy?.designsTitle || "Una idea"}
+            {copy?.designsTitle ?? "Una idea"}
             <br />
-            <em>{copy?.designsTitleEm || "esperando encontrarte."}</em>
+            <em>{copy?.designsTitleEm ?? "esperando encontrarte."}</em>
           </>
         }
         lead={
-          copy?.designsLead ||
+          copy?.designsLead ??
           "Explora piezas para llevar a tu piel. Si alguna ya está reservada, podemos conversar sobre una variación personalizada."
         }
         aside={
           <div className="dp-summary">
             <span>{String(availableCount).padStart(2, "0")}</span>
-            <p>{copy?.designsAsideNote ? <>{copy.designsAsideNote}</> : <>PIEZAS DISPONIBLES<br /><small>Consulta disponibilidad al reservar.</small></>}</p>
+            <p>{copy?.designsAsideNote !== undefined ? <>{copy.designsAsideNote}</> : <>PIEZAS DISPONIBLES<br /><small>Consulta disponibilidad al reservar.</small></>}</p>
           </div>
         }
       />
@@ -150,16 +150,16 @@ export function DisenosPage({ designs, copy = null }: DisenosPageProps) {
             );
           })}
         </div>
-        <p className="dp-footnote">{copy?.designsFootnote || "Las imágenes muestran las piezas sobre piel como referencia de su composición."}</p>
+        <p className="dp-footnote">{copy?.designsFootnote ?? "Las imágenes muestran las piezas sobre piel como referencia de su composición."}</p>
       </section>
 
       <section className="dp-process">
         <div>
-          <p className="tattoo-eyebrow">{copy?.designsProcessEyebrow || "DEL CATÁLOGO A TU PIEL"}</p>
+          <p className="tattoo-eyebrow">{copy?.designsProcessEyebrow ?? "DEL CATÁLOGO A TU PIEL"}</p>
           <h2>
-            {copy?.designsProcessTitle || "Así lo"}
+            {copy?.designsProcessTitle ?? "Así lo"}
             <br />
-            <em>{copy?.designsProcessTitleEm || "hacemos tuyo."}</em>
+            <em>{copy?.designsProcessTitleEm ?? "hacemos tuyo."}</em>
           </h2>
         </div>
         <ol className="dp-steps">
@@ -176,15 +176,15 @@ export function DisenosPage({ designs, copy = null }: DisenosPageProps) {
       </section>
 
       <TattooPageCta
-        eyebrow={copy?.designsCtaEyebrow || "¿ENCONTRASTE TU PIEZA?"}
+        eyebrow={copy?.designsCtaEyebrow ?? "¿ENCONTRASTE TU PIEZA?"}
         title={
           <>
-            {copy?.designsCtaTitle || "Del papel a"}{" "}
-            <em>{copy?.designsCtaTitleEm || "tu piel."}</em>
+            {copy?.designsCtaTitle ?? "Del papel a"}{" "}
+            <em>{copy?.designsCtaTitleEm ?? "tu piel."}</em>
           </>
         }
         href="/tatuajes/cotizar"
-        label={copy?.designsCtaLabel || "Consultar un diseño"}
+        label={copy?.designsCtaLabel ?? "Consultar un diseño"}
       />
 
       <dialog

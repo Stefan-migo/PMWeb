@@ -1,4 +1,5 @@
 import type { Rule, SchemaTypeDefinition } from "sanity";
+import { copyField, withCopyToggles } from "./helpers";
 
 const required = (rule: Rule) => rule.required();
 
@@ -6,7 +7,7 @@ export const trajectory: SchemaTypeDefinition = {
   name: "trajectory",
   title: "Trayectoria de arte",
   type: "document",
-  fields: [
+  fields: withCopyToggles([
     {
       name: "title",
       title: "Nombre interno",
@@ -81,20 +82,16 @@ export const trajectory: SchemaTypeDefinition = {
         },
       ],
     },
-    {
-      name: "pageEyebrow",
-      title: "Página · antetítulo",
-      type: "string",
-    },
-    { name: "pageTitle", title: "Página · título", type: "string" },
-    { name: "pageTitleEm", title: "Página · énfasis en cursiva", type: "string" },
-    { name: "pageLead", title: "Página · bajada", type: "text", rows: 3 },
-    { name: "currentLabel", title: "Exposición actual · etiqueta", type: "string" },
-    { name: "showsHeading", title: "Exposiciones · título", type: "string" },
-    { name: "educationHeading", title: "Formación · título", type: "string" },
-    { name: "awardsHeading", title: "Reconocimientos · título", type: "string" },
-    { name: "ctaContactLabel", title: "Botón de contacto", type: "string" },
-    { name: "ctaAboutLabel", title: "Enlace a Mi mirada", type: "string" },
+    copyField("pageEyebrow", "Página · antetítulo"),
+    copyField("pageTitle", "Página · título"),
+    copyField("pageTitleEm", "Página · énfasis en cursiva"),
+    copyField("pageLead", "Página · bajada", "text"),
+    copyField("currentLabel", "Exposición actual · etiqueta"),
+    copyField("showsHeading", "Exposiciones · título"),
+    copyField("educationHeading", "Formación · título"),
+    copyField("awardsHeading", "Reconocimientos · título"),
+    copyField("ctaContactLabel", "Botón de contacto"),
+    copyField("ctaAboutLabel", "Enlace a Mi mirada"),
     {
       name: "isPublished",
       title: "Publicada",
@@ -102,6 +99,6 @@ export const trajectory: SchemaTypeDefinition = {
       description: "Si está desactivada, el sitio usa la trayectoria original.",
       initialValue: true,
     },
-  ],
+  ]),
   preview: { select: { title: "title" } },
 };

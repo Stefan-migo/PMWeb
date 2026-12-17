@@ -1,5 +1,5 @@
 import type { SchemaTypeDefinition } from "sanity";
-import { copyField, required } from "./helpers";
+import { copyField, required, withCopyToggles } from "./helpers";
 
 export const tattooCotizar: SchemaTypeDefinition = {
   name: "tattooCotizar",
@@ -10,7 +10,7 @@ export const tattooCotizar: SchemaTypeDefinition = {
     { name: "aside", title: "Aside y proceso", options: { collapsible: true } },
     { name: "faq", title: "Preguntas frecuentes", options: { collapsible: true } },
   ],
-  fields: [
+  fields: withCopyToggles([
     { name: "title", title: "Nombre interno", type: "string", initialValue: "Cómo cotizar · textos", validation: required },
     copyField("quoteEyebrow", "Antetítulo", "string", "intro"),
     copyField("quoteTitle", "Título", "string", "intro"),
@@ -31,6 +31,6 @@ export const tattooCotizar: SchemaTypeDefinition = {
     copyField("quoteFaqTitle", "FAQ · título", "string", "faq"),
     copyField("quoteFaqTitleEm", "FAQ · énfasis en cursiva", "string", "faq"),
     { name: "isPublished", title: "Publicado", type: "boolean", description: "Si está desactivado, el sitio usa los textos originales.", initialValue: true },
-  ],
+  ]),
   preview: { select: { title: "title" } },
 };

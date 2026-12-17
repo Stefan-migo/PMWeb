@@ -86,17 +86,28 @@ describe("toScenicLanding", () => {
     expect(copy?.contact.instagram.href).toBe("https://instagram.com/pajaro_maca");
   });
 
-  it("keeps empty fields empty so the page falls back to its static copy", () => {
+  it("leaves empty fields undefined so the page falls back to its static copy", () => {
     const copy = toScenicLanding(doc({ worksIntro: "   ", contactEmail: undefined }));
 
-    expect(copy?.works.intro).toBe("");
-    expect(copy?.contact.email).toBe("");
+    expect(copy?.works.intro).toBeUndefined();
+    expect(copy?.contact.email).toBeUndefined();
     expect(copy?.hero.author).toBe("MACARENA ALMEIDA");
+  });
+
+  it("hides a field when its Mostrar toggle is off", () => {
+    const copy = toScenicLanding(
+      doc({ worksIntro: "Texto propio", showWorksIntro: false } as ScenicLandingDoc),
+    );
+    expect(copy?.works.intro).toBe("");
+    const shown = toScenicLanding(
+      doc({ worksIntro: "Texto propio", showWorksIntro: true } as ScenicLandingDoc),
+    );
+    expect(shown?.works.intro).toBe("Texto propio");
   });
 
   it("returns null only when the document is missing", () => {
     expect(toScenicLanding(null)).toBeNull();
-    expect(toScenicLanding({})?.works.heading).toBe("");
+    expect(toScenicLanding({})?.works.heading).toBeUndefined();
   });
 });
 
@@ -122,7 +133,7 @@ describe("scenic work sheet copy", () => {
 
     expect(copy?.backLabel).toBe("Volver a Escénico");
     expect(copy?.kindObra).toBe("Obra");
-    expect(copy?.techHeading).toBe("");
+    expect(copy?.techHeading).toBeUndefined();
     expect(await getScenicSheetCopy(async () => null)).toBeNull();
   });
 });

@@ -52,9 +52,9 @@ export default async function ScenicWorkPage({ params }: PageProps) {
     getScenicSheetCopy().catch(() => null),
   ]);
   const kindLabel: Record<string, string> = {
-    obra: copy?.kindObra || "Obra",
-    videoclip: copy?.kindVideoclip || "Videoclip",
-    espacio: copy?.kindEspacio || "Espacio",
+    obra: copy?.kindObra ?? "Obra",
+    videoclip: copy?.kindVideoclip ?? "Videoclip",
+    espacio: copy?.kindEspacio ?? "Espacio",
   };
   const summaryParagraphs = work.summary?.split("\n\n") ?? [];
   const credits = workSheetCredits(work);
@@ -67,12 +67,12 @@ export default async function ScenicWorkPage({ params }: PageProps) {
       <article className={styles.workSheet}>
         <div className={styles.workSheetTop}>
           <Link href="/escenico#obras" className={styles.textLink}>
-            <Glyph kind="left" /> {copy?.backLabel || "Volver a Escénico"}
+            <Glyph kind="left" /> {copy?.backLabel ?? "Volver a Escénico"}
           </Link>
           <p className={styles.eyebrow}>
             {kindLabel[work.kind]} · {work.yearLabel}
             {work.status === "premiered" && (
-              <span className={styles.workSheetTag}>{copy?.premieredLabel || "Estrenada"}</span>
+              <span className={styles.workSheetTag}>{copy?.premieredLabel ?? "Estrenada"}</span>
             )}
           </p>
           <h1 className={styles.workSheetTitle}>{work.title}</h1>
@@ -104,7 +104,7 @@ export default async function ScenicWorkPage({ params }: PageProps) {
 
         <div className={styles.workSheetColumns}>
           <div>
-            <h2>{copy?.aboutHeading || "SOBRE LA OBRA"}</h2>
+            <h2>{copy?.aboutHeading ?? "SOBRE LA OBRA"}</h2>
             {summaryParagraphs.length > 0 ? (
               summaryParagraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 40)}>{paragraph}</p>
@@ -115,21 +115,21 @@ export default async function ScenicWorkPage({ params }: PageProps) {
 
             {summaryParagraphs.length > 0 && work.artDirectionNote && (
               <>
-                <h2>{copy?.artDirectionHeading || "RESEÑA DE DIRECCIÓN DE ARTE"}</h2>
+                <h2>{copy?.artDirectionHeading ?? "RESEÑA DE DIRECCIÓN DE ARTE"}</h2>
                 <p>{work.artDirectionNote}</p>
               </>
             )}
 
             {work.cast.length > 0 && (
               <>
-                <h2>{copy?.castHeading || "CREADORES INTÉRPRETES"}</h2>
+                <h2>{copy?.castHeading ?? "CREADORES INTÉRPRETES"}</h2>
                 <p>{work.cast.join(", ")}.</p>
               </>
             )}
           </div>
 
           <section aria-labelledby="ficha-heading">
-            <h2 id="ficha-heading">{copy?.techHeading || "Ficha técnica"}</h2>
+            <h2 id="ficha-heading">{copy?.techHeading ?? "Ficha técnica"}</h2>
             <dl className={styles.credits}>
               {credits.map((credit) => (
                 <div key={`${credit.role}-${credit.person}`}>

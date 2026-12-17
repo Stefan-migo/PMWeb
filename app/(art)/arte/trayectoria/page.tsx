@@ -34,13 +34,13 @@ export default async function TrayectoriaPage() {
   return (
     <div className={`${styles.page} ${styles.wrap}`}>
       <div className={styles.pageHead}>
-        <span className={styles.eyebrow}>{page?.eyebrow || "Trayectoria"}</span>
+        <span className={styles.eyebrow}>{page?.eyebrow ?? "Trayectoria"}</span>
         <h1 className={styles.pageTitle}>
-          {page?.title || "El recorrido de"}{" "}
-          <em>{page?.titleEm || "la obra."}</em>
+          {page?.title ?? "El recorrido de"}{" "}
+          <em>{page?.titleEm ?? "la obra."}</em>
         </h1>
         <p className={styles.pageLead}>
-          {page?.lead ||
+          {page?.lead ??
             "Exposiciones, formación y reconocimientos. Un recorrido por los espacios donde el trabajo ha estado en diálogo con el público."}
         </p>
       </div>
@@ -48,7 +48,7 @@ export default async function TrayectoriaPage() {
       {showsNow.map((show) => (
         <section className={styles.now} key={show.title} aria-label="Exposición actual">
           <div>
-            <p className={styles.nowLabel}>{page?.currentLabel || "Actualmente en exhibición"}</p>
+            <p className={styles.nowLabel}>{page?.currentLabel ?? "Actualmente en exhibición"}</p>
             <h2 className={styles.nowTitle}>{show.title}</h2>
             <p className={styles.nowMeta}>{show.venue}</p>
           </div>
@@ -58,7 +58,7 @@ export default async function TrayectoriaPage() {
 
       <section aria-labelledby="muestras">
         <h2 className={styles.groupTitle} id="muestras">
-          {page?.showsHeading || "Exposiciones"}
+          {page?.showsHeading ?? "Exposiciones"}
         </h2>
         <ul className={styles.timelineList}>
           {showsPast.map((show) => (
@@ -74,7 +74,7 @@ export default async function TrayectoriaPage() {
       <div className={styles.columns}>
         <section aria-labelledby="formacion">
           <h2 className={styles.groupTitle} id="formacion">
-            {page?.educationHeading || "Formación"}
+            {page?.educationHeading ?? "Formación"}
           </h2>
           <ul className={styles.list}>
             {studies.map((entry) => (
@@ -88,7 +88,7 @@ export default async function TrayectoriaPage() {
 
         <section aria-labelledby="reconocimientos">
           <h2 className={styles.groupTitle} id="reconocimientos">
-            {page?.awardsHeading || "Reconocimientos"}
+            {page?.awardsHeading ?? "Reconocimientos"}
           </h2>
           <ul className={styles.list}>
             {recognitions.map((entry) => (
@@ -108,10 +108,10 @@ export default async function TrayectoriaPage() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          {page?.ctaContactLabel || "Escribirme"} <Glyph kind="up-right" />
+          {page?.ctaContactLabel ?? "Escribirme"} <Glyph kind="up-right" />
         </a>
         <Link className={styles.textLink} href="/arte/sobre-mi">
-          <GlyphPair kind="up-right">{page?.ctaAboutLabel || "Mi mirada"}</GlyphPair>
+          <GlyphPair kind="up-right">{page?.ctaAboutLabel ?? "Mi mirada"}</GlyphPair>
         </Link>
       </div>
     </div>

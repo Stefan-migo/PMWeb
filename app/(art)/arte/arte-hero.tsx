@@ -255,13 +255,13 @@ export function ArteHero({ slides, copy = null }: ArteHeroProps = {}) {
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
-      <h1 className={styles.srOnly}>{copy?.heroTitle || "La vida en otros colores."}</h1>
+      <h1 className={styles.srOnly}>{copy?.heroTitle ?? "La vida en otros colores."}</h1>
 
       <p className={styles.vertical} aria-hidden="true">
-        {copy?.heroKicker || "CUERPO · COLOR · IMAGINACIÓN"}
+        {copy?.heroKicker ?? "CUERPO · COLOR · IMAGINACIÓN"}
       </p>
       <p className={styles.signature} aria-hidden="true">
-        {copy?.heroSubtitle || "Un universo en movimiento"}
+        {copy?.heroSubtitle ?? "Un universo en movimiento"}
       </p>
 
       <div className={styles.stage}>
@@ -299,17 +299,17 @@ export function ArteHero({ slides, copy = null }: ArteHeroProps = {}) {
       <p
         className={`${styles.hint} ${paused && !reducedMotion ? styles.hintShow : ""}`}
       >
-        {copy?.heroPausedLabel || "PAUSA PARA CONTEMPLAR"}
+        {copy?.heroPausedLabel ?? "PAUSA PARA CONTEMPLAR"}
       </p>
 
       <footer className={styles.heroFooter}>
         <div className={styles.info}>
-          <span className={styles.label}>{copy?.heroSlideLabel || "Obra visual"}</span>
+          <span className={styles.label}>{copy?.heroSlideLabel ?? "Obra visual"}</span>
           <div className={styles.infoLine}>
             <span className={styles.number}>
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className={styles.description}>{copy?.heroSelectionLabel || "Selección de ilustraciones"}</span>
+            <span className={styles.description}>{copy?.heroSelectionLabel ?? "Selección de ilustraciones"}</span>
           </div>
         </div>
 

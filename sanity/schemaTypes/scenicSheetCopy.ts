@@ -1,11 +1,11 @@
 import type { SchemaTypeDefinition } from "sanity";
-import { copyField, required } from "./helpers";
+import { copyField, required, withCopyToggles } from "./helpers";
 
 export const scenicSheetCopy: SchemaTypeDefinition = {
   name: "scenicSheetCopy",
   title: "Textos de la ficha de obra",
   type: "document",
-  fields: [
+  fields: withCopyToggles([
     { name: "title", title: "Nombre interno", type: "string", initialValue: "Ficha de obra · textos", validation: required },
     copyField("backLabel", "Enlace para volver", "string"),
     copyField("kindObra", "Tipo · Obra", "string"),
@@ -17,6 +17,6 @@ export const scenicSheetCopy: SchemaTypeDefinition = {
     copyField("castHeading", "Título · creadores intérpretes", "string"),
     copyField("techHeading", "Título · ficha técnica", "string"),
     { name: "isPublished", title: "Publicado", type: "boolean", description: "Si está desactivado, el sitio usa los textos originales.", initialValue: true },
-  ],
+  ]),
   preview: { select: { title: "title" } },
 };

@@ -99,7 +99,7 @@ export function ArteGallery({ works, copy = null }: ArteGalleryProps) {
 
       {visible.length === 0 ? (
         <p className={styles.emptyGallery}>
-          {copy?.emptyLabel || "Todavía no hay obras en esta categoría."}
+          {copy?.emptyLabel ?? "Todavía no hay obras en esta categoría."}
         </p>
       ) : (
         <div className={styles.gallery} key={category}>
@@ -146,7 +146,7 @@ export function ArteGallery({ works, copy = null }: ArteGalleryProps) {
       )}
 
       <p className={styles.curationNote}>
-        {copy?.curationNote ||
+        {copy?.curationNote ??
           "Agrupaciones curatoriales propuestas para esta selección. Las piezas sin título confirmado se presentan como «Sin título»."}
       </p>
 
@@ -176,7 +176,7 @@ export function ArteGallery({ works, copy = null }: ArteGalleryProps) {
                 ? ""
                 : `${String(activeIndex + 1).padStart(2, "0")} / ${String(visible.length).padStart(2, "0")}`}
             </span>
-            <span>{copy?.viewerEyebrow || "PÁJARO MACA · OBRA VISUAL"}</span>
+            <span>{copy?.viewerEyebrow ?? "PÁJARO MACA · OBRA VISUAL"}</span>
             <button
               type="button"
               className={styles.viewerClose}
@@ -230,7 +230,7 @@ export function ArteGallery({ works, copy = null }: ArteGalleryProps) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <GlyphPair kind="up-right">{copy?.consultLabel || "Consultar por esta obra"}</GlyphPair>
+              <GlyphPair kind="up-right">{copy?.consultLabel ?? "Consultar por esta obra"}</GlyphPair>
             </a>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import type { SchemaTypeDefinition } from "sanity";
-import { copyField, required } from "./helpers";
+import { copyField, required, withCopyToggles } from "./helpers";
 
 export const tattooLanding: SchemaTypeDefinition = {
   name: "tattooLanding",
@@ -10,7 +10,7 @@ export const tattooLanding: SchemaTypeDefinition = {
     { name: "hero", title: "Hero (carrusel de imágenes)", options: { collapsible: true } },
     { name: "landing", title: "Secciones del landing", options: { collapsible: true } },
   ],
-  fields: [
+  fields: withCopyToggles([
     { name: "title", title: "Nombre interno", type: "string", initialValue: "Landing Page", validation: required },
     {
       name: "heroImages",
@@ -97,6 +97,6 @@ export const tattooLanding: SchemaTypeDefinition = {
       of: [{ type: "string" }],
     },
     { name: "isPublished", title: "Publicado", type: "boolean", description: "Si está desactivado, el sitio usa los textos e imágenes originales.", initialValue: true },
-  ],
+  ]),
   preview: { select: { title: "title" } },
 };

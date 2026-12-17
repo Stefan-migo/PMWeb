@@ -28,19 +28,17 @@ export default async function MiMiradaPage() {
   // image below stay as the fallback when nothing is published.
   const copy = await getArteSobreMi().catch(() => null);
   const image = copy?.image ?? { src: arteMiradaWork.src, alt: arteMiradaWork.alt };
-  const paragraphs = copy?.statementParagraphs.length
-    ? copy.statementParagraphs
-    : fallbackParagraphs;
+  const paragraphs = copy?.statementParagraphs ?? fallbackParagraphs;
 
   return (
     <div className={`${styles.page} ${styles.wrap}`}>
       <div className={styles.pageHead}>
-        <span className={styles.eyebrow}>{copy?.eyebrow || "Mi mirada"}</span>
+        <span className={styles.eyebrow}>{copy?.eyebrow ?? "Mi mirada"}</span>
         <h1 className={styles.pageTitle}>
-          {copy?.pageTitle || "Mi"} <em>{copy?.pageTitleEm || "mirada."}</em>
+          {copy?.pageTitle ?? "Mi"} <em>{copy?.pageTitleEm ?? "mirada."}</em>
         </h1>
         <p className={styles.pageLead}>
-          {copy?.pageLead ||
+          {copy?.pageLead ??
             "Artista visual. Trabajo el color, la línea y lo simbólico como un mismo lenguaje."}
         </p>
       </div>
@@ -58,20 +56,20 @@ export default async function MiMiradaPage() {
 
         <div className={styles.prose}>
           <h2 className={styles.infoCardTitle} id="statement">
-            {copy?.statementHeading || "Artist statement"}
+            {copy?.statementHeading ?? "Artist statement"}
           </h2>
           {paragraphs.map((paragraph) => (
             <p key={paragraph.slice(0, 40)}>{paragraph}</p>
           ))}
           <a
             className={styles.textLink}
-            href={copy?.instagramUrl || instagramUrl}
+            href={copy?.instagramUrl ?? instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Instagram ${copy?.instagramLabel || "@pajaro_maca"}`}
+            aria-label={`Instagram ${copy?.instagramLabel ?? "@pajaro_maca"}`}
           >
             <GlyphPair kind="up-right">
-              {copy?.instagramLabel || "@pajaro_maca"}
+              {copy?.instagramLabel ?? "@pajaro_maca"}
             </GlyphPair>
           </a>
         </div>
@@ -79,12 +77,12 @@ export default async function MiMiradaPage() {
 
       <div className={styles.ctaRow}>
         <Link className={styles.pill} href="/arte/trayectoria">
-          {copy?.ctaPrimaryLabel || "Ver la trayectoria"}{" "}
+          {copy?.ctaPrimaryLabel ?? "Ver la trayectoria"}{" "}
           <Glyph kind="down-right" />
         </Link>
         <Link className={styles.textLink} href="/arte/galeria">
           <GlyphPair kind="up-right">
-            {copy?.ctaSecondaryLabel || "Explorar las obras"}
+            {copy?.ctaSecondaryLabel ?? "Explorar las obras"}
           </GlyphPair>
         </Link>
       </div>

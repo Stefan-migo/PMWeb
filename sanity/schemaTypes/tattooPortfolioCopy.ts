@@ -1,5 +1,5 @@
 import type { SchemaTypeDefinition } from "sanity";
-import { copyField, required } from "./helpers";
+import { copyField, required, withCopyToggles } from "./helpers";
 
 export const tattooPortfolioCopy: SchemaTypeDefinition = {
   name: "tattooPortfolioCopy",
@@ -9,7 +9,7 @@ export const tattooPortfolioCopy: SchemaTypeDefinition = {
     { name: "intro", title: "Encabezado", options: { collapsible: true } },
     { name: "gallery", title: "Galería y cierre", options: { collapsible: true } },
   ],
-  fields: [
+  fields: withCopyToggles([
     { name: "title", title: "Nombre interno", type: "string", initialValue: "Portafolio · textos", validation: required },
     copyField("portfolioEyebrow", "Antetítulo", "string", "intro"),
     copyField("portfolioTitle", "Título", "string", "intro"),
@@ -23,6 +23,6 @@ export const tattooPortfolioCopy: SchemaTypeDefinition = {
     copyField("portfolioCtaTitleEm", "CTA · énfasis en cursiva", "string", "gallery"),
     copyField("portfolioCtaLabel", "CTA · botón", "string", "gallery"),
     { name: "isPublished", title: "Publicado", type: "boolean", description: "Si está desactivado, el sitio usa los textos originales.", initialValue: true },
-  ],
+  ]),
   preview: { select: { title: "title" } },
 };

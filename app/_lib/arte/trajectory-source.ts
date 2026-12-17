@@ -1,4 +1,5 @@
 import type { TrajectoryEntry, TrajectoryShow } from "./trajectory";
+import { readCopyText, type CopyText } from "@/app/_lib/content/copy-value";
 
 /** Shape returned by the GROQ query in `sanity/queries/guides.ts`. */
 export interface TrajectoryDoc {
@@ -19,16 +20,16 @@ export interface TrajectoryDoc {
 }
 
 export interface TrajectoryPageCopy {
-  eyebrow: string;
-  title: string;
-  titleEm: string;
-  lead: string;
-  currentLabel: string;
-  showsHeading: string;
-  educationHeading: string;
-  awardsHeading: string;
-  ctaContactLabel: string;
-  ctaAboutLabel: string;
+  eyebrow: CopyText;
+  title: CopyText;
+  titleEm: CopyText;
+  lead: CopyText;
+  currentLabel: CopyText;
+  showsHeading: CopyText;
+  educationHeading: CopyText;
+  awardsHeading: CopyText;
+  ctaContactLabel: CopyText;
+  ctaAboutLabel: CopyText;
 }
 
 export interface TrajectoryData {
@@ -76,16 +77,16 @@ export function toTrajectory(doc: TrajectoryDoc | null | undefined): TrajectoryD
     education: toEntries(doc.education),
     awards: toEntries(doc.awards),
     page: {
-      eyebrow: text(doc.pageEyebrow),
-      title: text(doc.pageTitle),
-      titleEm: text(doc.pageTitleEm),
-      lead: text(doc.pageLead),
-      currentLabel: text(doc.currentLabel),
-      showsHeading: text(doc.showsHeading),
-      educationHeading: text(doc.educationHeading),
-      awardsHeading: text(doc.awardsHeading),
-      ctaContactLabel: text(doc.ctaContactLabel),
-      ctaAboutLabel: text(doc.ctaAboutLabel),
+      eyebrow: readCopyText(doc as Record<string, unknown>, "pageEyebrow"),
+      title: readCopyText(doc as Record<string, unknown>, "pageTitle"),
+      titleEm: readCopyText(doc as Record<string, unknown>, "pageTitleEm"),
+      lead: readCopyText(doc as Record<string, unknown>, "pageLead"),
+      currentLabel: readCopyText(doc as Record<string, unknown>, "currentLabel"),
+      showsHeading: readCopyText(doc as Record<string, unknown>, "showsHeading"),
+      educationHeading: readCopyText(doc as Record<string, unknown>, "educationHeading"),
+      awardsHeading: readCopyText(doc as Record<string, unknown>, "awardsHeading"),
+      ctaContactLabel: readCopyText(doc as Record<string, unknown>, "ctaContactLabel"),
+      ctaAboutLabel: readCopyText(doc as Record<string, unknown>, "ctaAboutLabel"),
     },
   };
 

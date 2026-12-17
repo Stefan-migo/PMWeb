@@ -1,5 +1,5 @@
 import type { SchemaTypeDefinition } from "sanity";
-import { copyField, required } from "./helpers";
+import { copyField, required, withCopyToggles } from "./helpers";
 
 export const arteTienda: SchemaTypeDefinition = {
   name: "arteTienda",
@@ -10,7 +10,7 @@ export const arteTienda: SchemaTypeDefinition = {
     { name: "products", title: "Productos", options: { collapsible: true } },
     { name: "shipping", title: "Información de envíos", options: { collapsible: true } },
   ],
-  fields: [
+  fields: withCopyToggles([
     { name: "title", title: "Nombre interno", type: "string", initialValue: "Tienda", validation: required },
     copyField("eyebrow", "Antetítulo", "string", "head"),
     copyField("pageTitle", "Título", "string", "head"),
@@ -45,6 +45,6 @@ export const arteTienda: SchemaTypeDefinition = {
     copyField("shippingHeading", "Envíos · título", "string", "shipping"),
     { name: "shippingParagraphs", title: "Envíos · párrafos", type: "array", fieldset: "shipping", of: [{ type: "text" }] },
     { name: "isPublished", title: "Publicado", type: "boolean", description: "Si está desactivado, el sitio usa los textos originales.", initialValue: true },
-  ],
+  ]),
   preview: { select: { title: "title" } },
 };

@@ -38,10 +38,10 @@ export default async function TiendaPage() {
   return (
     <div className={`${styles.page} ${styles.wrap}`}>
       <div className={styles.pageHead}>
-        <span className={styles.eyebrow}>{copy?.eyebrow || "Obra impresa"}</span>
-        <h1 className={styles.pageTitle}>{copy?.pageTitle || "Tienda"}</h1>
+        <span className={styles.eyebrow}>{copy?.eyebrow ?? "Obra impresa"}</span>
+        <h1 className={styles.pageTitle}>{copy?.pageTitle ?? "Tienda"}</h1>
         <p className={styles.pageLead}>
-          {copy?.pageLead ||
+          {copy?.pageLead ??
             "Adquiere impresiones de alta calidad de mis obras. Cada print es producido con materiales de primera calidad."}
         </p>
       </div>
@@ -74,7 +74,7 @@ export default async function TiendaPage() {
 
       <section className={styles.notice} aria-labelledby="informacion-de-envios">
         <h2 className={styles.groupTitle} id="informacion-de-envios">
-          {copy?.shippingHeading || "Información de Envíos"}
+          {copy?.shippingHeading ?? "Información de Envíos"}
         </h2>
         {shipping.map((paragraph) => (
           <p key={paragraph.slice(0, 40)}>{paragraph}</p>

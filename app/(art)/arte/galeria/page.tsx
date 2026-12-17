@@ -23,10 +23,10 @@ export default async function GaleriaPage() {
   return (
     <div className={`${styles.page} ${styles.wrap}`}>
       <div className={styles.pageHead}>
-        <span className={styles.eyebrow}>{copy?.eyebrow || "01 / Obra visual"}</span>
-        <h1 className={styles.pageTitle}>{copy?.pageTitle || "Galería"}</h1>
+        <span className={styles.eyebrow}>{copy?.eyebrow ?? "01 / Obra visual"}</span>
+        <h1 className={styles.pageTitle}>{copy?.pageTitle ?? "Galería"}</h1>
         <p className={styles.pageLead}>
-          {copy?.pageLead ||
+          {copy?.pageLead ??
             "Una selección de mis obras organizadas por categoría. Abre cada pieza para verla completa y recorrer la selección con el teclado."}
         </p>
       </div>
