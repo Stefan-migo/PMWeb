@@ -41,9 +41,9 @@ export default async function ArtePage() {
 
       <ArteReveal direction="none" duration={1.1} amount={0.3}>
         <div className={styles.strip} aria-hidden="true">
-          {copy?.stripWord1 || "Lo natural"} <span className={styles.stripMark} />{" "}
-          {copy?.stripWord2 || "Lo sensible"} <span className={styles.stripMark} />{" "}
-          {copy?.stripWord3 || "Lo imaginado"}
+          {copy?.stripWord1 ?? "Lo natural"} <span className={styles.stripMark} />{" "}
+          {copy?.stripWord2 ?? "Lo sensible"} <span className={styles.stripMark} />{" "}
+          {copy?.stripWord3 ?? "Lo imaginado"}
         </div>
       </ArteReveal>
 
@@ -51,19 +51,19 @@ export default async function ArtePage() {
         <div className={styles.sectionHead}>
           <ArteReveal>
             <span className={styles.eyebrow}>
-              {copy?.galleryEyebrow || "01 / Obra visual"}
+              {copy?.galleryEyebrow ?? "01 / Obra visual"}
             </span>
             <h2 className={styles.sectionTitle}>
-              {copy?.galleryTitle || "Un mundo para"}
+              {copy?.galleryTitle ?? "Un mundo para"}
               <br />
-              <em>{copy?.galleryTitleEm || "mirar de cerca."}</em>
+              <em>{copy?.galleryTitleEm ?? "mirar de cerca."}</em>
             </h2>
           </ArteReveal>
           <ArteReveal delay={0.12}>
             <p className={styles.intro}>
               <CopyLines
                 text={
-                  copy?.galleryIntro ||
+                  copy?.galleryIntro ??
                   "Recorre las obras a tu ritmo.\nAbre cada imagen para verla completa\ny descubrir sus detalles."
                 }
               />
@@ -79,8 +79,8 @@ export default async function ArtePage() {
           <ArteReveal className={styles.miradaPicture} direction="left" amount={0.25}>
             <Image
               className={styles.miradaImage}
-              src={copy?.miradaImage?.src || arteMiradaWork.src}
-              alt={copy?.miradaImage?.alt || arteMiradaWork.alt}
+              src={copy?.miradaImage?.src ?? arteMiradaWork.src}
+              alt={copy?.miradaImage?.alt ?? arteMiradaWork.alt}
               width={arteMiradaWork.width}
               height={arteMiradaWork.height}
               sizes="(max-width: 620px) 80vw, 40vw"
@@ -90,27 +90,27 @@ export default async function ArtePage() {
 
           <ArteReveal className={styles.miradaText} delay={0.12} amount={0.25}>
             <span className={styles.eyebrow}>
-              {copy?.miradaEyebrow || "02 / Una mirada, muchos lenguajes"}
+              {copy?.miradaEyebrow ?? "02 / Una mirada, muchos lenguajes"}
             </span>
             <h2 className={styles.sectionTitle}>
-              {copy?.miradaTitle || "Entre el cuerpo"}
-              <br />y lo <em>{copy?.miradaTitleEm || "silvestre."}</em>
+              {copy?.miradaTitle ?? "Entre el cuerpo"}
+              <br />y lo <em>{copy?.miradaTitleEm ?? "silvestre."}</em>
             </h2>
             <p className={styles.miradaBody}>
-              {copy?.miradaParagraph1 ||
+              {copy?.miradaParagraph1 ??
                 "En este universo visual, los cuerpos se entrelazan con hojas, animales y símbolos. El color transforma lo familiar: una gallina, un gesto o una figura humana se abren a otras posibilidades."}
             </p>
             <p className={styles.miradaBody}>
-              {copy?.miradaParagraph2 ||
+              {copy?.miradaParagraph2 ??
                 "La línea reúne estas imágenes como un hilo común. A veces intensa y vibrante; otras, suave y silenciosa."}
             </p>
             <Link className={styles.textLink} href="/escenico">
               <GlyphPair kind="up-right">
-                {copy?.miradaCtaLabel || "Descubrir el universo escénico"}
+                {copy?.miradaCtaLabel ?? "Descubrir el universo escénico"}
               </GlyphPair>
             </Link>
             <div className={styles.tagline}>
-              {copy?.miradaTagline || "CUERPO · NATURALEZA · IMAGINACIÓN"}
+              {copy?.miradaTagline ?? "CUERPO · NATURALEZA · IMAGINACIÓN"}
             </div>
           </ArteReveal>
         </div>
@@ -120,15 +120,15 @@ export default async function ArtePage() {
         <div className={`${styles.wrap} ${styles.contactTop}`}>
           <ArteReveal amount={0.3}>
             <span className={styles.eyebrow}>
-              {copy?.contactEyebrow || "03 / Sigamos la conversación"}
+              {copy?.contactEyebrow ?? "03 / Sigamos la conversación"}
             </span>
             <h2 className={styles.contactTitle}>
-              {copy?.contactTitle || "¿Una obra te"}
+              {copy?.contactTitle ?? "¿Una obra te"}
               <br />
-              hizo <em>{copy?.contactTitleEm || "sentir algo?"}</em>
+              hizo <em>{copy?.contactTitleEm ?? "sentir algo?"}</em>
             </h2>
             <p>
-              {copy?.contactParagraph ||
+              {copy?.contactParagraph ??
                 "Para consultar por una pieza, proponer una colaboración o conocer más del trabajo de Pájaro Maca."}
             </p>
           </ArteReveal>
@@ -139,7 +139,7 @@ export default async function ArtePage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {copy?.contactCtaLabel || "Escríbeme en Instagram"}{" "}
+              {copy?.contactCtaLabel ?? "Escríbeme en Instagram"}{" "}
               <Glyph kind="up-right" />
             </a>
           </ArteReveal>

@@ -1,5 +1,5 @@
 import type { SchemaTypeDefinition } from "sanity";
-import { copyField, required } from "./helpers";
+import { copyField, required, withCopyToggles } from "./helpers";
 
 export const arteLanding: SchemaTypeDefinition = {
   name: "arteLanding",
@@ -12,7 +12,7 @@ export const arteLanding: SchemaTypeDefinition = {
     { name: "mirada", title: "02 · Una mirada", options: { collapsible: true } },
     { name: "contact", title: "03 · Contacto", options: { collapsible: true } },
   ],
-  fields: [
+  fields: withCopyToggles([
     { name: "title", title: "Nombre interno", type: "string", initialValue: "Arte · landing", validation: required },
     {
       name: "heroImages",
@@ -68,6 +68,6 @@ export const arteLanding: SchemaTypeDefinition = {
     copyField("contactParagraph", "Contacto · texto", "text", "contact"),
     copyField("contactCtaLabel", "Contacto · botón", "string", "contact"),
     { name: "isPublished", title: "Publicado", type: "boolean", description: "Si está desactivado, el sitio usa los textos e imágenes originales.", initialValue: true },
-  ],
+  ]),
   preview: { select: { title: "title" } },
 };

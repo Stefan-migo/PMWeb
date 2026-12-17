@@ -8,6 +8,7 @@
  */
 
 import { toPlainParagraphs } from "@/app/_lib/pages/page-content";
+import { readCopyText, type CopyText } from "@/app/_lib/content/copy-value";
 
 export interface TattooCopyStep {
   title: string;
@@ -46,8 +47,8 @@ const images = (value: unknown): TattooCopyImage[] =>
     .map((item) => image(item))
     .filter((item): item is TattooCopyImage => item !== null);
 
-const pickText = <F extends string>(doc: ScalarDoc, fields: readonly F[]): Record<F, string> =>
-  Object.fromEntries(fields.map((field) => [field, text(doc[field])])) as Record<F, string>;
+const pickText = <F extends string>(doc: ScalarDoc, fields: readonly F[]): Record<F, CopyText> =>
+  Object.fromEntries(fields.map((field) => [field, readCopyText(doc, field)])) as Record<F, CopyText>;
 
 async function loadOrNull<D, T>(
   load: () => Promise<D | null>,
@@ -107,7 +108,7 @@ export interface TattooLandingDoc {
   [field: string]: unknown;
 }
 
-export type TattooLandingCopy = Record<TattooLandingField, string> & {
+export type TattooLandingCopy = Record<TattooLandingField, CopyText> & {
   heroImages: TattooCopyImage[];
   landingAboutImage: TattooCopyImage | null;
   landingQuoteSteps: TattooCopyStep[];
@@ -158,7 +159,7 @@ export type TattooPortfolioField = (typeof TATTOO_PORTFOLIO_FIELDS)[number];
 
 export type TattooPortfolioCopyDoc = ScalarDoc;
 
-export type TattooPortfolioCopy = Record<TattooPortfolioField, string>;
+export type TattooPortfolioCopy = Record<TattooPortfolioField, CopyText>;
 
 export type TattooPortfolioLoader = () => Promise<TattooPortfolioCopyDoc | null>;
 
@@ -205,7 +206,7 @@ export interface TattooDesignsCopyDoc {
   [field: string]: unknown;
 }
 
-export type TattooDesignsCopy = Record<TattooDesignsField, string> & {
+export type TattooDesignsCopy = Record<TattooDesignsField, CopyText> & {
   designsProcessSteps: TattooCopyStep[];
 };
 
@@ -267,13 +268,14 @@ export type TattooSobreMiField = (typeof TATTOO_SOBRE_MI_FIELDS)[number];
 export interface TattooSobreMiDoc {
   aboutImage?: { src?: string | null; alt?: string | null } | null;
   aboutStory?: unknown;
+  showAboutStory?: boolean | null;
   universeStyles?: (string | null)[] | null;
   [field: string]: unknown;
 }
 
-export type TattooSobreMiCopy = Record<TattooSobreMiField, string> & {
+export type TattooSobreMiCopy = Record<TattooSobreMiField, CopyText> & {
   aboutImage: TattooCopyImage | null;
-  aboutStory: string[];
+  aboutStory: string[] | undefined;
   universeStyles: string[];
 };
 
@@ -281,10 +283,12 @@ export type TattooSobreMiLoader = () => Promise<TattooSobreMiDoc | null>;
 
 export function toTattooSobreMi(doc: TattooSobreMiDoc | null | undefined): TattooSobreMiCopy | null {
   if (!doc) return null;
+  const story = toPlainParagraphs(doc.aboutStory);
+  const hidden = doc.showAboutStory === false;
   return {
     ...pickText(doc, TATTOO_SOBRE_MI_FIELDS),
     aboutImage: image(doc.aboutImage),
-    aboutStory: toPlainParagraphs(doc.aboutStory),
+    aboutStory: hidden ? [] : story.length > 0 ? story : undefined,
     universeStyles: list(doc.universeStyles),
   };
 }
@@ -336,7 +340,7 @@ export interface TattooCuidadosDoc {
   [field: string]: unknown;
 }
 
-export type TattooCuidadosCopy = Record<TattooCuidadosField, string> & {
+export type TattooCuidadosCopy = Record<TattooCuidadosField, CopyText> & {
   careSignalsNormalItems: string[];
 };
 
@@ -388,7 +392,7 @@ export type TattooCotizarField = (typeof TATTOO_COTIZAR_FIELDS)[number];
 
 export type TattooCotizarCopyDoc = ScalarDoc;
 
-export type TattooCotizarCopy = Record<TattooCotizarField, string>;
+export type TattooCotizarCopy = Record<TattooCotizarField, CopyText>;
 
 export type TattooCotizarLoader = () => Promise<TattooCotizarCopyDoc | null>;
 

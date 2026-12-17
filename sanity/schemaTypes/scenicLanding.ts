@@ -1,5 +1,5 @@
 import type { SchemaTypeDefinition } from "sanity";
-import { copyField, required } from "./helpers";
+import { copyField, required, withCopyToggles } from "./helpers";
 
 export const scenicLanding: SchemaTypeDefinition = {
   name: "scenicLanding",
@@ -14,7 +14,7 @@ export const scenicLanding: SchemaTypeDefinition = {
     { name: "trajectory", title: "04 · Formación y recorrido", options: { collapsible: true } },
     { name: "contact", title: "05 · Contacto", options: { collapsible: true } },
   ],
-  fields: [
+  fields: withCopyToggles([
     { name: "title", title: "Nombre interno", type: "string", initialValue: "Escénico · landing", validation: required },
     {
       name: "heroImages",
@@ -53,6 +53,14 @@ export const scenicLanding: SchemaTypeDefinition = {
       fieldset: "about",
       description: "Cada párrafo por separado. El primero se muestra como bajada.",
       of: [{ type: "block" }],
+    },
+    {
+      name: "showAboutBody",
+      title: "Mostrar · Mi mirada · texto",
+      type: "boolean",
+      fieldset: "about",
+      initialValue: true,
+      description: "Si está desactivado, los párrafos de Mi mirada no se muestran en la página.",
     },
     copyField("aboutQuote", "Mi mirada · cita", "text", "about"),
     copyField("aboutLinkLabel", "Mi mirada · enlace", "string", "about"),
@@ -174,6 +182,6 @@ export const scenicLanding: SchemaTypeDefinition = {
     copyField("contactPortfolioLabel", "Contacto · portafolio etiqueta", "string", "contact"),
     copyField("contactPortfolioDetail", "Contacto · portafolio detalle", "string", "contact"),
     { name: "isPublished", title: "Publicado", type: "boolean", description: "Si está desactivado, el sitio usa los textos e imágenes originales.", initialValue: true },
-  ],
+  ]),
   preview: { select: { title: "title" } },
 };

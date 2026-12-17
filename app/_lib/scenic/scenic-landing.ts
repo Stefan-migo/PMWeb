@@ -7,6 +7,7 @@
  */
 
 import { toPlainParagraphs } from "@/app/_lib/pages/page-content";
+import { readCopyText, type CopyText } from "@/app/_lib/content/copy-value";
 
 export interface ScenicLandingImage {
   src: string;
@@ -34,48 +35,48 @@ export interface ScenicTimelineCopy {
 export interface ScenicLandingCopy {
   hero: {
     images: ScenicHeroImage[];
-    author: string;
-    discipline: string;
-    explore: string;
+    author: CopyText;
+    discipline: CopyText;
+    explore: CopyText;
   };
-  works: { eyebrow: string; note: string; heading: string; intro: string; otherLabel: string; exploreLabel: string };
+  works: { eyebrow: CopyText; note: CopyText; heading: CopyText; intro: CopyText; otherLabel: CopyText; exploreLabel: CopyText };
   about: {
-    eyebrow: string;
-    heading: string;
-    lead: string;
-    paragraphs: string[];
-    quote: string;
-    linkLabel: string;
+    eyebrow: CopyText;
+    heading: CopyText;
+    lead: CopyText;
+    paragraphs: string[] | undefined;
+    quote: CopyText;
+    linkLabel: CopyText;
     image: ScenicLandingImage | null;
-    imageCaption: string;
+    imageCaption: CopyText;
   };
   international: {
-    eyebrow: string;
-    noteBefore: string;
-    noteAfter: string;
-    heading: string;
-    intro: string;
+    eyebrow: CopyText;
+    noteBefore: CopyText;
+    noteAfter: CopyText;
+    heading: CopyText;
+    intro: CopyText;
     stages: ScenicStageCopy[];
   };
-  gallery: { heading: string; intro: string; hint: string; counterLabel: string; images: ScenicLandingImage[] };
+  gallery: { heading: CopyText; intro: CopyText; hint: CopyText; counterLabel: CopyText; images: ScenicLandingImage[] };
   trajectory: {
-    eyebrow: string;
-    heading: string;
-    intro: string;
-    expandLabel: string;
-    downloadLabel: string;
+    eyebrow: CopyText;
+    heading: CopyText;
+    intro: CopyText;
+    expandLabel: CopyText;
+    downloadLabel: CopyText;
     main: ScenicTimelineCopy[];
     full: ScenicTimelineCopy[];
   };
   contact: {
-    eyebrow: string;
-    heading: string;
-    intro: string;
-    email: string;
-    city: string;
-    instagram: { label: string; detail: string; href: string };
-    phone: { label: string; detail: string; href: string };
-    portfolio: { label: string; detail: string };
+    eyebrow: CopyText;
+    heading: CopyText;
+    intro: CopyText;
+    email: CopyText;
+    city: CopyText;
+    instagram: { label: CopyText; detail: CopyText; href: CopyText };
+    phone: { label: CopyText; detail: CopyText; href: CopyText };
+    portfolio: { label: CopyText; detail: CopyText };
   };
 }
 
@@ -84,6 +85,7 @@ type ScalarDoc = Record<string, unknown>;
 export interface ScenicLandingDoc {
   heroImages?: Array<{ src?: string | null; alt?: string | null; title?: string | null } | null> | null;
   aboutBody?: unknown;
+  showAboutBody?: boolean | null;
   aboutImage?: { src?: string | null; alt?: string | null } | null;
   internationalStages?: Array<{
     name?: string | null;
@@ -120,8 +122,9 @@ const timeline = (value: unknown): ScenicTimelineCopy[] =>
 
 export function toScenicLanding(doc: ScenicLandingDoc | null | undefined): ScenicLandingCopy | null {
   if (!doc) return null;
-  const t = (field: string) => text(doc[field]);
+  const t = (field: string) => readCopyText(doc, field);
   const body = toPlainParagraphs(doc.aboutBody);
+  const aboutHidden = doc.showAboutBody === false;
 
   const heroImages = (Array.isArray(doc.heroImages) ? doc.heroImages : [])
     .map((item) => {
@@ -167,8 +170,8 @@ export function toScenicLanding(doc: ScenicLandingDoc | null | undefined): Sceni
     about: {
       eyebrow: t("aboutEyebrow"),
       heading: t("aboutHeading"),
-      lead: body[0] ?? "",
-      paragraphs: body.slice(1),
+      lead: aboutHidden ? "" : body[0],
+      paragraphs: aboutHidden ? [] : body.length > 0 ? body.slice(1) : undefined,
       quote: t("aboutQuote"),
       linkLabel: t("aboutLinkLabel"),
       image: image(doc.aboutImage),

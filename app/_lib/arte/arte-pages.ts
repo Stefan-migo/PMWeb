@@ -9,6 +9,7 @@
  */
 
 import { toPlainParagraphs } from "@/app/_lib/pages/page-content";
+import { readCopyText, type CopyText } from "@/app/_lib/content/copy-value";
 
 type ScalarDoc = Record<string, unknown>;
 
@@ -21,8 +22,8 @@ const imageOf = (value: unknown): { src: string; alt: string } | null => {
   if (!src) return null;
   return { src, alt: text(candidate?.alt) };
 };
-const pick = <F extends string>(doc: ScalarDoc, fields: readonly F[]): Record<F, string> =>
-  Object.fromEntries(fields.map((field) => [field, text(doc[field])])) as Record<F, string>;
+const pick = <F extends string>(doc: ScalarDoc, fields: readonly F[]): Record<F, CopyText> =>
+  Object.fromEntries(fields.map((field) => [field, readCopyText(doc, field)])) as Record<F, CopyText>;
 
 // ---------------------------------------------------------------- landing
 
@@ -69,7 +70,7 @@ export interface ArteLandingDoc {
   [field: string]: unknown;
 }
 
-export type ArteLandingCopy = Record<ArteLandingField, string> & {
+export type ArteLandingCopy = Record<ArteLandingField, CopyText> & {
   heroImages: ArteHeroSlide[];
   miradaImage: { src: string; alt: string } | null;
 };
@@ -127,7 +128,7 @@ export const ARTE_GALLERY_FIELDS = [
 
 export type ArteGalleryField = (typeof ARTE_GALLERY_FIELDS)[number];
 export type ArteGalleryCopyDoc = ScalarDoc;
-export type ArteGalleryCopy = Record<ArteGalleryField, string>;
+export type ArteGalleryCopy = Record<ArteGalleryField, CopyText>;
 export type ArteGalleryLoader = () => Promise<ArteGalleryCopyDoc | null>;
 
 export function toArteGalleryCopy(doc: ArteGalleryCopyDoc | null | undefined): ArteGalleryCopy | null {
@@ -161,7 +162,7 @@ export const ARTE_WORK_DETAIL_FIELDS = [
 
 export type ArteWorkDetailField = (typeof ARTE_WORK_DETAIL_FIELDS)[number];
 export type ArteWorkDetailCopyDoc = ScalarDoc;
-export type ArteWorkDetailCopy = Record<ArteWorkDetailField, string>;
+export type ArteWorkDetailCopy = Record<ArteWorkDetailField, CopyText>;
 export type ArteWorkDetailLoader = () => Promise<ArteWorkDetailCopyDoc | null>;
 
 export function toArteWorkDetailCopy(
@@ -204,12 +205,13 @@ export type ArteSobreMiField = (typeof ARTE_SOBRE_MI_FIELDS)[number];
 
 export interface ArteSobreMiDoc {
   statementBody?: unknown;
+  showStatementBody?: boolean | null;
   image?: { src?: string | null; alt?: string | null } | null;
   [field: string]: unknown;
 }
 
-export type ArteSobreMiCopy = Record<ArteSobreMiField, string> & {
-  statementParagraphs: string[];
+export type ArteSobreMiCopy = Record<ArteSobreMiField, CopyText> & {
+  statementParagraphs: string[] | undefined;
   image: { src: string; alt: string } | null;
 };
 
@@ -217,9 +219,11 @@ export type ArteSobreMiLoader = () => Promise<ArteSobreMiDoc | null>;
 
 export function toArteSobreMiCopy(doc: ArteSobreMiDoc | null | undefined): ArteSobreMiCopy | null {
   if (!doc) return null;
+  const body = toPlainParagraphs(doc.statementBody);
+  const hidden = doc.showStatementBody === false;
   return {
     ...pick(doc, ARTE_SOBRE_MI_FIELDS),
-    statementParagraphs: toPlainParagraphs(doc.statementBody),
+    statementParagraphs: hidden ? [] : body.length > 0 ? body : undefined,
     image: imageOf(doc.image),
   };
 }
@@ -270,7 +274,7 @@ export interface ArteTiendaDoc {
   [field: string]: unknown;
 }
 
-export type ArteTiendaCopy = Record<ArteTiendaField, string> & {
+export type ArteTiendaCopy = Record<ArteTiendaField, CopyText> & {
   shippingParagraphs: string[];
   products: ArteTiendaProduct[];
 };

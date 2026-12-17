@@ -1,11 +1,11 @@
 import type { SchemaTypeDefinition } from "sanity";
-import { copyField, required } from "./helpers";
+import { copyField, required, withCopyToggles } from "./helpers";
 
 export const arteGalleryCopy: SchemaTypeDefinition = {
   name: "arteGalleryCopy",
   title: "Textos de la galería",
   type: "document",
-  fields: [
+  fields: withCopyToggles([
     { name: "title", title: "Nombre interno", type: "string", initialValue: "Galería · textos", validation: required },
     copyField("eyebrow", "Antetítulo", "string"),
     copyField("pageTitle", "Título de la página", "string"),
@@ -15,6 +15,6 @@ export const arteGalleryCopy: SchemaTypeDefinition = {
     copyField("viewerEyebrow", "Visor · etiqueta superior", "string"),
     copyField("consultLabel", "Visor · botón de consulta", "string"),
     { name: "isPublished", title: "Publicado", type: "boolean", description: "Si está desactivado, el sitio usa los textos originales.", initialValue: true },
-  ],
+  ]),
   preview: { select: { title: "title" } },
 };

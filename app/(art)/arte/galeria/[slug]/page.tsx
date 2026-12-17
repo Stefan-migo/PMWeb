@@ -56,10 +56,10 @@ export default async function ArtworkPage({
     return (
       <div className="py-24 px-4 text-center">
         <h1 className="font-[family-name:var(--font-cormorant)] text-2xl font-semibold mb-4">
-          {copy?.notFoundTitle || "Obra no encontrada"}
+          {copy?.notFoundTitle ?? "Obra no encontrada"}
         </h1>
         <Link href="/arte/galeria" className="text-[#78716c] hover:text-[#1c1917] transition-colors">
-          {copy?.notFoundBackLabel || "Volver a la galería"}
+          {copy?.notFoundBackLabel ?? "Volver a la galería"}
         </Link>
       </div>
     );
@@ -78,7 +78,7 @@ export default async function ArtworkPage({
             className="inline-flex items-center gap-2 text-[#78716c] hover:text-[#1c1917] transition-colors mb-8 focus-visible:outline-2 focus-visible:outline-[#1c1917] focus-visible:outline-offset-2"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            {copy?.backLabel || "Volver a la galería"}
+            {copy?.backLabel ?? "Volver a la galería"}
           </Link>
         </Reveal>
 
@@ -124,7 +124,7 @@ export default async function ArtworkPage({
           <Reveal delay={0.2}>
             <div className="mt-16">
               <h2 className="font-[family-name:var(--font-cormorant)] text-2xl font-semibold mb-6">
-                {copy?.relatedHeading || "Obras Relacionadas"}
+                {copy?.relatedHeading ?? "Obras Relacionadas"}
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {relatedWorks.map((related) => (

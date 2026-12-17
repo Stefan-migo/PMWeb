@@ -5,6 +5,8 @@
  * the fallback when it is missing, unpublished or Sanity fails.
  */
 
+import { readCopyText, type CopyText } from "@/app/_lib/content/copy-value";
+
 export interface ScenicSheetCopyDoc {
   backLabel?: string | null;
   kindObra?: string | null;
@@ -18,33 +20,33 @@ export interface ScenicSheetCopyDoc {
 }
 
 export interface ScenicSheetCopy {
-  backLabel: string;
-  kindObra: string;
-  kindVideoclip: string;
-  kindEspacio: string;
-  premieredLabel: string;
-  aboutHeading: string;
-  artDirectionHeading: string;
-  castHeading: string;
-  techHeading: string;
+  backLabel: CopyText;
+  kindObra: CopyText;
+  kindVideoclip: CopyText;
+  kindEspacio: CopyText;
+  premieredLabel: CopyText;
+  aboutHeading: CopyText;
+  artDirectionHeading: CopyText;
+  castHeading: CopyText;
+  techHeading: CopyText;
 }
 
 export type ScenicSheetCopyLoader = () => Promise<ScenicSheetCopyDoc | null>;
 
-const text = (value: string | null | undefined): string => (typeof value === "string" ? value.trim() : "");
 
 export function toScenicSheetCopy(doc: ScenicSheetCopyDoc | null | undefined): ScenicSheetCopy | null {
   if (!doc) return null;
+  const src = doc as Record<string, unknown>;
   return {
-    backLabel: text(doc.backLabel),
-    kindObra: text(doc.kindObra),
-    kindVideoclip: text(doc.kindVideoclip),
-    kindEspacio: text(doc.kindEspacio),
-    premieredLabel: text(doc.premieredLabel),
-    aboutHeading: text(doc.aboutHeading),
-    artDirectionHeading: text(doc.artDirectionHeading),
-    castHeading: text(doc.castHeading),
-    techHeading: text(doc.techHeading),
+    backLabel: readCopyText(src, "backLabel"),
+    kindObra: readCopyText(src, "kindObra"),
+    kindVideoclip: readCopyText(src, "kindVideoclip"),
+    kindEspacio: readCopyText(src, "kindEspacio"),
+    premieredLabel: readCopyText(src, "premieredLabel"),
+    aboutHeading: readCopyText(src, "aboutHeading"),
+    artDirectionHeading: readCopyText(src, "artDirectionHeading"),
+    castHeading: readCopyText(src, "castHeading"),
+    techHeading: readCopyText(src, "techHeading"),
   };
 }
 

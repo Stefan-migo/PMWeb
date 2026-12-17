@@ -1,5 +1,6 @@
 import { defineQuery } from "next-sanity";
 import { client } from "@/sanity/client";
+import { toggleName } from "@/app/_lib/content/copy-value";
 import {
   TATTOO_COTIZAR_FIELDS,
   TATTOO_CUIDADOS_FIELDS,
@@ -15,7 +16,7 @@ import {
   type TattooSobreMiDoc,
 } from "@/app/_lib/tattoo/tattoo-copy";
 
-const fields = (names: readonly string[]) => names.join(", ");
+const fields = (names: readonly string[]) => names.flatMap((name) => [name, toggleName(name)]).join(", ");
 const options = (tag: string) => ({
   next: { revalidate: 300, tags: [tag] },
 });
@@ -40,7 +41,7 @@ export const TATTOO_DESIGNS_COPY_QUERY = defineQuery(`*[_type == "tattooDesignsC
 
 export const TATTOO_SOBRE_MI_QUERY = defineQuery(`*[_type == "tattooSobreMi" && isPublished == true][0]{
   ${fields(TATTOO_SOBRE_MI_FIELDS)},
-  aboutStory,
+  aboutStory, showAboutStory,
   "aboutImage": select(defined(aboutImage.asset) => { "src": aboutImage.asset->url, "alt": aboutImage.alt }),
   universeStyles
 }`);

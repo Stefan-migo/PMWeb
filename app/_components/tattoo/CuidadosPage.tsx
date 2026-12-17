@@ -79,28 +79,28 @@ export function CuidadosPage({ stages = defaultStages, avoid = defaultAvoid, cop
       <TattooBreadcrumb current="Cuidados" />
 
       <TattooPageIntro
-        eyebrow={copy?.careEyebrow || "04 / Después de la sesión"}
+        eyebrow={copy?.careEyebrow ?? "04 / Después de la sesión"}
         title={
           <>
-            {copy?.careTitle || "El cuidado también"}
+            {copy?.careTitle ?? "El cuidado también"}
             <br />
-            es parte del <em>{copy?.careTitleEm || "arte."}</em>
+            es parte del <em>{copy?.careTitleEm ?? "arte."}</em>
           </>
         }
         lead={
-          copy?.careLead ||
+          copy?.careLead ??
           "Una guía clara para acompañar tu piel durante las primeras semanas de cicatrización."
         }
         aside={
           <>
             <button type="button" className="tattoo-text-link tp-cuidados__print" onClick={() => window.print()}>
-              <GlyphPair kind="down">{copy?.carePrintLabel || "Guardar guía / PDF"}</GlyphPair>
+              <GlyphPair kind="down">{copy?.carePrintLabel ?? "Guardar guía / PDF"}</GlyphPair>
             </button>
             <p>
-              <CopyLines text={copy?.carePrintNote || "Para tenerla a mano."} />
+              <CopyLines text={copy?.carePrintNote ?? "Para tenerla a mano."} />
               <br />
               <small>
-                {copy?.carePrintSmall || "Usa «Guardar como PDF» al imprimir."}
+                {copy?.carePrintSmall ?? "Usa «Guardar como PDF» al imprimir."}
               </small>
             </p>
           </>
@@ -118,10 +118,10 @@ export function CuidadosPage({ stages = defaultStages, avoid = defaultAvoid, cop
 
         <div className="tp-cuidados__body">
           <section id="etapas">
-            <p className="tattoo-eyebrow">{copy?.careStepsEyebrow || "Paso a paso"}</p>
+            <p className="tattoo-eyebrow">{copy?.careStepsEyebrow ?? "Paso a paso"}</p>
             <h2>
-              {copy?.careStepsTitle || "Cada etapa,"}{" "}
-              <em>{copy?.careStepsTitleEm || "su cuidado."}</em>
+              {copy?.careStepsTitle ?? "Cada etapa,"}{" "}
+              <em>{copy?.careStepsTitleEm ?? "su cuidado."}</em>
             </h2>
 
             <div className="tp-cuidados__tabs" role="tablist" aria-label="Etapas de cicatrización">
@@ -172,21 +172,21 @@ export function CuidadosPage({ stages = defaultStages, avoid = defaultAvoid, cop
             </div>
 
             <p className="tp-cuidados__caption">
-              {copy?.careCaption ||
+              {copy?.careCaption ??
                 "Sigue las indicaciones que recibiste durante tu sesión."}
             </p>
           </section>
 
           <section id="senales" className="tp-cuidados__signals">
-            <p className="tattoo-eyebrow">{copy?.careSignalsEyebrow || "Conoce las señales"}</p>
+            <p className="tattoo-eyebrow">{copy?.careSignalsEyebrow ?? "Conoce las señales"}</p>
             <h2>
-              {copy?.careSignalsTitle || "Escucha"}{" "}
-              <em>{copy?.careSignalsTitleEm || "tu piel."}</em>
+              {copy?.careSignalsTitle ?? "Escucha"}{" "}
+              <em>{copy?.careSignalsTitleEm ?? "tu piel."}</em>
             </h2>
             <div className="tp-cuidados__signals-grid">
               <div>
                 <span className="tp-cuidados__signal-icon">✓</span>
-                <h3>{copy?.careSignalsNormalTitle || "Es normal"}</h3>
+                <h3>{copy?.careSignalsNormalTitle ?? "Es normal"}</h3>
                 <ul>
                   {normalItems.map((item) => (
                     <li key={item}>{item}</li>
@@ -195,9 +195,9 @@ export function CuidadosPage({ stages = defaultStages, avoid = defaultAvoid, cop
               </div>
               <div className="tp-cuidados__alert">
                 <span className="tp-cuidados__signal-icon">!</span>
-                <h3>{copy?.careSignalsAlertTitle || "Consulta a un profesional"}</h3>
+                <h3>{copy?.careSignalsAlertTitle ?? "Consulta a un profesional"}</h3>
                 <p>
-                  {copy?.careSignalsAlertText ||
+                  {copy?.careSignalsAlertText ??
                     "Ante fiebre, pus, dolor creciente o enrojecimiento que se expande, busca atención de un profesional de salud."}
                 </p>
               </div>
@@ -205,11 +205,11 @@ export function CuidadosPage({ stages = defaultStages, avoid = defaultAvoid, cop
           </section>
 
           <section id="evitar" className="tp-cuidados__avoid">
-            <p className="tattoo-eyebrow">{copy?.careAvoidEyebrow || "Protege el proceso"}</p>
+            <p className="tattoo-eyebrow">{copy?.careAvoidEyebrow ?? "Protege el proceso"}</p>
             <h2>
-              {copy?.careAvoidTitle || "Evita durante"}
+              {copy?.careAvoidTitle ?? "Evita durante"}
               <br />
-              <em>{copy?.careAvoidTitleEm || "2 a 4 semanas."}</em>
+              <em>{copy?.careAvoidTitleEm ?? "2 a 4 semanas."}</em>
             </h2>
             <div className="tp-cuidados__avoid-grid">
               {avoid.map((label, index) => (
@@ -224,11 +224,11 @@ export function CuidadosPage({ stages = defaultStages, avoid = defaultAvoid, cop
           <section id="dudas" className="tp-cuidados__contact">
             <TattooMark className="tp-cuidados__contact-mark" />
             <h2>
-              {copy?.careContactTitle || "¿Tienes"}{" "}
-              <em>{copy?.careContactTitleEm || "alguna duda?"}</em>
+              {copy?.careContactTitle ?? "¿Tienes"}{" "}
+              <em>{copy?.careContactTitleEm ?? "alguna duda?"}</em>
             </h2>
             <p>
-              {copy?.careContactText ||
+              {copy?.careContactText ??
                 "Si tienes dudas sobre tu sesión o el proceso de cicatrización, puedes escribirme. Para síntomas de alarma, consulta siempre a un profesional de salud."}
             </p>
             <a
@@ -237,7 +237,7 @@ export function CuidadosPage({ stages = defaultStages, avoid = defaultAvoid, cop
               target="_blank"
               rel="noopener noreferrer"
             >
-              <GlyphPair kind="up-right">{copy?.careContactCta || "Consultar por WhatsApp"}</GlyphPair>
+              <GlyphPair kind="up-right">{copy?.careContactCta ?? "Consultar por WhatsApp"}</GlyphPair>
             </a>
           </section>
         </div>
